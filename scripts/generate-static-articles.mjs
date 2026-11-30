@@ -72,7 +72,7 @@ async function fetchPosts() {
   }
   return rows.filter(p => p && p.slug && (p.language === "bn" || p.language === "en"));
 }
-function render(post, alternates) {
+function render(post, alternates, allPosts = []) {
   const lang = langOf(post);
   const title = String(post.title || "Mostafa Auvi");
   const description = text(post.meta_description || post.excerpt || post.subtitle || post.body).slice(0, 155) || "Mostafa Auvi-এর প্রকাশিত লেখা।";
@@ -84,6 +84,16 @@ function render(post, alternates) {
   const cover = post.cover_image || post.cover_image_url || post.image_url || "";
   const isBn = lang === "bn";
   const category = text(post.category || "");
+  const sidebarPosts = allPosts
+    .filter(p => p && p.slug && p.slug !== post.slug && (p.language === "bn" || p.language === "en"))
+    .slice(-8)
+    .reverse();
+  const sidebarHtml = sidebarPosts.map(item => {
+    const href = `./${safeSlug(item.slug)}.html`;
+    const label = text(item.title || "Mostafa Auvi");
+    const cat = text(item.category || (item.language === "en" ? "Writing" : "লেখা"));
+    return `<a class="auvi-side-card" href="${esc(href)}"><span class="kicker">${esc(cat)}</span><span class="title">${esc(label)}</span><span class="arrow">›</span></a>`;
+  }).join("");
   const alternateBn = alternates?.bn || "";
   const alternateEn = alternates?.en || "";
   return `<!-- GENERATED-PUBLISHED-ARTICLE: do not edit by hand -->\n<!doctype html>
@@ -128,6 +138,7 @@ ${JSON.stringify({
 }, (k,v)=>v===undefined?undefined:v)}
 </script>
 <link rel="stylesheet" href="../assets/css/site-wide-theme.css?v=20261110-1">
+<link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261201">
 <style>
 :root{--teal:#0F3D3E;--gold:#B89248;--paper:#F4ECD8;--cream:#FFFEF7;--ink:#1A1410;--muted:#6B5A48;--blood:#8A1818}
 *{box-sizing:border-box}body{margin:0;background:#5A6B3F;color:var(--ink);font-family:"Noto Serif Bengali","EB Garamond",serif}
@@ -155,6 +166,7 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.35;margin:0 0 12px;color:var(--t
 <a href="../">প্রচ্ছদ</a><a href="../posts.html">প্রকাশিত লেখা</a><a href="../about.html">লেখক</a>
 </nav>
 </header>
+<div class="auvi-reader-layout">
 <main>
 <div class="category">${esc(category || (isBn ? "প্রকাশিত লেখা" : "Published Writing"))}</div>
 <h1>${esc(title)}</h1>
@@ -166,6 +178,8 @@ ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(title)}" loading="e
 <div class="reader-link"><a href="../read.html?slug=${encodeURIComponent(post.slug)}${isBn ? "" : "&amp;lang=en"}">${isBn ? "পাঠকসংখ্যা ও মন্তব্য দেখতে →" : "Open interactive reader →"}</a></div>
 <div class="back"><a href="../posts.html">← ${isBn ? "প্রকাশিত লেখায় ফিরুন" : "Back to published writing"}</a></div>
 </main>
+<aside class="auvi-reader-sidebar"><div class="auvi-side-heading"><span>আরও পড়ুন</span></div><div class="auvi-side-list">${sidebarHtml}</div></aside>
+</div>
 </div>
 </body>
 </html>`;
@@ -230,7 +244,7 @@ for (const post of posts) {
   }
   filenameOwners.set(safeName, post.slug);
   const filename = path.join(OUT_DIR, `${safeName}.html`);
-  const html = render(post, post.group_id ? groups.get(post.group_id) : null);
+  const html = render(post, post.group_id ? groups.get(post.group_id) : null, posts);
   await fs.writeFile(filename, html, "utf8");
   keep.add(path.resolve(filename));
 }
