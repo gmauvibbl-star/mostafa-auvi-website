@@ -230,7 +230,7 @@
         var excerpt = String(p.excerpt || "").replace(/\s+/g," ").trim();
         if (excerpt.length > 140) excerpt = excerpt.slice(0,140) + "…";
         var cat = CATEGORY_LABELS[String(p.category||"").trim().toLowerCase()] || p.category || "";
-        return '<a class="lw-card" href="./read.html?slug='+encodeURIComponent(p.slug)+'&lang=bn">'+
+        return '<a class="lw-card" href="./posts/'+encodeURIComponent(p.slug)+'.html">'+
           cover+
           '<span class="lw-cat">'+esc(cat)+'</span>'+
           '<h3>'+esc(p.title || "(শিরোনামহীন)")+'</h3>'+
@@ -361,7 +361,7 @@
               : '<div class="lw-fallback" aria-hidden="true">❦</div>';
             var excerpt = String(p.excerpt || "").replace(/\s+/g, " ").trim();
             if (excerpt.length > 140) excerpt = excerpt.slice(0, 140) + "…";
-            return '<a class="lw-card" href="./read.html?slug=' + encodeURIComponent(p.slug) + '&lang=en">' +
+            return '<a class="lw-card" href="./posts/' + encodeURIComponent(p.slug) + '.html">' +
               cover +
               '<span class="lw-cat">' + esc(catLabelEn(p.category)) + '</span>' +
               '<h3>' + esc(p.title || "") + '</h3>' +
