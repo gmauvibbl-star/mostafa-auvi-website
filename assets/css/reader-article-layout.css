@@ -104,3 +104,42 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
 @media(max-width:640px){.page main{padding:24px 18px 40px!important}.page .article-body{font-size:18px!important;line-height:1.95!important}.page main h1{font-size:27px!important;line-height:1.45!important;color:#a71920!important}}
 
 .auvi-side-card .side-readers,.page-wrap .side-card .side-readers{display:block!important;margin-top:3px!important;font:11px/1.4 "Noto Serif Bengali",serif!important;color:#8f171d!important}
+
+
+/* User-requested article header: deep blue field with a brighter English masthead */
+.page>header, header{
+  background:#123A5A!important;
+  color:#fff!important;
+  border-bottom:3px solid #D4AF55!important;
+}
+.page .brand{
+  color:#FFFDF7!important;
+  font-family:"Playfair Display","Noto Serif Bengali",serif!important;
+  font-size:44px!important;
+  font-weight:800!important;
+  letter-spacing:.045em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22)!important;
+}
+.page .brand span{
+  color:#F1D58A!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  letter-spacing:.02em!important;
+}
+.page nav{
+  background:#0B2D46!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+}
+.page nav a{
+  color:#FFFDF7!important;
+}
+.page nav a:hover{
+  background:#174C70!important;
+}
+@media(max-width:640px){
+  .page .brand{
+    font-size:34px!important;
+    letter-spacing:.025em!important;
+  }
+  .page .brand span{font-size:11px!important}
+}
