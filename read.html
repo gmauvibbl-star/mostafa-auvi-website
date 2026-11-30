@@ -1840,8 +1840,8 @@
   .reader-tool-btn[aria-pressed="true"] { background:#0f3d3e; color:#fffaf0; border-color:#0f3d3e; }
   .reader-tool-btn:disabled { opacity:.4; cursor:not-allowed; }
   .reader-reading-note { font:italic 12px 'EB Garamond',serif; color:#827766; }
-  .a4-body { font-size:calc(18px * var(--reader-font-scale)); }
-  .a4-body.en { font-size:calc(19px * var(--reader-font-scale)); }
+  .a4-body { font-size:calc(19px * var(--reader-font-scale)); }
+  .a4-body.en { font-size:calc(20px * var(--reader-font-scale)); }
   .a4-body p { text-wrap:pretty; }
   .a4-body blockquote {
     margin:1.8em 0; padding:1em 1.35em;
@@ -1910,8 +1910,8 @@
       padding-right:8px;
     }
     .a4-cover { margin:0 0 18px; }
-    .a4-body { font-size:calc(17px * var(--reader-font-scale)); line-height:1.95; }
-    .a4-body.en { font-size:calc(18px * var(--reader-font-scale)); line-height:1.85; }
+    .a4-body { font-size:calc(19px * var(--reader-font-scale)); line-height:2.0; }
+    .a4-body.en { font-size:calc(20px * var(--reader-font-scale)); line-height:1.9; }
     .reader-side-list { grid-template-columns:1fr; }
     .reader-focus-mode .read-main { padding:14px 10px 36px; }
     .reader-focus-mode .a4-page { padding:20px 14px 48px; }
@@ -2694,15 +2694,22 @@ function setupReadingTools() {
   if (header) header.insertAdjacentElement('afterend', tools);
   else page.insertBefore(tools, body);
 
-  let scale = 1;
   const min = .8, max = 1.4, step = .1;
-  const baseFontSize = isEn
-    ? (window.innerWidth <= 600 ? 18 : 19)
-    : (window.innerWidth <= 600 ? 17 : 18);
+  const storageKey = 'auvi-reader-font-scale-' + (isEn ? 'en' : 'bn');
+  let scale = 1;
+  try {
+    const savedScale = parseFloat(localStorage.getItem(storageKey) || '');
+    if (Number.isFinite(savedScale)) {
+      scale = Math.min(max, Math.max(min, savedScale));
+    }
+  } catch (e) {}
+  const getBaseFontSize = () => isEn ? 20 : 19;
   const applyScale = () => {
     body.style.setProperty('--reader-font-scale', scale.toFixed(2));
-    // Set a concrete pixel value for consistent support across browsers.
-    body.style.fontSize = (baseFontSize * scale).toFixed(1) + 'px';
+    // Keep the chosen size across refreshes and return visits.
+    body.style.fontSize = (getBaseFontSize() * scale).toFixed(1) + 'px';
+    try { localStorage.setItem(storageKey, scale.toFixed(2)); } catch (e) {}
+
     tools.querySelector('[data-reader-action="smaller"]').disabled = scale <= min;
     tools.querySelector('[data-reader-action="larger"]').disabled = scale >= max;
   };
