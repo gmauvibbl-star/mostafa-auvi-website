@@ -94,3 +94,11 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
  .page-wrap .side-card img,.page-wrap .side-card .side-placeholder{width:72px!important;height:58px!important}
  .page-wrap .side-card .side-title{font-size:13px!important}
 }
+
+/* Final reader visual system */
+.auvi-reader-layout h1,.page main h1,.page-wrap .article .title{color:#a71920!important}
+.auvi-reader-layout>main,.page main,.page-wrap .article{background:#fffdf8!important}
+.page>header,header{background:#eee9dc!important;border-bottom:3px solid #a71920!important}
+.page .brand{color:#a71920!important}.page nav{background:#77745f!important;padding:8px 12px!important}.page nav a{color:#fff!important}
+.page .article-body{font-size:18px!important;line-height:2!important;text-align:justify!important;text-justify:inter-word!important}
+@media(max-width:640px){.page main{padding:24px 18px 40px!important}.page .article-body{font-size:18px!important;line-height:1.95!important}.page main h1{font-size:27px!important;line-height:1.45!important;color:#a71920!important}}
