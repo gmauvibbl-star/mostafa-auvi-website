@@ -1,0 +1,20 @@
+(function(){
+  const SUPABASE_URL="https://voswrndbxrsaqfzwffhh.supabase.co";
+  const KEY="sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
+  const box=document.querySelector(".auvi-side-list");
+  if(!box) return;
+  const current=(location.pathname.match(/\/posts\/([^/]+)\.html$/)||[])[1]||"";
+  const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+  fetch(SUPABASE_URL+"/rest/v1/posts?select=title,category,slug,language,published_at&published=eq.true&order=published_at.asc.nullslast,slug.asc&limit=500",{headers:{apikey:KEY}})
+    .then(r=>r.ok?r.json():[])
+    .then(rows=>{
+      if(!Array.isArray(rows)||!rows.length) return;
+      const html=rows.filter(p=>p&&p.slug&&p.slug!==current&&(p.language==="bn"||p.language==="en")).map((p,i)=>{
+        const title=esc(p.title||"Mostafa Auvi");
+        const cat=esc(p.category||(p.language==="en"?"Writing":"লেখা"));
+        const date=p.published_at?esc(String(p.published_at).slice(0,10)):"";
+        return '<a class="auvi-side-card" href="./'+encodeURIComponent(String(p.slug).replace(/[^a-zA-Z0-9._-]/g,"-"))+'.html"><span class="kicker">'+(i+1)+'. '+cat+'</span><span class="title">'+title+'</span>'+(date?'<span class="side-date">'+date+'</span>':'')+'<span class="arrow">›</span></a>';
+      }).join("");
+      if(html) box.innerHTML=html;
+    }).catch(()=>{});
+})();
