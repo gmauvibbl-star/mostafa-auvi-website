@@ -177,7 +177,7 @@ ${post.subtitle ? `<div class="subtitle">${esc(post.subtitle)}</div>` : ""}
 ${tags.length ? `<div class="tags">${tags.map(tag => `<span>${esc(tag)}</span>`).join(" · ")}</div>` : ""}
 ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(title)}" loading="eager">` : ""}
 <article class="article-body">${bodyHtml(post)}</article>
-<div class="reader-link"><span>${isBn ? "এই লেখাটির নিচে পাঠকের মন্তব্য করা যাবে।" : "Reader comments are available below."}</span></div>
+
 <div class="back"><a href="../posts.html">← ${isBn ? "প্রকাশিত লেখায় ফিরুন" : "Back to published writing"}</a></div>
 </main>
 <aside class="auvi-reader-sidebar"><div class="auvi-side-heading"><span>আরও পড়ুন</span></div><div class="auvi-side-list">${sidebarHtml}</div></aside>
