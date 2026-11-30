@@ -7,7 +7,7 @@
   const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
   fetch(SUPABASE_URL+"/rest/v1/posts?select=title,category,slug,language,published_at,cover_image,cover_image_url&published=eq.true&order=published_at.asc.nullslast,slug.asc&limit=500",{headers:{apikey:KEY}})
     .then(r=>r.ok?r.json():[])
-    .then(rows=>{
+    .then(async rows=>{
       if(!Array.isArray(rows)||!rows.length) return;
       const visible=rows.filter(p=>p&&p.slug&&p.slug!==current&&(p.language==="bn"||p.language==="en"));
       const counts=await Promise.all(visible.map(async p=>{
