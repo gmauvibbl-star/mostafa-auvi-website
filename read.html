@@ -1948,11 +1948,13 @@
 
 <style id="reader-width-final-20261125">
 @media(min-width:1001px){
-  .page-wrap{max-width:1320px!important;width:100%!important;}
-  .read-main{padding-left:24px!important;padding-right:24px!important;}
-  .back-bar,.read-layout{max-width:1320px!important;}
-  .read-layout{grid-template-columns:minmax(0,940px) 350px!important;gap:30px!important;}
-  .a4-body,.a4-body.en{max-width:880px!important;}
+  .page-wrap{max-width:1440px!important;width:100%!important;}
+  .read-main{padding-left:18px!important;padding-right:18px!important;}
+  .back-bar,.read-layout{max-width:1400px!important;}
+  .read-layout{grid-template-columns:minmax(0,1000px) 370px!important;gap:30px!important;}
+  .a4-page{padding-left:64px!important;padding-right:64px!important;}
+  .a4-body,.a4-body.en{max-width:900px!important;}
+  .reader-comments-inner{width:min(1000px,calc(100% - 36px));max-width:1000px;margin-left:auto;margin-right:auto;}
 }
 @media(max-width:1000px){
   .page-wrap{max-width:100%!important;width:100%!important;}
@@ -2608,8 +2610,6 @@ function renderStaticChandradwip(slugKey){
   // render path serves both static and database articles.
   const loading = document.getElementById('loadingState');
   if(loading) loading.remove();
-  const rc = document.getElementById('readerComments');
-  if(rc) rc.style.display = 'none';
 
   let sb = null;
   try {
@@ -2919,7 +2919,8 @@ async function renderReaderSideColumn(post, sb, isEn) {
         ? '<img src="' + esc(item.cover_image) + '" alt="">'
         : '<div class="reader-side-fallback">❦</div>';
 
-      return '<a class="reader-side-card" href="./read.html?slug=' + encodeURIComponent(item.slug) + '&lang=' + lang + '">' +
+      const sideHref = './posts/' + encodeURIComponent(String(item.slug || '').replace(/[^a-zA-Z0-9._-]/g,'-')) + '.html' + (lang === 'en' ? '?lang=en' : '');
+      return '<a class="reader-side-card" href="' + sideHref + '">' +
         cover +
         '<span class="reader-side-copy">' +
           '<span class="reader-side-lang">' + (lang === 'en' ? 'ENGLISH' : 'বাংলা') + '</span>' +
