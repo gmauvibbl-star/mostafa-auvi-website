@@ -52,3 +52,45 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
 .auvi-side-card .side-date{display:block!important;font-family:Arial,sans-serif!important;font-size:9px!important;line-height:1.3!important;color:#888!important;margin-top:3px!important}
 .auvi-side-card .arrow{font-size:16px!important;color:#a71920!important;text-align:center!important}
 @media(max-width:640px){.auvi-side-card{grid-template-columns:72px minmax(0,1fr) 12px!important;min-height:72px!important}.auvi-side-thumb{width:72px!important;height:58px!important}.auvi-side-card .title{font-size:13px!important}}
+
+/* Legacy Chandradwip/article template: force it into the same wide two-column reader */
+.page-wrap{width:100%!important;max-width:1400px!important;margin:0 auto!important;background:#fff!important;min-height:100vh!important}
+.page-wrap .site-header{background:#fff!important;border:0!important;padding:22px 28px 14px!important;text-align:center!important}
+.page-wrap .brand-name{font-family:"Noto Serif Bengali","Playfair Display",serif!important;font-size:42px!important;line-height:1!important;font-weight:800!important;color:#a71920!important}
+.page-wrap .brand-tag{margin-top:5px!important;font-size:11px!important;color:#777!important}
+.page-wrap .nav{margin:14px 0 0!important;background:#97938e!important;height:38px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 8px!important}
+.page-wrap .nav-links{display:flex!important;align-items:center!important;height:100%!important}
+.page-wrap .nav-links a{color:#fff!important;padding:10px 13px!important;text-decoration:none!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important}
+.page-wrap .reader-shell{background:#f3f1e9!important;padding:0 0 35px!important}
+.page-wrap .auvi-reader-layout{display:block!important;max-width:1360px!important;margin:0 auto!important;padding:0 14px!important;background:#f3f1e9!important}
+.page-wrap .auvi-reader-layout>main.reader-shell{background:transparent!important;margin:0!important;padding:0!important;max-width:none!important}
+.page-wrap .reader-grid{max-width:1360px!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,980px) 350px!important;gap:30px!important;align-items:start!important;padding:0!important}
+.page-wrap .article{background:#fff!important;padding:38px 48px 58px!important;min-width:0!important}
+.page-wrap .article .title{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:clamp(28px,3.2vw,39px)!important;line-height:1.42!important;text-align:center!important;color:#222!important;margin:0 0 9px!important}
+.page-wrap .article .body{max-width:900px!important;margin:0 auto!important;font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:18px!important;line-height:2!important;color:#29251f!important;text-align:justify!important;text-justify:inter-word!important}
+.page-wrap .article .body p{text-align:justify!important}
+.page-wrap .article .cover{display:block!important;width:auto!important;max-width:72%!important;height:auto!important;max-height:430px!important;margin:22px auto 30px!important}
+.page-wrap .sidebar{background:#f3f1e9!important;padding:18px 8px 24px!important;margin:0!important}
+.page-wrap .side-list{display:flex!important;flex-direction:column!important;gap:8px!important}
+.page-wrap .side-card{display:grid!important;grid-template-columns:82px minmax(0,1fr) 14px!important;gap:10px!important;align-items:center!important;min-height:82px!important;padding:8px!important;background:#fff!important;border:1px solid #d6d0c6!important;border-radius:3px!important;text-decoration:none!important}
+.page-wrap .side-card img,.page-wrap .side-card .side-placeholder{width:82px!important;height:64px!important;object-fit:cover!important;background:#ddd!important}
+.page-wrap .side-card .side-title{font-family:"Noto Serif Bengali",serif!important;font-size:14px!important;line-height:1.5!important;font-weight:700!important;color:#29251f!important}
+.page-wrap .side-card .side-cat{font-size:10px!important;line-height:1.35!important;color:#a71920!important}
+.page-wrap .comments{background:#fff!important;border-top:1px solid #d4d0c5!important;padding:30px 0 38px!important}
+.page-wrap .comments-inner{max-width:1360px!important;margin:0 auto!important;padding:0 14px!important}
+.page-wrap .comments-heading,.page-wrap .comment-form{max-width:980px!important;margin-left:0!important;margin-right:350px!important}
+@media(max-width:1000px){
+ .page-wrap .reader-grid{grid-template-columns:1fr!important}
+ .page-wrap .sidebar{padding:24px 18px!important}
+ .page-wrap .side-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .page-wrap .comments-heading,.page-wrap .comment-form{max-width:none!important;margin-right:0!important}
+}
+@media(max-width:640px){
+ .page-wrap .article{padding:24px 18px 42px!important}
+ .page-wrap .article .title{font-size:24px!important}
+ .page-wrap .article .body{font-size:17px!important;line-height:1.92!important}
+ .page-wrap .side-list{grid-template-columns:1fr!important}
+ .page-wrap .side-card{grid-template-columns:72px minmax(0,1fr) 12px!important;min-height:72px!important}
+ .page-wrap .side-card img,.page-wrap .side-card .side-placeholder{width:72px!important;height:58px!important}
+ .page-wrap .side-card .side-title{font-size:13px!important}
+}
