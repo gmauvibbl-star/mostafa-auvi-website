@@ -91,7 +91,9 @@ function render(post, alternates, allPosts = []) {
     const href = `./${safeSlug(item.slug)}.html`;
     const label = text(item.title || "Mostafa Auvi");
     const cat = text(item.category || (item.language === "en" ? "Writing" : "লেখা"));
-    return `<a class="auvi-side-card" href="${esc(href)}"><span class="kicker">${esc(cat)}</span><span class="title">${esc(label)}</span><span class="arrow">›</span></a>`;
+    const img = item.cover_image || item.cover_image_url || "";
+    const media = img ? `<img class="auvi-side-thumb" src="${esc(img)}" alt="" loading="lazy">` : '<div class="auvi-side-thumb auvi-side-placeholder">গ</div>';
+    return `<a class="auvi-side-card" href="${esc(href)}">${media}<span class="auvi-side-info"><span class="kicker">${esc(cat)}</span><span class="title">${esc(label)}</span></span><span class="arrow">›</span></a>`;
   }).join("");
   const alternateBn = alternates?.bn || "";
   const alternateEn = alternates?.en || "";
@@ -138,6 +140,7 @@ ${JSON.stringify({
 </script>
 <link rel="stylesheet" href="../assets/css/site-wide-theme.css?v=20261110-1">
 <link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261201">
+<link rel="stylesheet" href="../assets/css/reader-comments.css?v=20261201">
 <style>
 :root{--teal:#0F3D3E;--gold:#B89248;--paper:#F4ECD8;--cream:#FFFEF7;--ink:#1A1410;--muted:#6B5A48;--blood:#8A1818}
 *{box-sizing:border-box}body{margin:0;background:#5A6B3F;color:var(--ink);font-family:"Noto Serif Bengali","EB Garamond",serif}
@@ -174,12 +177,14 @@ ${post.subtitle ? `<div class="subtitle">${esc(post.subtitle)}</div>` : ""}
 ${tags.length ? `<div class="tags">${tags.map(tag => `<span>${esc(tag)}</span>`).join(" · ")}</div>` : ""}
 ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(title)}" loading="eager">` : ""}
 <article class="article-body">${bodyHtml(post)}</article>
-<div class="reader-link"><a href="../read.html?slug=${encodeURIComponent(post.slug)}${isBn ? "" : "&amp;lang=en"}">${isBn ? "পাঠকসংখ্যা ও মন্তব্য দেখতে →" : "Open interactive reader →"}</a></div>
+<div class="reader-link"><span>${isBn ? "এই লেখাটির নিচে পাঠকের মন্তব্য করা যাবে।" : "Reader comments are available below."}</span></div>
 <div class="back"><a href="../posts.html">← ${isBn ? "প্রকাশিত লেখায় ফিরুন" : "Back to published writing"}</a></div>
 </main>
 <aside class="auvi-reader-sidebar"><div class="auvi-side-heading"><span>আরও পড়ুন</span></div><div class="auvi-side-list">${sidebarHtml}</div></aside>
 </div>
 </div>
+<script src="../assets/js/reader-sidebar.js?v=20261201"></script>
+<script src="../assets/js/reader-comments.js?v=20261201"></script>
 </body>
 </html>`;
 }
