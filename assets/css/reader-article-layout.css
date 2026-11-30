@@ -1,22 +1,22 @@
 /* Shared article-reading layout — based on the supplied GolpoPath reference */
 html,body{margin:0!important;padding:0!important;background:#7f875f!important;color:#29251f!important}
 body{font-family:"Noto Serif Bengali","Noto Serif","EB Garamond",serif!important}
-.page{width:100%!important;max-width:1200px!important;margin:0 auto!important;background:#fff!important;min-height:100vh!important;padding:0 0 50px!important;box-shadow:0 0 0 1px rgba(0,0,0,.06)!important}
+.page{width:100%!important;max-width:1400px!important;margin:0 auto!important;background:#fff!important;min-height:100vh!important;padding:0 0 50px!important;box-shadow:0 0 0 1px rgba(0,0,0,.06)!important}
 header{background:#fff!important;border:0!important;padding:22px 28px 14px!important;text-align:center!important}
 .brand{display:inline-block!important;font-family:"Noto Serif Bengali","Playfair Display",serif!important;font-size:42px!important;font-weight:800!important;line-height:1!important;color:#a71920!important;text-decoration:none!important}
 .brand span{display:block!important;margin:5px 0 0!important;font-family:"Noto Serif Bengali",serif!important;font-size:11px!important;color:#777!important;font-weight:500!important}
 nav{margin:14px 0 0!important;background:#97938e!important;min-height:38px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 8px!important;overflow:auto!important}
 nav a{color:#fff!important;text-decoration:none!important;margin:0!important;padding:10px 13px!important;font-family:"Noto Serif Bengali",serif!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important}
 nav a:hover{background:#85817c!important}
-.auvi-reader-layout{max-width:1140px!important;margin:0 auto!important;padding:0 12px!important;display:grid!important;grid-template-columns:minmax(0,810px) 300px!important;gap:28px!important;align-items:start!important;background:#f3f1e9!important}
+.auvi-reader-layout{max-width:1360px!important;margin:0 auto!important;padding:0 14px!important;display:grid!important;grid-template-columns:minmax(0,980px) 350px!important;gap:30px!important;align-items:start!important;background:#f3f1e9!important}
 .auvi-reader-layout>main{min-width:0!important}
-main{background:#fff!important;max-width:none!important;margin:18px 0 0!important;padding:36px 42px 52px!important;box-shadow:none!important;border:0!important}
+main{background:#fff!important;max-width:none!important;margin:18px 0 0!important;padding:38px 48px 58px!important;box-shadow:none!important;border:0!important}
 .category{font-family:"Noto Serif Bengali",serif!important;font-size:11px!important;color:#a71920!important;letter-spacing:0!important;margin-bottom:9px!important}
-main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:clamp(25px,3.2vw,36px)!important;line-height:1.42!important;text-align:center!important;color:#222!important;margin:0 0 9px!important}
+main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:clamp(28px,3.2vw,39px)!important;line-height:1.42!important;text-align:center!important;color:#222!important;margin:0 0 9px!important}
 .subtitle{color:#6d655d!important;font-size:16px!important;line-height:1.75!important;text-align:center!important}
 .meta{font-family:"Noto Serif Bengali","Noto Serif",serif!important;color:#888!important;font-size:10px!important;text-align:center!important;margin:0 0 20px!important;padding-bottom:9px!important;border-bottom:1px solid #ddd8cf!important}
 .cover{display:block!important;width:auto!important;max-width:72%!important;height:auto!important;max-height:430px!important;object-fit:contain!important;margin:22px auto 30px!important}
-.article-body{max-width:760px!important;margin:0 auto!important;font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:17px!important;line-height:1.95!important;color:#29251f!important;text-align:justify!important;text-justify:inter-word!important;hyphens:none!important}
+.article-body{max-width:900px!important;margin:0 auto!important;font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:18px!important;line-height:2!important;color:#29251f!important;text-align:justify!important;text-justify:inter-word!important;hyphens:none!important}
 .article-body p{margin:0 0 1.12em!important;text-align:justify!important}
 .article-body h2,.article-body h3{font-family:"Noto Serif Bengali",serif!important;color:#333!important;line-height:1.5!important;text-align:left!important;border-bottom:1px solid #ddd8cf!important;padding-bottom:5px!important}
 .article-body img{max-width:100%!important;height:auto!important}
@@ -24,14 +24,14 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
 .reader-link,.back{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
 .reader-link{background:#f1eee6!important;border:1px solid #d5d0c5!important}
 .reader-link a,.back a{color:#a71920!important}
-.auvi-reader-sidebar{margin-top:18px!important;background:#f3f1e9!important;padding:0 8px 24px!important}
+.auvi-reader-sidebar{margin-top:18px!important;background:#f3f1e9!important;padding:0 8px 24px!important;max-height:none!important}
 .auvi-side-heading{font-family:"Noto Serif Bengali",serif!important;font-size:15px!important;font-weight:700!important;color:#222!important;border-bottom:2px solid #a71920!important;padding:0 0 7px!important;margin:0 0 10px!important}
 .auvi-side-heading span{display:inline-block!important;background:#e9e5dc!important;padding:3px 9px!important;border-left:3px solid #a71920!important}
 .auvi-side-list{display:flex!important;flex-direction:column!important;gap:8px!important}
 .auvi-side-card{display:block!important;text-decoration:none!important;background:#fff!important;border:1px solid #d9d3c9!important;border-radius:3px!important;padding:9px 10px!important}
 .auvi-side-card:hover{border-color:#b9b1a5!important;box-shadow:0 2px 7px rgba(0,0,0,.07)!important}
 .auvi-side-card .kicker{font-size:9px!important;color:#a71920!important;margin-bottom:2px!important}
-.auvi-side-card .title{font-family:"Noto Serif Bengali",serif!important;font-size:12px!important;line-height:1.45!important;font-weight:700!important;color:#29251f!important}
+.auvi-side-card .title{font-family:"Noto Serif Bengali",serif!important;font-size:13px!important;line-height:1.45!important;font-weight:700!important;color:#29251f!important}
 .auvi-side-card .arrow{float:right!important;color:#a71920!important;font-size:12px!important}
 @media(max-width:1000px){
  html,body{background:#fff!important}
@@ -40,15 +40,4 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
  .auvi-side-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
  main{margin-top:0!important}
 }
-@media(max-width:640px){
- .page{padding-bottom:30px!important}
- header{padding:18px 14px 12px!important}
- .brand{font-size:34px!important}
- nav{justify-content:flex-start!important}
- nav a{font-size:11px!important;padding:9px 10px!important}
- main{padding:24px 18px 42px!important}
- main h1{font-size:23px!important}
- .cover{max-width:100%!important}
- .article-body{font-size:16px!important;line-height:1.9!important}
- .auvi-side-list{grid-template-columns:1fr!important}
-}
+@media(max-width:640px){.page{padding-bottom:30px!important}header{padding:18px 14px 12px!important}.brand{font-size:34px!important}nav{justify-content:flex-start!important}nav a{font-size:11px!important;padding:9px 10px!important}main{padding:24px 18px 42px!important}main h1{font-size:24px!important}.cover{max-width:100%!important}.article-body{font-size:17px!important;line-height:1.92!important}.auvi-side-list{grid-template-columns:1fr!important}}
