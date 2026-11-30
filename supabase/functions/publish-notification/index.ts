@@ -19,7 +19,7 @@ Deno.serve(async(req)=>{
   if(postError||!post||!post.published)return json(400,{error:"Published post not found"});
   const {data:subs,error:subsError}=await admin.from("subscribers").select("id,email").not("confirmed_at","is",null).is("unsubscribed_at",null);
   if(subsError)throw subsError;
-  const site=(Deno.env.get("SITE_URL")||"https://gmauvibbl-star.github.io/mostafa-auvi-website").replace(/\/$/,""),articleUrl=site+"/read.html?slug="+encodeURIComponent(post.slug),endpoint=url.replace(/\/$/,"")+"/functions/v1/subscription";
+  const site=(Deno.env.get("SITE_URL")||"https://gmauvibbl-star.github.io/mostafa-auvi-website").replace(/\/$/,""),articleUrl=site+"/posts/"+encodeURIComponent(post.slug)+".html",endpoint=url.replace(/\/$/,"")+"/functions/v1/subscription";
   let sent=0,failed=0;
   for(const sub of (subs||[])){
    const rawToken=crypto.randomUUID()+crypto.randomUUID(),tokenHash=await hash(rawToken);
