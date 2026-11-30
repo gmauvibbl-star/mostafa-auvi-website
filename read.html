@@ -2871,6 +2871,16 @@ body{
 
 </head>
 <body>
+<script>
+(function(){
+  const slug=new URLSearchParams(location.search).get('slug');
+  if(!slug)return;
+  const safe=String(slug).replace(/[^a-zA-Z0-9._-]/g,'-');
+  const lang=new URLSearchParams(location.search).get('lang');
+  location.replace('./posts/'+encodeURIComponent(safe)+'.html'+(lang==='en'?'?lang=en':''));
+})();
+</script>
+
 <a class="skip-link" href="#main-content">মূল লেখায় যান / Skip to content</a>
 
 <div class="page-wrap">
