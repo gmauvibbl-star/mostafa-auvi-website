@@ -1,7 +1,7 @@
 (function(){
   const SUPABASE_URL="https://voswrndbxrsaqfzwffhh.supabase.co";
   const KEY="sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
-  const box=document.querySelector(".auvi-side-list");
+  const box=document.querySelector(".auvi-side-list,.side-list");
   if(!box) return;
   const current=(location.pathname.match(/\/posts\/([^/]+)\.html$/)||[])[1]||"";
   const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
