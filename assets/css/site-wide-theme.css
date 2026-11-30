@@ -214,3 +214,17 @@ h1,h2,h3,h4,.section-title,.page-title,
 .article-title,.post-title,.entry-title,.page-heading{
   color:var(--blood,#8A1818)!important;
 }
+
+/* Shared article reading treatment: applies to legacy static article pages too. */
+body:has(.page){background:#7f875f!important}
+.page{max-width:1200px!important;margin:0 auto!important;background:#fff!important;padding-left:0!important;padding-right:0!important}
+.page header{background:#fff!important;text-align:center!important;border:0!important}
+.page .brand{color:#a71920!important}
+.page .brand span{color:#777!important}
+.page nav{background:#97938e!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 8px!important}
+.page nav a{color:#fff!important;margin:0!important;padding:10px 13px!important}
+.page main{max-width:810px!important;background:#fff!important;margin:18px 0 0!important;padding:36px 42px 52px!important;box-shadow:none!important}
+.page .article-body{max-width:760px!important;margin:0 auto!important;font-size:17px!important;line-height:1.95!important;text-align:justify!important;text-justify:inter-word!important}
+.page .article-body p{text-align:justify!important}
+@media(max-width:1000px){body:has(.page){background:#fff!important}.page{max-width:100%!important}.page main{max-width:none!important}}
+@media(max-width:640px){.page main{padding:24px 18px 42px!important}.page .article-body{font-size:16px!important;line-height:1.9!important}}
