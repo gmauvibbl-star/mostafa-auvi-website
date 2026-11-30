@@ -99,8 +99,8 @@ function initLatestWritings() {
       var excerpt = String(p.excerpt || "").replace(/\s+/g, " ").trim();
       if (excerpt.length > 140) excerpt = excerpt.slice(0, 140) + "…";
 
-      return '<a class="latest-card" href="./read.html?slug=' +
-        encodeURIComponent(p.slug) + '&lang=bn">' + cover +
+      return '<a class="latest-card" href="./posts/' +
+        encodeURIComponent(p.slug) + '.html">' + cover +
         '<div class="lc-body">' +
         '<span class="lc-badge">' + esc(catLabel(p.category)) + "</span>" +
         '<h3 class="lc-title">' + esc(p.title || "(শিরোনামহীন)") + "</h3>" +
