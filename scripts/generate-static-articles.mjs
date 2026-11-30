@@ -84,10 +84,9 @@ function render(post, alternates, allPosts = []) {
   const cover = post.cover_image || post.cover_image_url || post.image_url || "";
   const isBn = lang === "bn";
   const category = text(post.category || "");
+  // Sidebar is the complete publication archive, in publication order.
   const sidebarPosts = allPosts
-    .filter(p => p && p.slug && p.slug !== post.slug && (p.language === "bn" || p.language === "en"))
-    .slice(-8)
-    .reverse();
+    .filter(p => p && p.slug && p.slug !== post.slug && (p.language === "bn" || p.language === "en"));
   const sidebarHtml = sidebarPosts.map(item => {
     const href = `./${safeSlug(item.slug)}.html`;
     const label = text(item.title || "Mostafa Auvi");
