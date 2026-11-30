@@ -2454,6 +2454,421 @@ html body .page-wrap .footer-strip::before{
 </style>
 
 
+
+<style id="chandradwip-golpopath-final-20261201">
+/* ===== চন্দ্রদ্বীপ পাঠ-পাতা: প্রদত্ত গল্পপাঠের article layout ===== */
+html, body{
+  background:#fff !important;
+  color:#222 !important;
+}
+body{
+  font-family:'Noto Serif Bengali','EB Garamond',serif !important;
+}
+.page-wrap{
+  width:100% !important;
+  max-width:1200px !important;
+  margin:0 auto !important;
+  background:#fff !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.page-wrap::before{display:none !important;}
+
+/* উপরকার utility bar গল্পপাঠের মতো বাদ */
+.utility-bar{display:none !important;}
+
+/* সাদা masthead */
+.header{
+  background:#fff !important;
+  padding:22px 24px 16px !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.header-row{
+  justify-content:center !important;
+}
+.header-right{display:none !important;}
+.brand{
+  display:block !important;
+  text-align:center !important;
+}
+.brand .name{
+  justify-content:center !important;
+  font-family:'Noto Serif Bengali','Playfair Display',serif !important;
+  font-size:58px !important;
+  line-height:1 !important;
+  font-weight:800 !important;
+  color:#a91920 !important;
+  letter-spacing:-.035em !important;
+  text-shadow:none !important;
+}
+.brand .name .first{
+  color:#a91920 !important;
+  font-style:normal !important;
+  margin-right:0 !important;
+}
+.brand .tagline{
+  margin-top:5px !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:11px !important;
+  line-height:1.3 !important;
+  letter-spacing:.04em !important;
+  text-transform:none !important;
+  color:#777 !important;
+  font-weight:500 !important;
+}
+.brand .tagline .dot{color:#a91920 !important;margin:0 6px !important;}
+
+/* ধূসর navigation strip */
+.nav{
+  background:#98938d !important;
+  color:#fff !important;
+  padding:0 10px !important;
+  min-height:42px !important;
+  border:0 !important;
+  box-shadow:none !important;
+  justify-content:space-between !important;
+  gap:8px !important;
+}
+.nav ul{
+  gap:0 !important;
+  flex-wrap:nowrap !important;
+}
+.nav ul li a,
+.nav ul li.nav-home a,
+.nav ul li.nav-fiction a,
+.nav ul li.nav-essay a,
+.nav ul li.nav-law a,
+.nav ul li.nav-author a,
+.nav ul li.nav-all a{
+  color:#fff !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  padding:11px 12px 10px !important;
+  border:0 !important;
+  white-space:nowrap !important;
+}
+.nav ul li:not(.active) a:hover,
+.nav ul li.active a{
+  color:#fff !important;
+  background:#858078 !important;
+  border:0 !important;
+  filter:none !important;
+}
+.nav .search-box{
+  border:0 !important;
+  padding:4px 7px !important;
+  background:transparent !important;
+}
+.nav .search-box input{display:none !important;}
+.nav .search-box .icon{
+  color:#fff !important;
+  font-size:20px !important;
+}
+
+/* মূল article area */
+.read-main{
+  background:#f8f7f3 !important;
+  padding:0 0 34px !important;
+}
+.back-bar{
+  max-width:none !important;
+  width:100% !important;
+  padding:6px 18px 5px !important;
+  margin:0 !important;
+  min-height:26px !important;
+  justify-content:flex-start !important;
+}
+.back-link{display:none !important;}
+.back-bar .crumb{
+  color:#999 !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:10px !important;
+  font-style:normal !important;
+}
+
+/* বাম লেখা + ডান sidebar */
+.read-layout{
+  width:100% !important;
+  max-width:1140px !important;
+  margin:0 auto !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,810px) 300px !important;
+  gap:28px !important;
+  align-items:start !important;
+}
+.read-layout > #article{min-width:0 !important;}
+
+/* article paper */
+.a4-page{
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:18px 28px 52px !important;
+  background:#fbfaf7 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+.a4-header{
+  margin:0 !important;
+  padding:0 !important;
+  display:block !important;
+}
+.a4-cat-badge{display:none !important;}
+.a4-title,
+.a4-title.bn,
+.a4-title:not(.bn){
+  text-align:center !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:clamp(22px,2.3vw,29px) !important;
+  line-height:1.45 !important;
+  font-weight:700 !important;
+  color:#171717 !important;
+  margin:0 0 8px !important;
+}
+.a4-meta-row{
+  display:block !important;
+  padding:0 0 8px !important;
+}
+.a4-meta{
+  justify-content:center !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-style:normal !important;
+  font-size:10px !important;
+  color:#888 !important;
+}
+.a4-meta .meta-author,
+.a4-meta .meta-lang,
+.a4-lang-toggle{display:none !important;}
+.a4-divider{
+  height:1px !important;
+  margin:0 0 22px !important;
+  background:#dedbd4 !important;
+}
+.a4-divider::after{display:none !important;}
+
+/* cover */
+.a4-cover{
+  display:block !important;
+  width:auto !important;
+  max-width:68% !important;
+  max-height:430px !important;
+  margin:22px auto 30px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  object-fit:cover !important;
+}
+
+/* মূল লেখা */
+.a4-body{
+  width:100% !important;
+  max-width:760px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  font-size:17px !important;
+  line-height:1.92 !important;
+  color:#27231f !important;
+  text-align:left !important;
+}
+.a4-body.en{
+  max-width:760px !important;
+  font-size:18px !important;
+  line-height:1.82 !important;
+  text-align:left !important;
+}
+.a4-body p{margin:0 0 1.15em !important;}
+.a4-body p:first-of-type::first-letter{
+  float:none !important;
+  font-size:inherit !important;
+  font-weight:inherit !important;
+  color:inherit !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.a4-body h2,.a4-body h3{
+  color:#222 !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  border-bottom:1px solid #ddd !important;
+}
+
+/* ডান sidebar */
+.reader-side-column{
+  position:sticky !important;
+  top:10px !important;
+  min-width:0 !important;
+  width:100% !important;
+  padding:0 10px 18px !important;
+  background:#f8f7f3 !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.reader-side-head{
+  margin:0 0 10px !important;
+  padding:0 0 6px !important;
+  border-bottom:2px solid #b51d25 !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:15px !important;
+  font-weight:700 !important;
+  color:#222 !important;
+}
+.reader-side-head span{
+  display:inline-block !important;
+  padding:2px 8px !important;
+  background:#eee9df !important;
+  border-left:3px solid #b51d25 !important;
+}
+.reader-side-list{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+}
+.reader-side-card{
+  display:grid !important;
+  grid-template-columns:72px minmax(0,1fr) !important;
+  gap:9px !important;
+  padding:7px !important;
+  background:#fff !important;
+  border:1px solid #dcd7cf !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+  text-decoration:none !important;
+}
+.reader-side-card:hover{
+  transform:none !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.08) !important;
+  border-color:#c8c0b5 !important;
+}
+.reader-side-card img,
+.reader-side-fallback{
+  width:72px !important;
+  height:58px !important;
+  object-fit:cover !important;
+  border-radius:2px !important;
+}
+.reader-side-title{
+  display:block !important;
+  color:#222 !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:11.5px !important;
+  line-height:1.45 !important;
+  font-weight:700 !important;
+}
+.reader-side-cat{
+  display:block !important;
+  color:#b51d25 !important;
+  font-size:9px !important;
+  line-height:1.2 !important;
+  margin-bottom:2px !important;
+}
+.reader-side-date{
+  display:block !important;
+  margin-top:2px !important;
+  color:#888 !important;
+  font-size:9px !important;
+}
+
+/* নিচের মন্তব্য */
+.reader-comments{
+  display:block !important;
+  background:#fff !important;
+  border-top:1px solid #ddd !important;
+  padding:26px 0 38px !important;
+}
+.reader-comments-inner{
+  width:100% !important;
+  max-width:1140px !important;
+  margin:0 auto !important;
+}
+.comments-heading{
+  max-width:810px !important;
+  border-bottom:2px solid #b51d25 !important;
+  padding:0 0 7px !important;
+  margin:0 0 15px !important;
+}
+.comments-heading .comments-kicker{display:none !important;}
+.comments-heading h2{
+  display:inline-block !important;
+  margin:0 !important;
+  padding:3px 9px !important;
+  background:#eee9df !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:17px !important;
+  color:#222 !important;
+}
+.comments-heading p{
+  margin:7px 0 0 !important;
+  font-size:11px !important;
+  color:#777 !important;
+}
+.comment-form{
+  max-width:810px !important;
+  margin:0 !important;
+  padding:15px !important;
+  background:#faf9f6 !important;
+  border:1px solid #ddd7cd !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+}
+.comment-form input,.comment-form textarea{
+  border:1px solid #d7d1c7 !important;
+  border-radius:3px !important;
+  background:#fff !important;
+  font-family:'Noto Serif Bengali',serif !important;
+  font-size:14px !important;
+}
+#commentSubmit{
+  background:#b51d25 !important;
+  border-radius:3px !important;
+}
+.comments-list{max-width:810px !important;margin-top:20px !important;}
+
+/* bottom footer */
+.footer-strip{
+  background:#98938d !important;
+  color:#fff !important;
+  border:0 !important;
+}
+.footer-strip a,.footer-strip button{color:#fff !important;}
+
+/* responsive */
+@media(max-width:1000px){
+  .read-layout{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:0 !important;
+    max-width:900px !important;
+  }
+  .reader-side-column{
+    position:static !important;
+    padding:22px 18px 10px !important;
+  }
+  .reader-side-list{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  .reader-comments-inner{padding:0 18px !important;}
+  .comments-heading,.comment-form,.comments-list{max-width:none !important;}
+}
+@media(max-width:600px){
+  .header{padding:18px 14px 13px !important;}
+  .brand .name{font-size:44px !important;}
+  .brand .tagline{font-size:10px !important;}
+  .nav{overflow-x:auto !important;}
+  .nav ul{min-width:max-content !important;}
+  .nav ul li a{font-size:12px !important;padding:10px 9px !important;}
+  .a4-page{padding:18px 14px 42px !important;}
+  .a4-title,.a4-title.bn,.a4-title:not(.bn){font-size:22px !important;}
+  .a4-cover{max-width:100% !important;margin:20px auto 28px !important;}
+  .a4-body{font-size:16px !important;line-height:1.9 !important;}
+  .a4-body.en{font-size:17px !important;}
+  .reader-side-list{grid-template-columns:1fr !important;}
+  .reader-comments{padding-top:22px !important;}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">মূল লেখায় যান / Skip to content</a>
@@ -2757,7 +3172,6 @@ if (new URLSearchParams(location.search).get('preview') === '1') {
           '<div class="a4-body bn">' + pData.body + '</div></div>';
       }
       var ls = document.getElementById('loadingState'); if (ls) ls.remove();
-      var rc = document.getElementById('readerComments'); if (rc) rc.style.display = 'none';
       var bb = document.getElementById('bottomBackBar'); if (bb) bb.innerHTML = '<a href="dashboard.html" class="back-link">← সম্পাদনায় ফিরুন</a>';
       localStorage.removeItem('mauvi_preview_post');
     }
