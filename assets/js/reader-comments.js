@@ -1,10 +1,18 @@
 (function(){
+  const slug=(location.pathname.match(/\/posts\/([^/]+)\.html$/)||[])[1]||"";
+  if(!slug)return;
+  let section=document.getElementById('readerComments');
+  if(!section){
+    const back=document.querySelector('.back');
+    section=document.createElement('section'); section.className='reader-comments'; section.id='readerComments';
+    section.innerHTML='<div class="reader-comments-inner"><div class="comments-heading"><span class="comments-kicker">Readers\' voices</span><h2>পাঠকের কথা</h2><p>লেখাটি নিয়ে আপনার ভাবনা জানাতে পারেন। শুধু নাম লিখুন, সাইন ইন লাগবে না।</p></div><form id="commentForm" class="comment-form"><label for="commentName">আপনার নাম</label><input id="commentName" maxlength="60" required placeholder="নাম লিখুন"><label for="commentText">আপনার মন্তব্য</label><textarea id="commentText" rows="4" maxlength="2000" required placeholder="লেখাটি পড়ে আপনার মতামত লিখুন…"></textarea><div class="comment-help-row"><span>শালীন ও বিষয়ভিত্তিক মন্তব্য করুন।</span><span id="commentCount">০ / ২০০০</span></div><label class="comment-honeypot" for="commentWebsite">ওয়েবসাইট</label><input class="comment-honeypot" id="commentWebsite" type="text" tabindex="-1" autocomplete="off"><div class="comment-form-bottom"><span id="commentStatus"></span><button type="submit" id="commentSubmit">মন্তব্য প্রকাশ করুন</button></div></form><div class="comments-list"><h3 class="comments-list-title">পাঠকদের মন্তব্য</h3><div id="commentsList"><p class="comments-loading">মন্তব্য লোড হচ্ছে…</p></div></div></div>';
+    (back?.parentNode||document.querySelector('.auvi-reader-layout')||document.body).insertBefore(section,back||null);
+  }
   const form=document.getElementById('commentForm'); if(!form||!window.supabase)return;
   const url=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_URL)||"https://voswrndbxrsaqfzwffhh.supabase.co";
   const key=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_ANON_KEY)||"sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
   const client=window.supabase.createClient(url,key), list=document.getElementById('commentsList'), status=document.getElementById('commentStatus');
   const submit=document.getElementById('commentSubmit'), name=document.getElementById('commentName'), text=document.getElementById('commentText'), hp=document.getElementById('commentWebsite'), count=document.getElementById('commentCount');
-  const slug=(location.pathname.match(/\/posts\/([^/]+)\.html$/)||[])[1]||"";
   const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
   const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   const setStatus=(s,e)=>{status.textContent=s;status.style.color=e?"#9b2c2c":"#6B5A48"};
