@@ -17,7 +17,7 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
 .meta{font-family:"Noto Serif Bengali","Noto Serif",serif!important;color:#888!important;font-size:10px!important;text-align:center!important;margin:0 0 20px!important;padding-bottom:9px!important;border-bottom:1px solid #ddd8cf!important}
 .cover{display:block!important;width:auto!important;max-width:72%!important;height:auto!important;max-height:430px!important;object-fit:contain!important;margin:22px auto 30px!important}
 .article-body{max-width:900px!important;margin:0 auto!important;font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:18px!important;line-height:2!important;color:#29251f!important;text-align:justify!important;text-justify:inter-word!important;hyphens:none!important}
-.article-body p{margin:0 0 1.12em!important;text-align:justify!important}
+.article-body p{margin:0 0 1.12em!important;text-align:justify!important}.article-body [style*="font-size"]{font-size:inherit!important}.article-body font{font-size:inherit!important}
 .article-body h2,.article-body h3{font-family:"Noto Serif Bengali",serif!important;color:#333!important;line-height:1.5!important;text-align:left!important;border-bottom:1px solid #ddd8cf!important;padding-bottom:5px!important}
 .article-body img{max-width:100%!important;height:auto!important}
 .tags{max-width:760px!important;margin:22px auto!important;color:#777!important;font-size:12px!important}
