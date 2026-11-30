@@ -102,3 +102,5 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
 .page .brand{color:#a71920!important}.page nav{background:#77745f!important;padding:8px 12px!important}.page nav a{color:#fff!important}
 .page .article-body{font-size:18px!important;line-height:2!important;text-align:justify!important;text-justify:inter-word!important}
 @media(max-width:640px){.page main{padding:24px 18px 40px!important}.page .article-body{font-size:18px!important;line-height:1.95!important}.page main h1{font-size:27px!important;line-height:1.45!important;color:#a71920!important}}
+
+.auvi-side-card .side-readers,.page-wrap .side-card .side-readers{display:block!important;margin-top:3px!important;font:11px/1.4 "Noto Serif Bengali",serif!important;color:#8f171d!important}
