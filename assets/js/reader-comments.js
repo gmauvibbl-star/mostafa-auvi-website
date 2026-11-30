@@ -40,7 +40,8 @@
   }
   async function views(){
     try{
-      const r=await fetch(url+"/rest/v1/rpc/record_post_view",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_slug:slug})});
+      await fetch(url+"/rest/v1/rpc/record_post_view",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_slug:slug})}).catch(()=>{});
+      const r=await fetch(url+"/rest/v1/rpc/get_post_reader_count?p_slug="+encodeURIComponent(slug),{headers:{apikey:key,Authorization:"Bearer "+key}});
       const n=await r.json(); const vc=document.getElementById("readerViewCount"); if(vc)vc.textContent=bn(Number(n)||0);
     }catch(e){
       try{const r=await fetch(url+"/rest/v1/rpc/get_post_reader_count",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_slug:slug})});const n=await r.json();const vc=document.getElementById("readerViewCount");if(vc)vc.textContent=bn(Number(n)||0)}catch(_){}
