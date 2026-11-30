@@ -2370,6 +2370,90 @@ body {
   .a4-body.en { font-size:18px !important; }
 }
 </style>
+<style id="reader-galpopath-style-20261201">
+/* পাঠ-পাতা: দুই পাশে এক অলিভ রঙ, মাঝে লেখা, ডানে অন্য লেখার ছবিসহ তালিকা; স্টাইলিশ হেডার-ফুটার */
+:root{--read-olive:#77784a;--hf-night:#07221f;--hf-teal:#0F3D3E;--hf-moss:#2f5d4a;--hf-gold:#D4B468;--hf-crimson:#a91920;--hf-cream:#FAF4E8;}
+html:not(.reader-focus-mode),
+body:not(.reader-focus-mode){background:var(--read-olive)!important;}
+html body .page-wrap:has(.read-main){box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 40px rgba(30,34,12,.35)!important;background:var(--read-olive)!important;}
+.read-main{background:var(--read-olive)!important;}
+
+/* ---------- লেআউট: বামে লেখা, ডানে ছবিসহ লিংক-তালিকা ---------- */
+@media(min-width:1001px){
+  html body .page-wrap:has(.read-main){max-width:1260px!important;width:100%!important;}
+  .read-main{padding:30px 26px 56px!important;}
+  .back-bar,.read-layout{max-width:1200px!important;}
+  .read-layout{grid-template-columns:minmax(0,1fr) 330px!important;gap:26px!important;align-items:start;}
+  .a4-page{padding:46px 56px 56px!important;}
+  .a4-body,.a4-body.en{max-width:760px!important;}
+  .reader-comments-inner{max-width:1000px!important;}
+  .reader-side-column{position:sticky!important;top:16px;opacity:1!important;max-width:none;width:auto;margin:0;
+    background:#f5eedc;border-radius:3px;padding:16px 14px 14px;box-shadow:0 8px 24px rgba(30,34,12,.25);
+    border-top:4px solid var(--hf-crimson);}
+  .reader-side-list{display:flex!important;flex-direction:column;gap:12px;}
+  .reader-side-card{grid-template-columns:112px minmax(0,1fr)!important;gap:11px!important;padding:8px!important;
+    background:#fffaf0!important;border:1px solid #e3d6b8!important;border-radius:3px;}
+  .reader-side-card img,.reader-side-fallback{width:112px!important;height:84px!important;object-fit:cover;border-radius:2px;}
+  .reader-side-card:hover{border-color:var(--hf-crimson)!important;transform:translateY(-1px);}
+}
+
+/* ---------- উপরের তারিখ/ভাষা বার ---------- */
+html body .page-wrap .utility-bar{
+  background:linear-gradient(90deg,var(--hf-night),var(--hf-teal) 55%,var(--hf-moss))!important;
+  border-bottom:1px solid rgba(212,180,104,.35)!important;box-shadow:none!important;}
+
+/* ---------- হেডার ---------- */
+html body .page-wrap header.header{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(212,180,104,.20),transparent 55%),
+    radial-gradient(ellipse at 92% 100%,rgba(169,25,32,.22),transparent 50%),
+    linear-gradient(120deg,var(--hf-night) 0%,var(--hf-teal) 48%,var(--hf-moss) 100%)!important;
+  border-bottom:0!important;position:relative;box-shadow:0 6px 18px rgba(7,34,31,.35)!important;}
+html body .page-wrap header.header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,var(--hf-gold),var(--hf-crimson) 30%,var(--hf-gold) 50%,var(--hf-crimson) 70%,var(--hf-gold));}
+.header .brand .name{color:var(--hf-cream)!important;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.35);}
+.header .brand .name .first{color:var(--hf-gold)!important;}
+.header .brand .tagline{color:#e6dcc0!important;}
+.header .brand .tagline .dot{color:var(--hf-gold)!important;margin:0 8px;}
+.header .subscribe-btn{
+  background:linear-gradient(135deg,var(--hf-gold),#b89248)!important;color:#1a1410!important;
+  border:0!important;border-radius:999px!important;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.28);}
+.header .subscribe-btn svg{fill:#1a1410!important;}
+.header .subscribe-btn:hover{filter:brightness(1.07);transform:translateY(-1px);}
+
+/* ---------- নেভিগেশন বার ---------- */
+html body .page-wrap .nav{
+  background:linear-gradient(90deg,#082826,#0d3836 50%,#082826)!important;
+  border-top:1px solid rgba(212,180,104,.30)!important;border-bottom:2px solid rgba(212,180,104,.55)!important;}
+html body .page-wrap .nav a{color:#efe6cb!important;}
+html body .page-wrap .nav a:hover,
+html body .page-wrap .nav a.current{color:#1a1410!important;background:var(--hf-gold)!important;border-radius:3px;}
+
+/* ---------- ফুটার ---------- */
+html body .page-wrap .footer-strip{
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(212,180,104,.16),transparent 55%),
+    linear-gradient(135deg,var(--hf-night) 0%,var(--hf-teal) 55%,var(--hf-moss) 100%)!important;
+  border-top:0!important;position:relative;padding-top:34px!important;color:var(--hf-cream)!important;}
+html body .page-wrap .footer-strip::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,var(--hf-crimson),var(--hf-gold) 35%,var(--hf-gold) 65%,var(--hf-crimson));}
+.footer-strip .left{color:var(--hf-gold)!important;font-size:17px!important;text-align:center;}
+.footer-strip .left .author{color:var(--hf-cream)!important;letter-spacing:.08em;margin-right:8px;}
+.footer-strip .right{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.footer-strip .right a{
+  color:#efe6cb!important;border:1px solid rgba(212,180,104,.45);border-radius:999px;padding:4px 14px;
+  background:rgba(255,255,255,.05);}
+.footer-strip .right a:hover{background:var(--hf-gold);color:#1a1410!important;}
+.footer-strip .author-login-btn{
+  background:transparent!important;color:var(--hf-gold)!important;border:1px solid var(--hf-gold)!important;border-radius:999px;}
+.footer-strip .author-login-btn svg{fill:var(--hf-gold)!important;}
+.footer-strip .author-login-btn:hover{background:var(--hf-gold)!important;color:#1a1410!important;}
+.footer-strip .author-login-btn:hover svg{fill:#1a1410!important;}
+</style>
+
+
 </head>
 <body>
 <a class="skip-link" href="#main-content">মূল লেখায় যান / Skip to content</a>
