@@ -66,6 +66,18 @@ body::before{content:"";position:fixed;inset:0;z-index:3000;pointer-events:none;
 #cursorRing.hot::before{inset:0;opacity:.9}
 @media (pointer:coarse){#cursorRing{display:none}}
 
+/* হিরো ব্যানারের ঘূর্ণায়মান লেখক-সিল */
+.hero-seal{position:absolute;z-index:3;right:clamp(22px,8vw,120px);top:42%;width:clamp(82px,10vw,126px);aspect-ratio:1;border:1px solid rgba(176,58,38,.45);border-radius:50%;display:grid;place-items:center;background:rgba(246,241,231,.82);backdrop-filter:blur(3px);box-shadow:0 8px 28px rgba(29,23,16,.08)}
+.hero-seal svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);overflow:visible;animation:heroSealSpin 18s linear infinite}
+.hero-seal text{font:600 9px var(--serif-en);letter-spacing:1.5px;fill:var(--ink)}
+.hero-seal span{display:grid;place-items:center;width:42%;aspect-ratio:1;background:var(--accent);color:var(--paper);font:800 1.4rem var(--serif-bn);border-radius:50%}
+@keyframes heroSealSpin{to{transform:rotate(360deg)}}
+.auvi-factual-about{grid-template-columns:minmax(0,1fr)}
+.writing-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.writing-links a{padding:18px 20px;border:1px solid var(--line);color:var(--ink);font:600 1rem var(--serif-bn);transition:background .25s,color .25s}
+.writing-links a:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:640px){.hero-seal{top:35%;right:5%;width:78px}.hero-seal text{font-size:8px}.writing-links{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hero-seal svg{animation:none}}
 /* ═══════════ লোডার ═══════════ */
 .loader{position:fixed;inset:0;z-index:2000;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:transform .85s var(--ease)}
 .loader.done{transform:translateY(-101%)}
@@ -423,9 +435,8 @@ body.ready .hero-foot{opacity:1}
       <ul class="nav-links">
         <li><a class="nav-link" href="#about">পরিচিতি</a></li>
         <li><a class="nav-link" href="#books">গ্রন্থাবলি</a></li>
-        <li><a class="nav-link" href="#quotes">উদ্ধৃতি</a></li>
-        <li><a class="nav-link" href="#journey">যাত্রা</a></li>
-        <li><a class="nav-link" href="#writings">লেখা</a></li>
+        <li><a class="nav-link" href="#chandradwip">চন্দ্রদ্বীপ</a></li>
+        <li><a class="nav-link" href="#writings">নির্বাচিত লেখা</a></li>
         <li><a class="nav-link" href="#contact">যোগাযোগ</a></li>
       </ul>
     </nav>
@@ -437,10 +448,9 @@ body.ready .hero-foot{opacity:1}
 <div class="m-overlay" id="menuOverlay" aria-hidden="true">
   <a class="m-link" href="#about"><span class="m-num">০১</span>পরিচিতি</a>
   <a class="m-link" href="#books"><span class="m-num">০২</span>গ্রন্থাবলি</a>
-  <a class="m-link" href="#quotes"><span class="m-num">০৩</span>উদ্ধৃতি</a>
-  <a class="m-link" href="#journey"><span class="m-num">০৪</span>যাত্রাপঞ্জি</a>
-  <a class="m-link" href="#writings"><span class="m-num">০৫</span>নির্বাচিত লেখা</a>
-  <a class="m-link" href="#contact"><span class="m-num">০৬</span>যোগাযোগ</a>
+  <a class="m-link" href="#chandradwip"><span class="m-num">০৩</span>চন্দ্রদ্বীপ</a>
+  <a class="m-link" href="#writings"><span class="m-num">০৪</span>নির্বাচিত লেখা</a>
+  <a class="m-link" href="#contact"><span class="m-num">০৫</span>যোগাযোগ</a>
   <p class="m-foot">মোস্তফা অভি · কথাসাহিত্যিক · ঢাকা, বাংলাদেশ</p>
 </div>
 
@@ -449,6 +459,9 @@ body.ready .hero-foot{opacity:1}
 <!-- ═══════════ হিরো ═══════════ -->
 <section class="hero" id="home">
   <div class="hero-glyph" aria-hidden="true">অ</div>
+  <div class="hero-seal" aria-label="Mostafa Auvi · কথাসাহিত্যিক">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="hero-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#hero-seal-path">MOSTAFA AUVI · কথাসাহিত্যিক · MOSTAFA AUVI ·</textPath></text></svg><span>অ</span>
+  </div>
   <div class="container hero-inner">
     <p class="hero-kicker">কথাসাহিত্যিক — ঢাকা, বাংলাদেশ</p>
     <h1 class="hero-name">
@@ -463,9 +476,9 @@ body.ready .hero-foot{opacity:1}
     </div>
     <div class="hero-foot">
       <div class="h-stats">
-        <div class="h-stat"><b>০৬</b><span>প্রকাশিত গ্রন্থ</span></div>
-        <div class="h-stat"><b>১৭</b><span>বছরের লেখালেখি</span></div>
-        <div class="h-stat"><b>১০০+</b><span>প্রকাশিত গল্প</span></div>
+        <div class="h-stat"><b>০৩</b><span>প্রকাশিত বই</span></div>
+        <div class="h-stat"><b>১০</b><span>বছরের লেখালেখি · ২০১৬–২০২৬</span></div>
+        <div class="h-stat"><b>৬০০+</b><span>অনূদিত বিদেশি গল্প · প্রায়</span></div>
       </div>
       <a class="scroll-cue" href="#about">স্ক্রল<span class="cue-line"></span></a>
     </div>
@@ -493,91 +506,25 @@ body.ready .hero-foot{opacity:1}
 </div>
 
 <!-- ═══════════ ০১ · পরিচিতি ═══════════ -->
-<section class="sec" id="about">
-  <div class="container">
-    <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num">০১</span><span class="sec-label">About the Author</span></div>
-      <h2>লেখকের কথা</h2>
-      <div class="sec-rule"></div>
-    </header>
-    <div class="about-grid">
-      <figure class="portrait reveal">
-        <div class="portrait-frame">
-          <!-- দ্রষ্টব্য: নিজের ছবি দিয়ে বদলান — সাইটের সবচেয়ে জরুরি ভিজ্যুয়াল -->
-          <img src="https://picsum.photos/seed/auvi-portrait/840/1050.jpg" alt="কথাসাহিত্যিক মোস্তফা অভির প্রতিকৃতি" width="840" height="1050" loading="lazy">
-        </div>
-        <figcaption>মোস্তফা অভি · ঢাকা</figcaption>
-        <div class="badge" aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <defs><path id="cir" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
-            <text><textPath href="#cir">MOSTAFA AUVI · কথাসাহিত্য · মানুষ ·</textPath></text>
-          </svg>
-          <span class="badge-core">অ</span>
-        </div>
-      </figure>
-      <div class="bio">
-        <div class="reveal">
-          <p>মোস্তফা অভি বাংলাদেশের সমকালীন বাংলা কথাসাহিত্যের এক পরিচিত নাম — ঔপন্যাসিক ও গল্পকার। ২০০৮ সালে কিশোর বয়সে প্রথম ছোটগল্প প্রকাশের মধ্য দিয়ে তাঁর লেখালেখির শুরু; তখন থেকে টানা সতেরো বছর ধরে নিয়মিত লিখছেন।</p>
-          <p>গ্রামের মাটি আর শহরের কংক্রিট — দুই জগতের মাঝে দাঁড়িয়ে থাকা মানুষগুলোই তাঁর লেখার প্রধান বিষয়। নদী, প্রবাস, স্মৃতি আর পরিচয়ের সন্ধান তাঁর ছয়টি গ্রন্থে বারবার ফিরে আসে — কখনো উপন্যাসের প্রশস্ত ক্যানভাসে, কখনো ছোটগল্পের ঘন সংকোচনে, কখনো নোভেলার মধ্যপথে।</p>
-        </div>
-        <blockquote class="pullquote reveal">"লেখা আমার কাছে সাজসজ্জা নয় — এটি নিঃশ্বাসের মতো নিয়মিত, আর রক্তের মতো জরুরি।"
-          <small>— এক সাক্ষাৎকার থেকে</small>
-        </blockquote>
-        <p class="reveal">বর্তমানে তিনি ঢাকায় বসবাস করেন এবং একটি সাহিত্য পত্রিকার সম্পাদনার দায়িত্বে আছেন। লেখালেখির পাশাপাশি তরুণ গল্পকারদের নিয়ে নিয়মিত কর্মশালা পরিচালনা করেন।</p>
-        <div class="stats reveal">
-          <div class="stat"><span class="stat-n" data-count="6" data-pad="2">০০</span><span class="stat-l">প্রকাশিত গ্রন্থ</span></div>
-          <div class="stat"><span class="stat-n" data-count="17">০</span><span class="stat-l">বছরের লেখালেখি</span></div>
-          <div class="stat"><span class="stat-n" data-count="100" data-suffix="+">০</span><span class="stat-l">প্রকাশিত গল্প</span></div>
-          <div class="stat"><span class="stat-n" data-count="4">০</span><span class="stat-l">পুরস্কার ও সম্মাননা</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="about"><div class="container">
+<header class="sec-head reveal"><div class="sec-meta"><span class="sec-num">০১</span><span class="sec-label">About the Author</span></div><h2>লেখকের কথা</h2><div class="sec-rule"></div></header>
+<div class="about-grid auvi-factual-about"><div class="bio"><div class="reveal">
+<p>মোস্তফা অভির জন্ম ২৫ সেপ্টেম্বর ১৯৮২, পটুয়াখালী সদর উপজেলার বড় বিঘাইয়ে। পেশায় তিনি একজন ব্যাংকার। ২০১৬ সাল থেকে বাংলা ভাষায় গল্প, উপন্যাস, প্রবন্ধ ও সাহিত্যসমালোচনা লিখছেন। তাঁর প্রথম গল্প ‘বাজপাখির পুনর্জন্ম’ প্রকাশিত হয় দৈনিক সোনার দেশ পত্রিকায়।</p>
+<p>তাঁর প্রকাশিত বই তিনটি—‘বাজপাখির পুনর্জন্ম’ (২০১৭), ‘সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত’ (২০১৯) এবং ‘বেড়ালের কোয়ারেন্টাইন’ (২০২২)। কথাসাহিত্যের পাশাপাশি তিনি বিদেশি গল্প অনুবাদ করেন; এ পর্যন্ত প্রায় ছয়শ গল্প অনুবাদ করেছেন।</p>
+<p>‘চন্দ্রদ্বীপ’ নামে একটি ঐতিহাসিক উপন্যাসের পাণ্ডুলিপি নিয়ে কাজ করছেন তিনি। উপন্যাসটির সময়কাল ১৮৮০ থেকে ১৯৪৭।</p></div>
+<div class="stats reveal"><div class="stat"><span class="stat-n">০৩</span><span class="stat-l">প্রকাশিত বই</span></div><div class="stat"><span class="stat-n">২০১৬</span><span class="stat-l">লেখালেখির শুরু</span></div><div class="stat"><span class="stat-n">৬০০+</span><span class="stat-l">অনূদিত বিদেশি গল্প · প্রায়</span></div></div></div></div></div></section>
 
 <!-- ═══════════ ০২ · গ্রন্থাবলি ═══════════ -->
-<section class="sec dark" id="books">
-  <div class="container">
-    <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num">০২</span><span class="sec-label">Books &amp; Fiction</span></div>
-      <h2>গ্রন্থাবলি</h2>
-      <div class="sec-rule"></div>
-    </header>
-    <p class="lead reveal">ছয়টি গ্রন্থ — উপন্যাস, গল্প ও নোভেলা। তাক থেকে বই টানুন: কভারে ক্লিক করলেই বিবরণ, উদ্ধৃতি ও কেনার ঠিকানা।</p>
-
-    <div class="filters reveal" role="group" aria-label="গ্রন্থ ফিল্টার">
-      <button class="filter-btn active" data-filter="all">সব গ্রন্থ</button>
-      <button class="filter-btn" data-filter="novel">উপন্যাস</button>
-      <button class="filter-btn" data-filter="story">গল্প</button>
-      <button class="filter-btn" data-filter="novella">নোভেলা</button>
-    </div>
-
-    <div class="shelf-wrap reveal">
-      <div class="shelf" id="shelf">
-        <button class="book v1" data-id="0" data-cat="novel" aria-haspopup="dialog">
-          <span class="book-cover"><span class="cv-label">উপন্যাস</span><span class="cv-title">নদীর নাম<br>ভুলে যাই</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০১৬</span></span>
-        </button>
-        <button class="book v3" data-id="1" data-cat="story" aria-haspopup="dialog">
-          <span class="book-cover"><span class="cv-orn" aria-hidden="true"></span><span class="cv-label">গল্পগ্রন্থ</span><span class="cv-title">লবণের<br>ঘুম</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০১৮</span></span>
-        </button>
-        <button class="book v4" data-id="2" data-cat="novel" aria-haspopup="dialog">
-          <span class="book-cover"><span class="cv-label">উপন্যাস</span><span class="cv-title">অদৃশ্য শহরের<br>মানচিত্র</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০২১</span></span>
-        </button>
-        <button class="book v5" data-id="3" data-cat="story" aria-haspopup="dialog">
-          <span class="book-cover"><span class="cv-label">গল্পগ্রন্থ</span><span class="cv-band"><span class="cv-title">চিঠির নিচে চাঁদ</span></span><span class="cv-title-rest"></span><span class="cv-author">মোস্তফা অভি · ২০২২</span></span>
-        </button>
-        <button class="book v6" data-id="4" data-cat="novella" aria-haspopup="dialog">
-          <span class="book-cover"><span class="cv-label">নোভেলা</span><span class="cv-title">সীমান্তের<br>ঘর</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০২৩</span></span>
-        </button>
-        <button class="book v2" data-id="5" data-cat="novel" aria-haspopup="dialog">
-          <span class="book-cover"><span class="cv-orn" aria-hidden="true"></span><span class="cv-label">উপন্যাস</span><span class="cv-title">কালো ধানের<br>গল্প</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০২৪</span></span>
-        </button>
-      </div>
-      <div class="shelf-bar" aria-hidden="true"></div>
-      <p class="shelf-hint"><svg class="ic"><use href="#i-book"/></svg> বইয়ের কভারে ক্লিক করুন — বিস্তারিত, উদ্ধৃতি ও কেনার লিংক খুলবে</p>
-    </div>
-  </div>
-</section>
+<section class="sec dark" id="books"><div class="container">
+<header class="sec-head reveal"><div class="sec-meta"><span class="sec-num">০২</span><span class="sec-label">Books &amp; Fiction</span></div><h2>গ্রন্থাবলি</h2><div class="sec-rule"></div></header>
+<p class="lead reveal">এ পর্যন্ত প্রকাশিত তিনটি বই। প্রচ্ছদে ক্লিক করলে বইয়ের সংক্ষিপ্ত পরিচিতি ও অনলাইন অনুসন্ধানের লিংক পাওয়া যাবে।</p>
+<div class="filters reveal" role="group" aria-label="গ্রন্থ ফিল্টার"><button class="filter-btn active" data-filter="all">সব বই</button><button class="filter-btn" data-filter="story">গল্পগ্রন্থ</button><button class="filter-btn" data-filter="nonfiction">আইন ও ভূমি-বিষয়ক</button></div>
+<div class="shelf-wrap reveal"><div class="shelf" id="shelf">
+<button class="book v1" data-id="0" data-cat="story" aria-haspopup="dialog"><span class="book-cover"><span class="cv-label">গল্পগ্রন্থ</span><span class="cv-title">বাজপাখির<br>পুনর্জন্ম</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০১৭</span></span></button>
+<button class="book v2" data-id="1" data-cat="nonfiction" aria-haspopup="dialog"><span class="book-cover"><span class="cv-orn" aria-hidden="true"></span><span class="cv-label">আইন ও ভূমি</span><span class="cv-title">সিএস খতিয়ান<br>ও একটি মামলার<br>ইতিবৃত্ত</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০১৯</span></span></button>
+<button class="book v3" data-id="2" data-cat="story" aria-haspopup="dialog"><span class="book-cover"><span class="cv-orn" aria-hidden="true"></span><span class="cv-label">গল্পগ্রন্থ</span><span class="cv-title">বেড়ালের<br>কোয়ারেন্টাইন</span><span class="cv-author">মোস্তফা অভি</span><span class="cv-year">২০২২</span></span></button>
+</div><div class="shelf-bar" aria-hidden="true"></div><p class="shelf-hint"><svg class="ic"><use href="#i-book"/></svg> বইয়ের কভারে ক্লিক করুন — বইয়ের পরিচিতি ও অনুসন্ধানের লিংক খুলবে</p></div>
+</div></section>
 
 <!-- গ্রন্থ-মডাল -->
 <div class="modal" id="bookModal" aria-hidden="true">
@@ -605,102 +552,26 @@ body.ready .hero-foot{opacity:1}
 </div>
 
 <!-- ═══════════ ০৩ · উদ্ধৃতি ═══════════ -->
-<section class="sec quotes" id="quotes">
-  <div class="container">
-    <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num">০৩</span><span class="sec-label">From the Books</span></div>
-      <h2>উদ্ধৃতির ঝুড়ি</h2>
-      <div class="sec-rule"></div>
-    </header>
-    <div class="reveal">
-      <span class="q-mark" aria-hidden="true">"</span>
-      <div class="q-viewport">
-        <div class="q-track" id="qTrack">
-          <figure class="q-slide">
-            <blockquote>মানুষ নদীর মতো — নাম বদলায়, স্রোত বদলায় না।</blockquote>
-            <figcaption>— <b>নদীর নাম ভুলে যাই</b>, উপন্যাস · ২০১৬</figcaption>
-          </figure>
-          <figure class="q-slide">
-            <blockquote>শহর যত বড় হয়, মানুষ তত অদৃশ্য হয়ে যায়।</blockquote>
-            <figcaption>— <b>অদৃশ্য শহরের মানচিত্র</b>, উপন্যাস · ২০২১</figcaption>
-          </figure>
-          <figure class="q-slide">
-            <blockquote>গল্প মিথ্যা নয়; গল্প সত্যের সবচেয়ে নিরীহ বেশ।</blockquote>
-            <figcaption>— <b>লবণের ঘুম</b>, গল্পগ্রন্থ · ২০১৮</figcaption>
-          </figure>
-          <figure class="q-slide">
-            <blockquote>প্রতিটি চিঠি একা মানুষের প্রথম আলো।</blockquote>
-            <figcaption>— <b>চিঠির নিচে চাঁদ</b>, গল্পগ্রন্থ · ২০২২</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="q-ctrl">
-        <button class="q-arrow" id="qPrev" aria-label="আগের উদ্ধৃতি"><svg class="ic"><use href="#i-chev-left"/></svg></button>
-        <div class="q-dots" role="group" aria-label="উদ্ধৃতি নির্বাচন">
-          <button class="q-dot active" aria-label="উদ্ধৃতি ১"></button>
-          <button class="q-dot" aria-label="উদ্ধৃতি ২"></button>
-          <button class="q-dot" aria-label="উদ্ধৃতি ৩"></button>
-          <button class="q-dot" aria-label="উদ্ধৃতি ৪"></button>
-        </div>
-        <button class="q-arrow" id="qNext" aria-label="পরের উদ্ধৃতি"><svg class="ic"><use href="#i-chev-right"/></svg></button>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ═══════════ ০৪ · যাত্রাপঞ্জি ═══════════ -->
-<section class="sec" id="journey">
-  <div class="container">
-    <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num">০৪</span><span class="sec-label">The Journey</span></div>
-      <h2>সাহিত্য-যাত্রা</h2>
-      <div class="sec-rule"></div>
-    </header>
-    <ol class="tl">
-      <li class="tl-item reveal"><span class="tl-year">২০০৮</span><div class="tl-body"><h3>প্রথম গল্প</h3><p>স্কুল বেঞ্চে বসে লেখা প্রথম ছোটগল্প প্রকাশিত হয় কিশোর সাহিত্য পত্রিকায়।</p></div></li>
-      <li class="tl-item reveal"><span class="tl-year">২০১২</span><div class="tl-body"><h3>নিয়মিত প্রকাশ</h3><p>জাতীয় দৈনিকের সাহিত্য পাতায় নিয়মিত ছোটগল্প প্রকাশ শুরু; পাঠক-মন জয়ের প্রথম স্বীকৃতি।</p></div></li>
-      <li class="tl-item reveal"><span class="tl-year">২০১৬</span><div class="tl-body"><h3>প্রথম উপন্যাস</h3><p>"নদীর নাম ভুলে যাই" প্রকাশিত — একুশে বইমেলায় ব্যাপক আলোচিত হয়।</p></div></li>
-      <li class="tl-item reveal"><span class="tl-year">২০১৮</span><div class="tl-body"><h3>গল্পগ্রন্থ ও স্বীকৃতি</h3><p>"লবণের ঘুম" প্রকাশ; যুব সাহিত্যিক পুরস্কারে ভূষিত।</p></div></li>
-      <li class="tl-item reveal"><span class="tl-year">২০২১</span><div class="tl-body"><h3>সমালোচিত সাফল্য</h3><p>"অদৃশ্য শহরের মানচিত্র" প্রকাশ — সমালোচকদের প্রশংসা অর্জন করে উপন্যাসটি।</p></div></li>
-      <li class="tl-item reveal"><span class="tl-year">২০২৪</span><div class="tl-body"><h3>আন্তর্জাতিক মঞ্চ</h3><p>"কালো ধানের গল্প" প্রকাশ; আন্তর্জাতিক লেখক সম্মেলনে বাংলাদেশের প্রতিনিধিত্ব।</p></div></li>
-    </ol>
-  </div>
-</section>
+
 
 <!-- ═══════════ ০৫ · নির্বাচিত লেখা ═══════════ -->
-<section class="sec" id="writings" style="padding-top:0">
-  <div class="container">
-    <header class="sec-head reveal">
-      <div class="sec-meta"><span class="sec-num">০৫</span><span class="sec-label">Selected Writings</span></div>
-      <h2>নির্বাচিত লেখা</h2>
-      <div class="sec-rule"></div>
-    </header>
-    <div class="wr-list reveal">
-      <div class="wr-item">
-        <button class="wr-head" aria-expanded="false"><span class="wr-num">০১</span><span class="wr-title">একটি অসম্পূর্ণ নদীর গল্প</span><span class="wr-venue">সাহিত্য পত্রিকা</span><span class="wr-year">২০২৩</span><span class="wr-ic"><svg class="ic"><use href="#i-chev-right"/></svg></span></button>
-        <div class="wr-panel"><div class="wr-panel-in"><span class="wr-tag">ছোটগল্প</span><p>"নদীটি মাঝপথে থেমে যায়, যেমন থেমে যায় অসমাপ্ত কথোপকথন। আমি তীরে বসে ভাই — সমাপ্তি কি নদীর একটি সৌন্দর্য ছিল?"</p></div></div>
-      </div>
-      <div class="wr-item">
-        <button class="wr-head" aria-expanded="false"><span class="wr-num">০২</span><span class="wr-title">শহরের ভেতর একটি গ্রাম</span><span class="wr-venue">জাতীয় দৈনিক</span><span class="wr-year">২০২২</span><span class="wr-ic"><svg class="ic"><use href="#i-chev-right"/></svg></span></button>
-        <div class="wr-panel"><div class="wr-panel-in"><span class="wr-tag">গল্প</span><p>"শহর যত বড় হয়, তার ভেতরের গ্রাম তত ছোট হয়। আমরা সবাই কোনো না কোনো গ্রাম থেকে এসেছি — পকেটে ভরা মাটির গন্ধ নিয়ে।"</p></div></div>
-      </div>
-      <div class="wr-item">
-        <button class="wr-head" aria-expanded="false"><span class="wr-num">০৩</span><span class="wr-title">ভাষার সীমান্তে দাঁড়িয়ে</span><span class="wr-venue">অনলাইন সাহিত্য ম্যাগাজিন</span><span class="wr-year">২০২৪</span><span class="wr-ic"><svg class="ic"><use href="#i-chev-right"/></svg></span></button>
-        <div class="wr-panel"><div class="wr-panel-in"><span class="wr-tag">সাক্ষাৎকার</span><p>"আমি মনে করি প্রতিটি লেখক ভাষার সীমান্তে দাঁড়িয়ে থাকেন — এক পায়ে চেনা শব্দে, আরেক পায়ে এমন নীরবতায় যার নাম এখনো হয়নি।"</p></div></div>
-      </div>
-      <div class="wr-item">
-        <button class="wr-head" aria-expanded="false"><span class="wr-num">০৪</span><span class="wr-title">লবণ, ঘুম ও প্রবাস</span><span class="wr-venue">লিটল ম্যাগাজিন</span><span class="wr-year">২০১৯</span><span class="wr-ic"><svg class="ic"><use href="#i-chev-right"/></svg></span></button>
-        <div class="wr-panel"><div class="wr-panel-in"><span class="wr-tag">ছোটগল্প</span><p>"প্রবাসী বাবার পাঠানো টাকার সঙ্গে মায়ের চোখের লবণ মেপে মেপে সংসার চালায় বাড়ির ছোট মেয়েটি।"</p></div></div>
-      </div>
-      <div class="wr-item">
-        <button class="wr-head" aria-expanded="false"><span class="wr-num">০৫</span><span class="wr-title">গল্পের নৈতিকতা</span><span class="wr-venue">জাতীয় কথাসাহিত্য সম্মেলন</span><span class="wr-year">২০২৩</span><span class="wr-ic"><svg class="ic"><use href="#i-chev-right"/></svg></span></button>
-        <div class="wr-panel"><div class="wr-panel-in"><span class="wr-tag">ভাষণ</span><p>"গল্প কার্যকারিতার হিসাবে ধরা যায় না; অথচ গল্প ছাড়া একটি জাতি তার ভেতরের হিসাবটুকু হারিয়ে ফেলে।"</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="writings" style="padding-top:0"><div class="container">
+<header class="sec-head reveal"><div class="sec-meta"><span class="sec-num">০৪</span><span class="sec-label">Selected Writings</span></div><h2>নির্বাচিত লেখা</h2><div class="sec-rule"></div></header>
+<div class="writing-links reveal">
+<a href="posts.html?category=kothasahitya&amp;lang=bn">কথাসাহিত্য — গল্প ও উপন্যাস ↗</a>
+<a href="posts.html?category=probandho-sahityasamalochona&amp;lang=bn">প্রবন্ধ ও সাহিত্যসমালোচনা ↗</a>
+<a href="posts.html?category=ain-oadalot&amp;lang=bn">আইন, ভূমি ও আদালত ↗</a>
+<a href="posts.html?category=bhromonkahini&amp;lang=bn">ভ্রমণ ও অনুবাদ ↗</a></div></div></section>
 
 <!-- ═══════════ ০৬ · যোগাযোগ ═══════════ -->
+<section class="sec" id="chandradwip"><div class="container">
+<header class="sec-head reveal"><div class="sec-meta"><span class="sec-num">০৩</span><span class="sec-label">Novel in Progress</span></div><h2>চন্দ্রদ্বীপ</h2><div class="sec-rule"></div></header>
+<p class="lead reveal">চন্দ্রদ্বীপ অঞ্চলের বিঘাই জনপদকে কেন্দ্র করে লেখা একটি ঐতিহাসিক উপন্যাস। কাহিনির সময়কাল ১৮৮০–১৯৪৭। পাণ্ডুলিপির কাজ চলছে; এটি এখনো প্রকাশিত বই নয়।</p>
+<p class="reveal"><a class="btn-ghost" href="posts.html?category=chandradwip&amp;lang=bn">চন্দ্রদ্বীপ-সংক্রান্ত লেখা দেখুন ↗</a></p></div></section>
+
 <section class="sec contact" id="contact">
   <div class="container">
     <header class="sec-head reveal">
@@ -896,26 +767,11 @@ var cio=new IntersectionObserver(function(es){
 },{threshold:.5});
 $$('.stat-n').forEach(function(el){ cio.observe(el); });
 
-/* ── গ্রন্থ-ডেটা (দ্রষ্টব্য: বাস্তব তথ্য দিয়ে হালনাগাদ করুন) ── */
+/* ── যাচাইকৃত গ্রন্থ-তথ্য ── */
 var BOOKS=[
- {t:"নদীর নাম ভুলে যাই", g:"উপন্যাস", y:2016, pub:"কথাকুঞ্জ প্রকাশন", p:324, isbn:"৯৭৮-৯৮৪-৯১২০-০১-৭", cat:"novel",
-  syn:"পদ্মার বিধবেধে এক হারানো গ্রাম আর তার মানুষের স্মৃতি নিয়ে গড়ে ওঠা প্রথম উপন্যাস। নাম বদলে যায়, গ্রাম ডুবে যায় — কিন্তু স্রোতের মতো চলমান থাকে মানুষের তৃষ্ণা।",
-  ex:"নদীর নাম ভুলে গেলেও স্রোত চেনা থাকে — মানুষও তেমন; নাম বদলায়, তৃষ্ণা বদলায় না।"},
- {t:"লবণের ঘুম", g:"গল্পগ্রন্থ", y:2018, pub:"দিগন্ত প্রকাশন", p:188, isbn:"৯৭৮-৯৮৪-৯১২০-০২-৪", cat:"story",
-  syn:"উপকূলের মানুষ, প্রবাসী পরিবার আর শহরের একাকী মানুষের জীবন নিয়ে লেখা বারোটি ছোটগল্প। লবণের মতো তিক্ত, অথচ ঘুমের মতো নরম — এই বিপরীতের জোটেই গল্পগুলোর স্বর।",
-  ex:"সমুদ্র থেকে ফেরা মানুষেরা লবণ আর ঘুম ছাড়া কিছু চায় না। আরেফা দুটোই হারিয়েছে — তাই সে গল্প লেখে।"},
- {t:"অদৃশ্য শহরের মানচিত্র", g:"উপন্যাস", y:2021, pub:"কথাচিত্র প্রকাশন", p:296, isbn:"৯৭৮-৯৮৪-৯১২০-০৩-১", cat:"novel",
-  syn:"ঢাকার এক অদৃশ্য পাড়ার মানচিত্র আঁকা এক যুবকের উপন্যাস। কে দেখে আমাদের, কে মনে রাখে — এই প্রশ্নে গড়ে ওঠা এক মানবিক উপাখ্যান, যা সমালোচকদের প্রশংসা পেয়েছে।",
-  ex:"শহর তার মানচিত্রে নেই, তবু সে প্রতিদিন সেটি আঁকে। মানচিত্র কেবল রাস্তা দেখায় না — মনে রাখার একটি উপায়।"},
- {t:"চিঠির নিচে চাঁদ", g:"গল্পগ্রন্থ", y:2022, pub:"পত্রলেখা প্রকাশন", p:224, isbn:"৯৭৮-৯৮৪-৯১২০-০৪-৮", cat:"story",
-  syn:"চিঠি, অপেক্ষা আর অসম্পূর্ণ ভালোবাসা — এই তিনের সংযোগে লেখা চৌদ্দটি গল্প। প্রতিটি গল্প এক চিঠির মতো: পাঠকের হাতে পৌঁছেই তার পূর্ণতা।",
-  ex:"প্রতিটি চিঠি একটি অসম্পূর্ণ চাঁদ। পাঠকই তার বাকি আলো — যে আলো লেখক নিজের জন্য কোনোদিন রাখতে পারেন না।"},
- {t:"সীমান্তের ঘর", g:"নোভেলা", y:2023, pub:"নবপর্যায় প্রকাশন", p:156, isbn:"৯৭৮-৯৮৪-৯১২০-০৫-৫", cat:"novella",
-  syn:"বাংলাদেশ-ভারত সীমান্তের এক বিবাদাসপ্ত গ্রামের একটি পরিবারের গল্প — যেখানে ঘর থাকে, কিন্তু দেশের নাম বছরে দুবার বদলে যায়।",
-  ex:"সীমান্তের ঘরগুলোতে দেয়াল থাকে, কিন্তু দরজা থাকে না — যাওয়ার জায়গাটাই একমাত্র বাস্তব।"},
- {t:"কালো ধানের গল্প", g:"উপন্যাস", y:2024, pub:"দিগন্ত প্রকাশন", p:340, isbn:"৯৭৮-৯৮৪-৯১২০-০৬-২", cat:"novel",
-  syn:"উত্তরবঙ্গের এক গ্রামের তিন প্রজন্মের জীবনে জমি, সীমান্ত ও পরিচয়ের সংগ্রাম। লেখকের সবচেয়ে আলোচিত উপন্যাস, যা আন্তর্জাতিক মঞ্চে পঠিত হয়েছে।",
-  ex:"কালো ধান আর সাদা সীমান্তের মাঝখানে পড়ে আছে আমাদের গ্রামটি — যেখানে ইতিহাস ফসলের মতো পাকে, আর মানুষ ঋণের মতো শুকায়।"}
+{t:"বাজপাখির পুনর্জন্ম",g:"গল্পগ্রন্থ",y:2017,cat:"story",syn:"২০১৭ সালে প্রকাশিত গল্পগ্রন্থ।",ex:""},
+{t:"সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত",g:"আইন ও ভূমি-বিষয়ক গ্রন্থ",y:2019,cat:"nonfiction",syn:"২০১৯ সালে প্রকাশিত আইন ও ভূমি-বিষয়ক গ্রন্থ।",ex:""},
+{t:"বেড়ালের কোয়ারেন্টাইন",g:"গল্পগ্রন্থ",y:2022,cat:"story",syn:"২০২২ সালে প্রকাশিত গল্পগ্রন্থ।",ex:""}
 ];
 
 /* ── গ্রন্থ-মডাল ── */
@@ -928,12 +784,12 @@ function renderBook(){
   bmWrap.appendChild(clone);
   $('#bmGenre').textContent=b.g;
   $('#bmTitle').textContent=b.t;
-  $('#bmMeta').innerHTML='<span>'+b.pub+'</span><i></i><span>'+toBn(b.y)+'</span><i></i><span>'+toBn(b.p)+' পৃষ্ঠা</span><i></i><span>ISBN '+b.isbn+'</span>';
+  $('#bmMeta').textContent=toBn(b.y);
   $('#bmSyn').textContent=b.syn;
   $('#bmEx').textContent=b.ex;
   $('#bmRokomari').href='https://www.rokomari.com/search?term='+encodeURIComponent(b.t);
   $('#bmGbooks').href='https://www.google.com/search?tbm=bks&q='+encodeURIComponent('মোস্তফা অভি '+b.t);
-  $('#bmCount').textContent=toBn(String(cur+1).padStart(2,'0'))+' / '+toBn('06');
+  $('#bmCount').textContent=toBn(String(cur+1).padStart(2,'0'))+' / '+toBn(String(BOOKS.length).padStart(2,'0'));
   bmInfo.classList.remove('swap'); void bmInfo.offsetWidth; bmInfo.classList.add('swap');
 }
 function openBook(i){
@@ -984,78 +840,18 @@ $$('.filter-btn').forEach(function(btn){
   });
 });
 
-/* ── উদ্ধৃতি-ক্যারোজেল ── */
-var track=$('#qTrack'), dots=$$('.q-dot'), total=4, qi=0, timer=null;
-function goQ(i){
-  qi=(i+total)%total;
-  track.style.transform='translateX(-'+(qi*100)+'%)';
-  dots.forEach(function(d,k){ d.classList.toggle('active',k===qi); });
-}
-function autoQ(){ if(timer) clearInterval(timer); if(!reduced) timer=setInterval(function(){ goQ(qi+1); }, 6000); }
- $('#qPrev').addEventListener('click',function(){ goQ(qi-1); autoQ(); });
- $('#qNext').addEventListener('click',function(){ goQ(qi+1); autoQ(); });
-dots.forEach(function(d,k){ d.addEventListener('click',function(){ goQ(k); autoQ(); }); });
-var qsec=$('#quotes');
-qsec.addEventListener('mouseenter',function(){ if(timer) clearInterval(timer); });
-qsec.addEventListener('mouseleave',autoQ);
-document.addEventListener('visibilitychange',function(){ document.hidden ? clearInterval(timer) : autoQ(); });
-autoQ();
-
-/* ── লেখা-অ্যাকর্ডিয়ন ── */
-$$('.wr-head').forEach(function(h){
-  h.addEventListener('click',function(){
-    var item=h.parentElement, panel=$('.wr-panel',item);
-    var open=h.getAttribute('aria-expanded')==='true';
-    $$('.wr-head').forEach(function(o){
-      if(o!==h){
-        o.setAttribute('aria-expanded','false');
-        $('.wr-panel',o.parentElement).style.height=null;
-        o.parentElement.classList.remove('open');
-      }
-    });
-    h.setAttribute('aria-expanded',String(!open));
-    item.classList.toggle('open',!open);
-    panel.style.height=open?null:(panel.scrollHeight+'px');
-  });
-});
-
-/* ── টোস্ট ── */
-var tWrap=$('#toasts');
-function toast(msg){
-  var t=document.createElement('div'); t.className='toast';
-  t.innerHTML='<svg class="ic"><use href="#i-check"/></svg><span></span>';
-  t.querySelector('span').textContent=msg;
-  tWrap.appendChild(t);
-  requestAnimationFrame(function(){ t.classList.add('show'); });
-  setTimeout(function(){ t.classList.remove('show'); setTimeout(function(){ t.remove(); },450); },3400);
-}
-
-/* ── ইমেইল কপি ── */
- $('#copyEmail').addEventListener('click',function(){
-  var em=$('#emailText').textContent.trim();
-  function done(){ toast('ইমেইল ঠিকানা কপি হয়েছে'); }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(em).then(done,function(){ fallback(); });
-  } else fallback();
-  function fallback(){
-    var ta=document.createElement('textarea'); ta.value=em; document.body.appendChild(ta);
-    ta.select(); try{ document.execCommand('copy'); }catch(e){}
-    ta.remove(); done();
-  }
-});
-
 /* ── প্রেস-কিট: ব্রাউজারেই TXT জেনারেট ── */
  $('#pressKit').addEventListener('click',function(){
   var lines=[
     'মোস্তফা অভি — প্রেস-কিট','========================','',
     '[পরিচয়]','কথাসাহিত্যিক — ঔপন্যাসিক ও গল্পকার','ঢাকা, বাংলাদেশ','',
     '[সংক্ষিপ্ত জীবনী]',
-    '২০০৮ সালে প্রথম ছোটগল্প প্রকাশের মাধ্যমে লেখালেখি শুরু। তারপর নিয়মিত লিখছেন উপন্যাস, ছোটগল্প ও নোভেলায়।',
-    'নদী, প্রবাস, স্মৃতি ও পরিচয় তাঁর প্রধান বিষয়। বর্তমানে একটি সাহিত্য পত্রিকার সম্পাদক।','',
+    '২০১৬ সাল থেকে বাংলা ভাষায় গল্প, উপন্যাস, প্রবন্ধ ও সাহিত্যসমালোচনা লিখছেন। প্রথম গল্প ‘বাজপাখির পুনর্জন্ম’ প্রকাশিত হয় দৈনিক সোনার দেশ পত্রিকায়.',
+    'পেশায় ব্যাংকার। প্রকাশিত বই তিনটি; বিদেশি সাহিত্যের প্রায় ছয়শ গল্প অনুবাদ করেছেন.','',
     '[গ্রন্থতালিকা]'
   ];
   BOOKS.forEach(function(b,i){
-    lines.push(toBn(i+1)+'. '+b.t+' ('+b.g+', '+toBn(b.y)+') — '+b.pub+', '+toBn(b.p)+' পৃষ্ঠা, ISBN '+b.isbn);
+    lines.push(toBn(i+1)+'. '+b.t+' ('+b.g+', '+toBn(b.y)+')');
   });
   lines.push('','[যোগাযোগ]','ইমেইল: '+$('#emailText').textContent.trim(),'ওয়েবসাইট: https://gmauvibbl-star.github.io/mostafa-auvi-website/');
   var blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'});
