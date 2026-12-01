@@ -386,6 +386,51 @@ body.ready .hero-foot{opacity:1}
   .hn-line,.hero-kicker,.hero-quote,.hero-cta,.hero-en,.hero-foot{transform:none!important;opacity:1!important}
 }
 </style>
+
+<style id="auvi-compact-hero-20261202">
+/* Compact hero: retain every field while reducing vertical height and spacing. */
+.hero{min-height:min(790px,92svh)}
+.hero-inner{padding-top:104px}
+.hero-name{margin-top:.62rem;font-size:clamp(2.8rem,9.2vw,7rem);line-height:1.08}
+.hero-en{margin-top:.35rem;font-size:clamp(.9rem,1.8vw,1.15rem)}
+.hero-quote{margin-top:.85rem;min-height:1.8em;max-width:570px;font-size:clamp(.95rem,1.65vw,1.12rem);line-height:1.65}
+.hero-cta{margin-top:1.15rem;gap:1.1rem}
+.hero-cta .btn{padding:.65rem 1.15rem;font-size:.92rem}
+.hero-cta .btn-ghost{font-size:.92rem}
+.hero-foot{padding:1.45rem 0 1.15rem;gap:1.2rem}
+.h-stat{padding-inline:1.1rem}
+.h-stat b{font-size:1.4rem;line-height:1.2}
+.h-stat span{font-size:.75rem}
+.scroll-cue{gap:.4rem;font-size:.7rem}
+.cue-line{height:34px}
+.hero-seal{width:clamp(76px,8vw,104px);right:clamp(18px,6vw,86px);top:35%}
+@media(max-width:700px){
+ .hero{min-height:100svh}
+ .hero-inner{padding-top:102px}
+ .hero-name{font-size:clamp(2.65rem,13vw,5.1rem);margin-top:.55rem}
+ .hero-en{margin-top:.25rem}
+ .hero-quote{margin-top:.7rem;line-height:1.6;min-height:1.6em}
+ .hero-cta{margin-top:.95rem;gap:.9rem}
+ .hero-cta .btn{padding:.58rem .9rem;font-size:.86rem}
+ .hero-cta .btn-ghost{font-size:.86rem}
+ .hero-foot{padding:1.5rem 0 1rem;gap:.8rem;align-items:flex-end}
+ .h-stat{padding-inline:.65rem}
+ .h-stat b{font-size:1.15rem}
+ .h-stat span{font-size:.68rem;line-height:1.35;display:block;max-width:95px}
+ .scroll-cue{font-size:.62rem;letter-spacing:.12em}
+ .cue-line{height:26px}
+ .hero-seal{top:31%;right:4%;width:72px}
+}
+@media(max-width:390px){
+ .hero-inner{padding-top:94px}
+ .hero-name{font-size:clamp(2.45rem,12.5vw,3.5rem)}
+ .hero-foot{padding-top:1.15rem}
+ .h-stat{padding-inline:.45rem}
+ .h-stat span{font-size:.62rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-seal svg{animation:none}}
+</style>
+
 </head>
 <body>
 
