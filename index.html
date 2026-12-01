@@ -122,6 +122,34 @@
 <link rel="stylesheet" href="assets/css/page-harmonisation.css?v=20261126-1">
 <link rel="stylesheet" href="assets/css/auvi-fixes.css?v=20261127-1">
 <link rel="stylesheet" href="assets/css/new-style.css?v=20261202-1">
+
+<style id="auvi-bn-viewport-fix-20261202">
+/* Prevent the Bengali homepage from being clipped at either screen edge. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.page-wrap,main,.recent-wrap{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.page-wrap *,main *{box-sizing:border-box}
+.nb-ticker,.nb-books,.lower-grid,.recent-wrap{max-width:100%;min-width:0}
+.nb-wrap{width:min(1120px,calc(100% - 48px));max-width:100%;min-width:0;margin-left:auto;margin-right:auto}
+.nb-shelf{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+.nb-book{min-width:0}
+.nb-book img,.novel-card img,.cwip-image{max-width:100%;height:auto}
+.novel-card,.novel-body,.chandradwip-subs,.recent .cards{min-width:0;max-width:100%}
+.novel-body p,.nb-book h3{overflow-wrap:anywhere}
+@media(max-width:680px){
+ .nb-wrap{width:calc(100% - 32px)}
+ .nb-shelf{gap:16px}
+ .nb-book{flex:0 0 min(44vw,165px);max-width:min(44vw,165px)}
+ .lower-grid{grid-template-columns:minmax(0,1fr)!important}
+ .novel-card{width:100%;max-width:100%}
+ .chandradwip-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chandradwip-subs>*{min-width:0}
+}
+@media(max-width:360px){
+ .nb-wrap{width:calc(100% - 24px)}
+ .chandradwip-subs{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
