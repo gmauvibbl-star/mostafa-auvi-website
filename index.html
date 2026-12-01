@@ -431,6 +431,80 @@ body.ready .hero-foot{opacity:1}
 @media(prefers-reduced-motion:reduce){.hero-seal svg{animation:none}}
 </style>
 
+
+<style id="auvi-chandradwip-feature-20261202">
+/* Chandradwip feature — warm paper palette, no black cover frame */
+.chandra-feature{
+  position:relative; overflow:hidden; padding:clamp(3.8rem,7vw,6.6rem) 0;
+  color:#263A35;
+  background:linear-gradient(118deg,#F1E7D4 0%,#E9DDC6 54%,#E5D9C0 100%);
+  border-block:1px solid rgba(91,72,48,.16);
+}
+.chandra-feature:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:radial-gradient(ellipse at 8% 18%,rgba(255,255,255,.8),transparent 38%),
+             radial-gradient(ellipse at 92% 82%,rgba(160,111,66,.13),transparent 42%);
+}
+.chandra-layout{
+  position:relative;display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);
+  gap:clamp(2.2rem,6vw,5.5rem);align-items:center;
+}
+.chandra-cover{
+  display:block;max-width:340px;width:100%;margin-inline:auto;
+  padding:12px;background:#DCC9A7;border:1px solid rgba(92,65,39,.22);
+  box-shadow:0 22px 48px rgba(70,52,31,.16),0 3px 8px rgba(70,52,31,.09);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.chandra-cover:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 28px 54px rgba(70,52,31,.2)}
+.chandra-cover img{width:100%;height:auto;aspect-ratio:800/1143;object-fit:contain;background:transparent}
+.chandra-cover-caption{
+  display:block;padding:10px 4px 2px;text-align:center;
+  color:#66543F;font:500 .84rem 'Hind Siliguri',sans-serif;letter-spacing:.025em;
+}
+.chandra-copy{max-width:760px}
+.chandra-kicker{
+  display:flex;align-items:center;gap:12px;margin-bottom:.7rem;
+  color:#8A4A35;font:600 .78rem 'Fraunces','Hind Siliguri',serif;
+  letter-spacing:.16em;text-transform:uppercase;
+}
+.chandra-kicker span{
+  display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #B77A56;
+  border-radius:50%;font:italic 500 .9rem 'Fraunces',serif;letter-spacing:0;
+}
+.chandra-copy h2{font-size:clamp(2.5rem,5.2vw,4.4rem);line-height:1.18;color:#243B35;margin-bottom:1rem}
+.chandra-deck{
+  max-width:690px;margin:0 0 1.35rem;padding-left:1rem;
+  border-left:3px solid #B56A48;color:#76513C;
+  font:600 clamp(1.08rem,2vw,1.3rem)/1.8 'Noto Serif Bengali',serif;
+}
+.chandra-copy p:not(.chandra-deck){
+  margin:0 0 1rem;color:#51483C;font:400 1rem/1.95 'Hind Siliguri',sans-serif;
+  text-align:justify;
+}
+.chandra-copy strong{color:#8B432F;font-weight:700}
+.chandra-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:1.55rem}
+.chandra-links a{
+  display:inline-flex;align-items:center;gap:10px;padding:9px 13px;
+  color:#29443D;background:rgba(255,255,255,.38);
+  border:1px solid rgba(75,93,75,.25);font:600 .9rem 'Hind Siliguri',sans-serif;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chandra-links a:hover{background:#29443D;color:#F7F0E3;border-color:#29443D}
+.chandra-links a span{color:#A45B3E}
+.chandra-links a:hover span{color:#E9C18D}
+.chandra-status{
+  margin-top:1.35rem;color:#7B6A54;font:italic .86rem 'Fraunces','Hind Siliguri',serif;
+}
+@media(max-width:760px){
+  .chandra-layout{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .chandra-cover{max-width:255px}
+  .chandra-copy{max-width:none}
+  .chandra-copy p:not(.chandra-deck){text-align:left}
+  .chandra-links{gap:7px}
+  .chandra-links a{font-size:.86rem;padding:8px 10px}
+}
+</style>
+
 </head>
 <body>
 
@@ -612,10 +686,29 @@ body.ready .hero-foot{opacity:1}
 <a href="posts.html?category=bhromonkahini&amp;lang=bn">ভ্রমণ ও অনুবাদ ↗</a></div></div></section>
 
 <!-- ═══════════ ০৬ · যোগাযোগ ═══════════ -->
-<section class="sec" id="chandradwip"><div class="container">
-<header class="sec-head reveal"><div class="sec-meta"><span class="sec-num">০৩</span><span class="sec-label">Novel in Progress</span></div><h2>চন্দ্রদ্বীপ</h2><div class="sec-rule"></div></header>
-<p class="lead reveal">চন্দ্রদ্বীপ অঞ্চলের বিঘাই জনপদকে কেন্দ্র করে লেখা একটি ঐতিহাসিক উপন্যাস। কাহিনির সময়কাল ১৮৮০–১৯৪৭। পাণ্ডুলিপির কাজ চলছে; এটি এখনো প্রকাশিত বই নয়।</p>
-<p class="reveal"><a class="btn-ghost" href="posts.html?category=chandradwip&amp;lang=bn">চন্দ্রদ্বীপ-সংক্রান্ত লেখা দেখুন ↗</a></p></div></section>
+<section class="chandra-feature" id="chandradwip">
+  <div class="container chandra-layout">
+    <a class="chandra-cover" href="assets/img/chandradwip-cover.svg" target="_blank" rel="noopener" aria-label="চন্দ্রদ্বীপ উপন্যাসের প্রচ্ছদ বড় করে দেখুন">
+      <img src="assets/img/chandradwip-cover.svg" alt="চন্দ্রদ্বীপ — মোস্তফা অভি" loading="lazy">
+      <span class="chandra-cover-caption">উপন্যাস · পাণ্ডুলিপি নির্মাণাধীন</span>
+    </a>
+    <div class="chandra-copy">
+      <div class="chandra-kicker"><span>০৩</span> চলমান উপন্যাস</div>
+      <h2>চন্দ্রদ্বীপ</h2>
+      <p class="chandra-deck">একটি জনপদের জন্ম, নদীভাঙা মানুষের যাত্রা আর জল-জমি-স্মৃতির ভেতর দিয়ে গড়ে ওঠা জীবনের উপাখ্যান।</p>
+      <p>২০২২ সালে বিঘাই গ্রামে নিজের বসতবাড়িতে থাকার সময় উপন্যাসটি লেখার পরিকল্পনা করি। নিজের গ্রামের মাটি, হারিয়ে যাওয়া খাল, পুরোনো বসতির স্মৃতি এবং মানুষের মুখে শোনা কথাগুলো আমাকে ফিরিয়ে নিয়ে যায় দক্ষিণ বাংলার এক আগের সময়ে। সেখান থেকেই চন্দ্রদ্বীপের আখ্যানের শুরু।</p>
+      <p>উপন্যাসের কেন্দ্র চন্দ্রদ্বীপ অঞ্চলের বিঘাই জনপদ। নদীভাঙন ও জলাবদ্ধতায় ঘরছাড়া তেরোটি পরিবারের আগমন, তাদের নতুন আশ্রয় খোঁজা এবং ধীরে ধীরে একটি বসতি গড়ে তোলার মধ্য দিয়ে কাহিনি এগোয়। একটি নৌকা হারিয়ে যাওয়ার স্মৃতিও থেকে যায় সেই জনপদের গোড়ায়। নদী, খাল, বন, হাট, নৌপথ, কৃষি আর মানুষের জীবিকার সঙ্গে বদলে যেতে থাকে তাদের সম্পর্ক ও জীবন।</p>
+      <p>আখ্যানের সময়কাল <strong>১৮৮০–১৯৪৭</strong>। পুরোনো মানচিত্র, সিএস ও আরএস খতিয়ান, বরিশালের ইতিহাস, স্থানীয় স্মৃতি এবং পারিবারিক অভিজ্ঞতার সূত্র ধরে এই সময়ের ভূগোল ও জনজীবন নির্মাণ করছি। বাদামতলা খালের মতো হারিয়ে যাওয়া জলপথও উপন্যাসের জনপদকে বুঝতে সাহায্য করেছে।</p>
+      <div class="chandra-links" aria-label="চন্দ্রদ্বীপের বিভাগ">
+        <a href="posts.html?category=chandradwip&amp;lang=bn">চন্দ্রদ্বীপ বিভাগ <span>↗</span></a>
+        <a href="posts/chandradwip-writing.html">লেখার অভিজ্ঞতা <span>↗</span></a>
+        <a href="posts/chandradwip-characters.html">চরিত্র <span>↗</span></a>
+        <a href="posts/chandradwip-settlement.html">জনপদ <span>↗</span></a>
+      </div>
+      <div class="chandra-status">পাণ্ডুলিপির কাজ চলছে · এখনো প্রকাশিত বই নয়</div>
+    </div>
+  </div>
+</section>
 
 <section class="sec contact" id="contact">
   <div class="container">
