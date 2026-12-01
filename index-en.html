@@ -193,6 +193,46 @@ body{background:var(--z-paper)}
 .zai-book-foot:before{content:"↳";color:var(--z-red);padding-right:8px}
 .auvi-chandra{background:#f4ecd8;padding:72px 0}.auvi-chandra-grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(35px,7vw,90px);align-items:center}.auvi-chandra-cover{display:block;background:#0d3436;padding:20px;box-shadow:16px 16px 0 rgba(15,61,62,.1)}.auvi-chandra-cover img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain}.auvi-chandra-copy{font:16px/1.85 "Noto Serif Bengali",serif;color:#1a1410}.auvi-chandra-copy .auvi-lead{font:600 23px/1.55 "Noto Serif Bengali",serif;color:#0f3d3e;margin:0 0 18px}.auvi-chandra-copy p{margin:0 0 18px}.auvi-chandra-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.auvi-chandra-links a{display:inline-block;padding:9px 13px;border:1px solid #b89248;color:#0f3d3e;text-decoration:none;font:13px "Noto Serif Bengali",serif;background:#faf4e8}.auvi-chandra-links a:hover{background:#0f3d3e;color:#fff}.auvi-selected{background:#fffaf0;padding:72px 0}.auvi-writing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.auvi-writing-card{display:flex;flex-direction:column;min-height:210px;padding:22px;background:#f7f2e7;border:1px solid rgba(184,146,72,.4);text-decoration:none;color:#1a1410}.auvi-writing-card span{font:italic 12px "EB Garamond",serif;color:#a83a27}.auvi-writing-card h3{margin:14px 0 9px;color:#8a1818;font:700 20px/1.45 "Noto Serif Bengali",serif}.auvi-writing-card p{margin:0;color:#6b5a48;font:14px/1.7 "Noto Serif Bengali",serif}.auvi-writing-card b{margin-top:auto;color:#0f3d3e;font:13px "Noto Serif Bengali",serif}.auvi-more{margin-top:22px;text-align:right}.auvi-more a{color:#0f3d3e;text-decoration:none;border-bottom:1px solid #b89248;font:14px "Noto Serif Bengali",serif}.auvi-contact{background:#0f3d3e;color:#fff;padding:65px 0 72px}.auvi-contact-grid{display:grid;grid-template-columns:1.5fr .7fr;gap:55px;align-items:end}.auvi-contact-lead{max-width:680px;margin:0 0 18px;color:#f5eee0;font:21px/1.6 "Noto Serif Bengali",serif}.auvi-email{color:#d4b468;font:700 clamp(21px,3vw,32px) "EB Garamond",serif;text-decoration:none;border-bottom:1px solid rgba(212,180,104,.5)}.auvi-contact-note{padding-left:22px;border-left:1px solid rgba(212,180,104,.4)}.auvi-contact-note span{display:block;color:#cdbf98;font:12px "Noto Serif Bengali",serif}.auvi-contact-note strong{display:block;margin:6px 0 18px;color:#fff;font:600 19px "Noto Serif Bengali",serif}.auvi-contact-note a{color:#d4b468;font:14px "Noto Serif Bengali",serif;text-decoration:none}@media(max-width:680px){.auvi-chandra,.auvi-selected,.auvi-contact{padding:50px 0}.auvi-chandra-grid,.auvi-contact-grid{grid-template-columns:1fr;gap:28px}.auvi-chandra-cover{max-width:360px}.auvi-writing-grid{grid-template-columns:1fr}.auvi-writing-card{min-height:170px}.auvi-contact-note{padding:18px 0 0;border-left:0;border-top:1px solid rgba(212,180,104,.4)}}@media(max-width:640px){.zai-wrap{width:calc(100% - 28px)}.zai-about{padding:46px 0}.zai-books{padding:50px 0}.zai-photo{padding:6px}.zai-photo img{height:230px}.zai-bio{font-size:14px;line-height:1.9}.zai-bio blockquote{font-size:16px}.zai-stat{padding:0 9px}.zai-stat span{font-size:11px}.zai-book{flex-basis:155px}.zai-book-cover{height:220px}.zai-nav{justify-content:flex-start;padding:12px 14px}}
 </style>
+
+<style id="auvi-overflow-and-photo-fix-20261202">
+/* Keep every editorial section inside the viewport; only the book rail scrolls sideways. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.page-wrap,main{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.page-wrap *,main *{box-sizing:border-box}
+.zai-about,.zai-books,.auvi-chandra,.auvi-selected,.auvi-contact,.recent-wrap{width:100%;max-width:100%;min-width:0}
+.zai-wrap,.auvi-wrap{width:min(1120px,calc(100% - 48px));max-width:100%;min-width:0;margin-left:auto;margin-right:auto}
+.zai-heading,.zai-bio,.zai-stats,.zai-books-intro,.auvi-chandra-grid,.auvi-chandra-copy,.auvi-writing-grid,.auvi-contact-grid{min-width:0;max-width:100%}
+.zai-bio,.auvi-chandra-copy,.auvi-writing-card{overflow-wrap:anywhere;word-break:normal}
+.zai-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zai-stat{min-width:0}
+.zai-book-rail{width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain}
+.zai-book{min-width:0}
+.zai-book-cover img,.auvi-chandra-cover img,.auvi-writing-card img{max-width:100%}
+img,svg,video,iframe{max-width:100%}
+.auvi-chandra-grid>* ,.auvi-contact-grid>*{min-width:0}
+@media(max-width:680px){
+ .zai-wrap,.auvi-wrap{width:calc(100% - 32px)}
+ .zai-about,.zai-books,.auvi-chandra,.auvi-selected,.auvi-contact{padding-left:0;padding-right:0}
+ .zai-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .zai-stat{padding-left:8px;padding-right:8px}
+ .zai-stat strong{font-size:clamp(22px,7vw,30px)}
+ .zai-stat span{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+ .zai-filters{gap:18px;max-width:100%}
+ .zai-book-rail{gap:16px;padding-left:2px;padding-right:2px}
+ .zai-book{flex-basis: min(44vw,165px)}
+ .zai-book-cover{height: min(62vw,220px)}
+ .auvi-chandra-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+ .auvi-chandra-cover{width:min(100%,340px);margin:0 auto}
+ .auvi-writing-grid{grid-template-columns:minmax(0,1fr)}
+ .auvi-contact-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+@media(max-width:360px){
+ .zai-wrap,.auvi-wrap{width:calc(100% - 24px)}
+ .zai-stat{padding-left:5px;padding-right:5px}
+ .zai-stat span{font-size:9px}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -260,8 +300,7 @@ body{background:var(--z-paper)}
 <section class="zai-about" id="about">
   <div class="zai-wrap">
     <header class="zai-heading"><small>01 / ABOUT THE AUTHOR</small><h2>লেখকের কথা</h2></header>
-    <figure class="zai-photo"><img src="assets/img/author-portrait.jpg" alt="মোস্তফা অভি" loading="lazy" decoding="async"><figcaption>মোস্তফা অভি · ঢাকা</figcaption></figure>
-    <div class="zai-bio">
+<div class="zai-bio">
       <p class="drop">মোস্তফা অভি বাংলাদেশের একজন কথাসাহিত্যিক। তিনি ২০১৬ সাল থেকে নিয়মিত বাংলা ভাষায় গল্প, উপন্যাস, প্রবন্ধ ও সাহিত্যসমালোচনা লিখছেন। তাঁর প্রথম গল্প ‘বাজপাখির পুনর্জন্ম’ প্রকাশিত হয় দৈনিক সোনার দেশ পত্রিকায়।</p>
       <p>কথাসাহিত্যের পাশাপাশি আইন ও আদালত, ভূমি-ইতিহাস, সাহিত্যপাঠ এবং সমাজের নানা বিষয় নিয়ে তাঁর লেখা প্রকাশিত হয়েছে। বিদেশি সাহিত্যের গল্প অনুবাদেও তিনি দীর্ঘদিন ধরে কাজ করছেন; এ পর্যন্ত প্রায় ছয়শ গল্প অনুবাদ করেছেন বলে জানিয়েছেন।</p>
       <blockquote>“লেখালেখি তাঁর কাছে মানুষের জীবন, স্মৃতি ও সময়কে ভাষায় ধরে রাখার এক নিরন্তর চেষ্টা।”<small>— লেখক পরিচিতি</small></blockquote>
