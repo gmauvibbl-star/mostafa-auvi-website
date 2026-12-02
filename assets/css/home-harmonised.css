@@ -1,0 +1,165 @@
+/* Shared visual system for the Bengali and English homepages.
+   Keep the same section order, widths and responsive behaviour in both languages. */
+:root{
+  --home-paper:#f1ecdf;
+  --home-cream:#f7f2e7;
+  --home-ink:#1a1510;
+  --home-red:#a83a27;
+  --home-green:#0f3d3e;
+  --home-gold:#b89248;
+  --home-line:#c9c0ae;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body.lang-bn,body.lang-en{background:var(--home-paper);color:var(--home-ink)}
+.page-wrap{width:100%;max-width:none;min-width:0;margin:0 auto;overflow-x:clip}
+#main{display:block;width:100%;max-width:100%;min-width:0;margin:0;padding:0}
+#single-english-hero{position:relative;display:block;width:100%;height:auto;min-height:0;margin:0;padding:0;overflow:hidden;background:transparent}
+#single-english-hero>img{display:block;width:100%;height:auto;max-width:100%;min-width:0;margin:0;padding:0;border:0;object-fit:contain;object-position:center top}
+.zai-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.8vw,34px);width:100%;min-width:0;margin:0;padding:15px 22px;background:#17130f;color:var(--home-cream);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.zai-nav::-webkit-scrollbar{display:none}
+.zai-nav a{flex:0 0 auto;color:var(--home-cream);font:500 14px/1.5 "Noto Serif Bengali","Tiro Bangla",serif;text-decoration:none;white-space:nowrap}
+.zai-nav a:after{content:"✳";padding-left:clamp(10px,1.8vw,22px);color:var(--home-red)}
+.zai-nav a:last-child:after{content:"";padding:0}
+.zai-nav a:hover{color:#e5c77a}
+.zai-wrap,.auvi-wrap{width:min(1120px,calc(100% - 48px));max-width:100%;min-width:0;margin-left:auto;margin-right:auto}
+.zai-about{width:100%;padding:62px 0 58px;background:var(--home-paper);color:var(--home-ink)}
+.zai-heading{margin:0 0 28px;padding:0 0 17px;border-bottom:1px solid var(--home-line)}
+.zai-heading small{display:block;margin:0 0 10px;color:var(--home-red);font:italic 12px/1.4 "EB Garamond",serif;letter-spacing:.16em;text-transform:uppercase}
+.zai-heading h2{margin:0;color:var(--home-ink);font:800 clamp(30px,4vw,44px)/1.2 "Noto Serif Bengali","Tiro Bangla",serif}
+.zai-bio{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px 30px;align-items:stretch;color:#312a22;font:15px/1.9 "Noto Serif Bengali","Tiro Bangla",serif}
+.zai-bio p{min-width:0;margin:0;padding:17px 19px;background:rgba(255,250,240,.65);border:1px solid #ded5c3;overflow-wrap:break-word}
+.zai-bio p:first-child{grid-row:span 2;display:flex;align-items:center;background:#e9e1d1;border-left:3px solid var(--home-red);font-size:16px;line-height:1.95}
+.zai-bio .drop:first-letter{float:left;padding:7px 8px 0 0;color:var(--home-red);font:800 48px/.9 "Noto Serif Bengali",serif}
+.zai-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-top:22px;padding-top:16px;border-top:1px solid var(--home-line)}
+.zai-stat{min-width:0;padding:0 18px;border-right:1px solid var(--home-line)}
+.zai-stat:first-child{padding-left:0}
+.zai-stat:last-child{border:0}
+.zai-stat strong{display:block;color:var(--home-red);font:800 clamp(25px,3vw,34px)/1.1 "Noto Serif Bengali",serif}
+.zai-stat span{display:block;margin-top:6px;color:#766d60;font:13px/1.5 "Noto Serif Bengali",serif}
+.zai-books{width:100%;padding:48px 0 50px;background:#29463f;color:#f8f1e4}
+.zai-books .zai-heading{margin-bottom:20px;border-color:#60766b}
+.zai-books .zai-heading h2{color:#fbf4e8}
+.zai-books-intro{max-width:760px;margin:0 0 20px;color:#e0e2d6;font:15px/1.8 "Noto Serif Bengali",serif}
+.zai-filters{display:flex;gap:22px;max-width:100%;margin:0 0 18px;padding:0 0 6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.zai-filters::-webkit-scrollbar{display:none}
+.zai-filter{padding:3px 0 7px;border:0;border-bottom:1px solid transparent;background:none;color:#d9dfd4;font:14px "Noto Serif Bengali",serif;cursor:pointer}
+.zai-filter[aria-pressed=true]{border-color:#d6b875;color:#fff}
+.zai-book-rail{display:flex;gap:20px;width:100%;max-width:100%;min-width:0;padding:5px 6px 15px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.zai-book{flex:0 0 clamp(150px,21vw,220px);min-width:0;color:inherit;text-decoration:none;scroll-snap-align:start}
+.zai-book[hidden]{display:none}
+.zai-book-cover{display:flex;align-items:center;justify-content:center;height:clamp(205px,30vw,290px);padding:10px;background:#e9e1d0;box-shadow:0 10px 22px #0007}
+.zai-book-cover img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.zai-book-title{margin:13px 0 4px;color:#fff;font:700 16px/1.55 "Noto Serif Bengali",serif}
+.zai-book-kind{color:#c79a78;font:italic 12px/1.5 "EB Garamond",serif}
+.zai-book-meta{color:#c9bda9;font:13px/1.5 "Noto Serif Bengali",serif}
+.zai-book-foot{margin:12px 0 0;color:#d3d9ce;font:13px/1.7 "Noto Serif Bengali",serif}
+.zai-book-foot:before{content:"↳";padding-right:8px;color:var(--home-red)}
+.auvi-chandra{width:100%;padding:68px 0;background:#f4ecd8}
+.auvi-section-head{display:flex;align-items:flex-end;gap:18px;margin:0 0 28px}
+.auvi-no{color:var(--home-red);font:italic 17px/1 "EB Garamond",serif}
+.auvi-eyebrow{display:block;margin:0 0 6px;color:#766d60;font:italic 13px/1.4 "EB Garamond",serif;letter-spacing:.08em}
+.auvi-section-head h2{margin:0;color:var(--home-ink);font:800 clamp(29px,3.8vw,42px)/1.2 "Noto Serif Bengali","Tiro Bangla",serif}
+.auvi-chandra-grid{display:grid;grid-template-columns:minmax(240px,370px) minmax(0,1fr);gap:clamp(30px,6vw,72px);align-items:center;min-width:0}
+.auvi-chandra-cover{display:block;min-width:0;padding:18px;background:#0d3436;box-shadow:14px 14px 0 rgba(15,61,62,.1)}
+.auvi-chandra-cover img{display:block;width:100%;height:auto;max-height:570px;object-fit:contain}
+.auvi-chandra-copy{min-width:0;color:#1a1410;font:16px/1.9 "Noto Serif Bengali","Tiro Bangla",serif;overflow-wrap:break-word}
+.auvi-chandra-copy p{margin:0 0 17px}
+.auvi-chandra-copy .auvi-lead{margin:0 0 18px;color:var(--home-green);font:600 22px/1.6 "Noto Serif Bengali","Tiro Bangla",serif}
+.auvi-chandra-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.auvi-chandra-links a{display:inline-block;padding:9px 13px;border:1px solid var(--home-gold);background:var(--home-cream);color:var(--home-green);font:13px "Noto Serif Bengali",serif;text-decoration:none}
+.auvi-chandra-links a:hover{background:var(--home-green);color:#fff}
+.auvi-selected{width:100%;padding:68px 0;background:#fffaf0}
+.auvi-writing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;min-width:0}
+.auvi-writing-card{display:flex;flex-direction:column;min-width:0;min-height:210px;padding:22px;border:1px solid rgba(184,146,72,.4);background:#f7f2e7;color:#1a1410;text-decoration:none;overflow-wrap:break-word}
+.auvi-writing-card span{color:var(--home-red);font:italic 12px "EB Garamond",serif}
+.auvi-writing-card h3{margin:14px 0 9px;color:#8a1818;font:700 20px/1.5 "Noto Serif Bengali","Tiro Bangla",serif}
+.auvi-writing-card p{margin:0;color:#6b5a48;font:14px/1.75 "Noto Serif Bengali","Tiro Bangla",serif}
+.auvi-writing-card b{margin-top:auto;padding-top:16px;color:var(--home-green);font:13px "Noto Serif Bengali",serif}
+.auvi-more{margin-top:22px;text-align:right}
+.auvi-more a{color:var(--home-green);font:14px "Noto Serif Bengali",serif;text-decoration:none;border-bottom:1px solid var(--home-gold)}
+.auvi-contact{width:100%;padding:62px 0 68px;background:var(--home-green);color:#fff}
+.auvi-section-head.light h2{color:#fff}
+.auvi-section-head.light .auvi-eyebrow{color:#d8c99f}
+.auvi-contact-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(190px,.7fr);gap:48px;align-items:end;min-width:0}
+.auvi-contact-grid>*{min-width:0}
+.auvi-contact-lead{max-width:680px;margin:0 0 18px;color:#f5eee0;font:20px/1.7 "Noto Serif Bengali","Tiro Bangla",serif}
+.auvi-email{display:inline-block;color:#d4b468;font:700 clamp(21px,3vw,32px) "EB Garamond",serif;text-decoration:none;border-bottom:1px solid rgba(212,180,104,.5);overflow-wrap:anywhere}
+.auvi-contact-note{padding-left:22px;border-left:1px solid rgba(212,180,104,.4)}
+.auvi-contact-note span{display:block;color:#cdbf98;font:12px "Noto Serif Bengali",serif}
+.auvi-contact-note strong{display:block;margin:6px 0 18px;color:#fff;font:600 19px "Noto Serif Bengali",serif}
+.auvi-contact-note a{color:#d4b468;font:14px "Noto Serif Bengali",serif;text-decoration:none}
+.recent-wrap{width:100%;max-width:none;margin:0;padding:0 30px;box-sizing:border-box}
+.recent-wrap .latest-writings{padding-left:0;padding-right:0}
+body.lang-en .zai-nav a,
+body.lang-en .zai-heading h2,
+body.lang-en .zai-bio,
+body.lang-en .zai-books-intro,
+body.lang-en .zai-filter,
+body.lang-en .zai-book-title,
+body.lang-en .zai-book-meta,
+body.lang-en .auvi-section-head h2,
+body.lang-en .auvi-chandra-copy,
+body.lang-en .auvi-chandra-copy .auvi-lead,
+body.lang-en .auvi-chandra-links a,
+body.lang-en .auvi-writing-card h3,
+body.lang-en .auvi-writing-card p,
+body.lang-en .auvi-writing-card b,
+body.lang-en .auvi-contact-lead,
+body.lang-en .auvi-contact-note strong,
+body.lang-en .auvi-contact-note a{font-family:"EB Garamond",Georgia,serif}
+body.lang-en .v2 .logo .bn span{font-family:"Oswald","EB Garamond",Georgia,serif;font-size:31px;letter-spacing:.04em}
+body.lang-en .v2 .menu a,
+body.lang-en .v2 .menu summary{font-family:"EB Garamond",Georgia,serif;font-size:17px}
+body.lang-en .zai-nav a{font-size:16px}
+body.lang-en .zai-heading h2{font-size:clamp(34px,4vw,48px)}
+body.lang-en .zai-bio{font-size:17px;line-height:1.8}
+body.lang-en .zai-books-intro,
+body.lang-en .auvi-chandra-copy{font-size:17px}
+body.lang-en .zai-filter,
+body.lang-en .zai-book-meta,
+body.lang-en .auvi-chandra-links a,
+body.lang-en .auvi-writing-card p,
+body.lang-en .auvi-writing-card b,
+body.lang-en .auvi-contact-note a{font-size:15px}
+body.lang-en .auvi-writing-card h3{font-size:22px}
+body.lang-en .auvi-contact-lead{font-size:22px}
+body.lang-en .auvi-contact-note strong{font-size:21px}
+body.lang-en .auvi-email{font-family:"EB Garamond",Georgia,serif}
+@media(max-width:900px){
+  .zai-wrap,.auvi-wrap{width:calc(100% - 36px)}
+  .auvi-chandra-grid{grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:28px}
+  .auvi-writing-grid{gap:13px}
+  .auvi-writing-card{padding:18px}
+  .auvi-contact-grid{gap:28px}
+}
+@media(max-width:640px){
+  .zai-nav{justify-content:flex-start;padding:13px 16px;gap:18px}
+  .zai-wrap,.auvi-wrap{width:calc(100% - 30px)}
+  .zai-about,.zai-books,.auvi-chandra,.auvi-selected,.auvi-contact{padding-top:42px;padding-bottom:44px}
+  .zai-heading{margin-bottom:21px;padding-bottom:14px}
+  .zai-heading h2,.auvi-section-head h2{font-size:30px}
+  .zai-bio{grid-template-columns:minmax(0,1fr);gap:12px}
+  .zai-bio p:first-child{grid-row:auto;display:block}
+  .zai-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:17px}
+  .zai-stat{padding:0 10px}
+  .zai-stat strong{font-size:26px}
+  .zai-stat span{font-size:11px}
+  .zai-filters{gap:17px}
+  .zai-book-rail{gap:15px;padding-left:2px;padding-right:2px}
+  .zai-book{flex-basis:min(44vw,170px)}
+  .zai-book-cover{height:min(62vw,225px)}
+  .auvi-chandra-grid{grid-template-columns:minmax(0,1fr);gap:25px}
+  .auvi-chandra-cover{width:min(100%,330px);margin:0 auto}
+  .auvi-writing-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .auvi-writing-card{min-height:0;padding:20px}
+  .auvi-contact-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .auvi-contact-note{padding:0;border:0}
+  .recent-wrap{padding:0 15px}
+}
+@media(max-width:380px){
+  .zai-wrap,.auvi-wrap{width:calc(100% - 24px)}
+  .zai-stat{padding:0 6px}
+  .zai-stat span{font-size:10px}
+  .zai-book{flex-basis:44vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

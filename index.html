@@ -64,176 +64,16 @@
 <link rel="stylesheet" href="assets/css/auth.css">
 <link rel="stylesheet" href="assets/css/site-chrome.css?v=20261121-3">
 <link rel="stylesheet" href="assets/css/polish.css?v=20261125-2">
-<style id="english-home-clean-20261122">
-/* English homepage: one canonical header, one hero image, no legacy hero stack. */
-.v2 .logo .bn{display:inline-flex!important}
-.v2 .logo .en{display:none!important}
-.cwip-bn{display:none!important}
-.menu{position:relative;z-index:51;overflow:visible}
-.menu .dropdown{position:relative;flex:0 0 auto}
-.menu .dropdown summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:3px 0;white-space:nowrap}
-.menu .dropdown summary::-webkit-details-marker{display:none}
-.menu .dropdown-panel{display:none;position:absolute;top:calc(100% + 5px);left:0;min-width:250px;max-width:min(320px,calc(100vw - 28px));max-height:60vh;overflow-y:auto;background:#f3ead7;border:1px solid #c5a15a;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px 0;z-index:10050}
-.menu .dropdown[open]>.dropdown-panel{display:flex;flex-direction:column}
-.menu .dropdown-panel a{display:block;padding:10px 15px;line-height:1.5;white-space:normal;color:#103f40!important}
-.menu .dropdown-panel a:hover{background:#eadfc8;color:#7b4c18!important}
-#single-english-hero{display:block;width:100%;height:auto;min-height:0;margin:0;padding:0;overflow:hidden;background:none}
-#single-english-hero img{display:block;width:100%;height:auto;max-width:100%;min-width:0;margin:0;padding:0;border:0;object-fit:contain;object-position:center top}
-.recent-wrap{width:100%;max-width:none;margin:0;padding:0 30px;box-sizing:border-box}
-.recent-wrap .latest-writings{padding-left:0;padding-right:0}
-@media(max-width:900px){.recent-wrap{padding:0 16px}}
-@media(max-width:600px){.recent-wrap{padding:0 12px}}
-@media(max-width:640px){
-  .page-wrap>.v2{display:block;position:relative;z-index:20;overflow:visible}
-  .page-wrap>.v2>.hdr{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:5px;padding:8px 14px 7px;min-width:0;min-height:0;height:auto;overflow:visible}
-  .page-wrap>.v2>.hdr>.logo{grid-column:1;grid-row:1;min-width:0}
-  .page-wrap>.v2>.hdr>.tools{grid-column:1;grid-row:2;display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;max-width:100%}
-  .page-wrap>.v2>.hdr>.menu{grid-column:1;grid-row:3;display:flex;flex-wrap:nowrap;align-items:center;gap:0 16px;width:100%;min-width:0;max-width:100%;padding:4px 0 3px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .page-wrap>.v2>.hdr>.menu::-webkit-scrollbar{display:none}
-  .page-wrap>.v2>.hdr>.menu>a,.page-wrap>.v2>.hdr>.menu>.dropdown{display:inline-flex;flex:0 0 auto;white-space:nowrap}
-  .page-wrap>.v2>.hdr .header-meta,.page-wrap>.v2>.hdr .header-meta *{color:var(--chrome-cream,#faf4e8)!important}
-  /* Keep the swipeable navigation row, but let its dropdown escape the horizontal scroll viewport. */
-  .menu .dropdown-panel{position:fixed;top:auto;left:auto;max-width:calc(100vw - 28px);max-height:min(60vh,420px);overflow-y:auto;z-index:10050}
-}
-@media(max-width:380px){
-  .page-wrap>.v2>.hdr{padding-left:13px;padding-right:13px}
-  .page-wrap>.v2>.hdr>.menu{gap:0 12px}
-}
-</style>
-<style id="english-footer-layout-fix-20261124">
-/* Compact English homepage footer; keep all footer text visible. */
-.page-wrap > footer{
-  display:block!important;position:relative!important;width:100%!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
-  box-sizing:border-box!important;overflow:visible!important;
-  margin:0!important;padding:16px 18px 14px!important;
-  background:linear-gradient(135deg,#0a2b2c 0%,#0F3D3E 58%,#174f4e 100%)!important;
-  border:0!important;box-shadow:none!important;clear:both!important;
-  text-align:center!important;
-}
-.page-wrap > footer .fbar{
-  display:flex!important;position:relative!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;gap:6px!important;
-  width:100%!important;max-width:none!important;height:auto!important;
-  min-height:0!important;max-height:none!important;margin:0 auto!important;
-  padding:0!important;overflow:visible!important;box-sizing:border-box!important;
-}
-.page-wrap > footer .fbrand{
-  display:block!important;position:relative!important;width:auto!important;
-  height:auto!important;max-height:none!important;overflow:visible!important;
-  margin:0!important;padding:0!important;line-height:1.25!important;
-  font-size:20px!important;color:#E5C77A!important;white-space:normal!important;
-}
-.page-wrap > footer .fbrand em{
-  display:block!important;margin-top:4px!important;line-height:1.25!important;
-  font-size:13px!important;color:#cdbf98!important;
-}
-.page-wrap > footer .contact,
-.page-wrap > footer .legal,
-.page-wrap > footer .fbar a,
-.page-wrap > footer .fbar span{color:#FAF4E8!important}
-.page-wrap > footer .contact,
-.page-wrap > footer .legal{font-size:12px!important;line-height:1.5!important}
-.page-wrap > footer .dash{padding:3px 10px!important;margin-left:5px!important}
-.page-wrap > footer::before,
-.page-wrap > footer::after{content:none!important;display:none!important}
-@media(max-width:600px){
-  .page-wrap > footer{padding:14px 12px 12px!important}
-  .page-wrap > footer .fbrand{font-size:18px!important}
-}
-</style>
+
+
 <link rel="stylesheet" href="assets/css/site-refinement.css?v=20261126-1">
 <link rel="stylesheet" href="assets/css/page-harmonisation.css?v=20261126-1">
 <link rel="stylesheet" href="assets/css/auvi-fixes.css?v=20261126-4">
 <link rel="stylesheet" href="assets/css/new-style.css?v=20261202-1">
 
-<style id="auvi-zai-editorial-20261202">
-:root{--z-paper:#f1ecdf;--z-cream:#f7f2e7;--z-ink:#1a1510;--z-red:#a83a27;--z-line:#c9c0ae;--z-dark:#17130f;--z-muted:#766d60}
-body{background:var(--z-paper)}
-.zai-nav{background:var(--z-dark);color:var(--z-cream);display:flex;gap:clamp(16px,3vw,38px);align-items:center;justify-content:center;padding:15px 20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-.zai-nav::-webkit-scrollbar{display:none}
-.zai-nav a{color:var(--z-cream);text-decoration:none;font:500 14px/1.4 "Noto Serif Bengali",serif;flex:0 0 auto}
-.zai-nav a:after{content:"✳";color:var(--z-red);padding-left:clamp(12px,2vw,25px)}
-.zai-nav a:last-child:after{content:""}
-.zai-about{background:var(--z-paper);padding:64px 0 58px;color:var(--z-ink)}
-.zai-wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-.zai-heading{border-bottom:1px solid var(--z-line);padding-bottom:22px;margin-bottom:32px}
-.zai-heading small{display:block;color:var(--z-red);font:italic 12px/1.3 "EB Garamond",serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
-.zai-heading h2{margin:0;font:800 clamp(30px,4vw,46px)/1.15 "Noto Serif Bengali","Tiro Bangla",serif;color:var(--z-ink)}
-.zai-photo{margin:0 0 28px;border:1px solid var(--z-line);padding:10px}
-.zai-photo img{display:block;width:100%;height:clamp(230px,43vw,480px);object-fit:cover;filter:grayscale(1);border:1px solid rgba(0,0,0,.08)}
-.zai-photo figcaption{text-align:center;color:var(--z-muted);font:12px/1.4 "Noto Serif Bengali",serif;padding:10px 0 0}
-.zai-bio{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px 34px;align-items:stretch;font:15px/1.85 "Noto Serif Bengali","Tiro Bangla",serif;color:#312a22}
-.zai-bio p{margin:0;padding:17px 19px;background:rgba(255,250,240,.62);border:1px solid #ded5c3}
-.zai-bio p:first-child{grid-row:span 2;align-self:stretch;display:flex;align-items:center;background:#e9e1d1;border-left:3px solid var(--z-red);font-size:16px;line-height:1.95}
-.zai-bio .drop:first-letter{float:left;font:800 48px/.9 "Noto Serif Bengali",serif;color:var(--z-red);padding:7px 8px 0 0}
-.zai-bio p:nth-child(2),.zai-bio p:nth-child(3){font-size:14px;line-height:1.8}
-.zai-bio blockquote{margin:26px 0;padding:8px 18px;border-left:2px solid var(--z-red);font:600 18px/1.7 "Noto Serif Bengali",serif;color:#211a14}
-.zai-bio blockquote small{display:block;color:var(--z-muted);font:12px/1.5 "Noto Serif Bengali",serif;margin-top:6px}
-.zai-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;border-top:1px solid var(--z-line);margin-top:22px;padding-top:16px}
-.zai-stat{padding:0 18px;border-right:1px solid var(--z-line)}
-.zai-stat:first-child{padding-left:0}.zai-stat:last-child{border:0}
-.zai-stat strong{display:block;color:var(--z-red);font:800 clamp(25px,3vw,34px)/1.1 "Noto Serif Bengali",serif}
-.zai-stat span{display:block;margin-top:6px;color:var(--z-muted);font:13px/1.5 "Noto Serif Bengali",serif}
-.zai-books{background:#29463f;color:#f8f1e4;padding:42px 0 46px}
-.zai-books .zai-heading{border-color:#60766b;padding-bottom:14px;margin-bottom:20px}
-.zai-books .zai-heading h2{color:#fbf4e8}
-.zai-books-intro{max-width:760px;color:#e0e2d6;font:15px/1.7 "Noto Serif Bengali",serif;margin:0 0 18px}
-.zai-filters{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;margin:0 0 18px;padding-bottom:6px;scrollbar-width:none}
-.zai-filters::-webkit-scrollbar{display:none}
-.zai-filter{border:0;border-bottom:1px solid transparent;background:none;color:#d9dfd4;padding:3px 0 6px;font:14px "Noto Serif Bengali",serif;cursor:pointer}
-.zai-filter[aria-pressed=true]{color:#fff;border-color:#d6b875}
-.zai-book-rail{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;padding:4px 6px 14px;scroll-snap-type:x mandatory;scrollbar-color:#8b9a89 #203a34;scrollbar-width:thin}
-.zai-book{flex:0 0 clamp(150px,21vw,220px);scroll-snap-align:start;color:inherit;text-decoration:none;min-width:0}
-.zai-book[hidden]{display:none}
-.zai-book-cover{height:clamp(205px,30vw,290px);display:flex;align-items:center;justify-content:center;background:#e9e1d0;padding:10px;box-shadow:0 10px 22px #0007}
-.zai-book-cover img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
-.zai-book-title{margin:13px 0 4px;color:#fff;font:700 16px/1.5 "Noto Serif Bengali",serif}
-.zai-book-meta{color:#c9bda9;font:13px/1.5 "Noto Serif Bengali",serif}
-.zai-book-kind{color:#c79a78;font:italic 12px/1.4 "EB Garamond",serif}
-.zai-book-foot{margin:12px 0 0;color:#d3d9ce;font:13px/1.6 "Noto Serif Bengali",serif}
-.zai-book-foot:before{content:"↳";color:var(--z-red);padding-right:8px}
-.auvi-chandra{background:#f4ecd8;padding:72px 0}.auvi-chandra-grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(35px,7vw,90px);align-items:center}.auvi-chandra-cover{display:block;background:#0d3436;padding:20px;box-shadow:16px 16px 0 rgba(15,61,62,.1)}.auvi-chandra-cover img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain}.auvi-chandra-copy{font:16px/1.85 "Noto Serif Bengali",serif;color:#1a1410}.auvi-chandra-copy .auvi-lead{font:600 23px/1.55 "Noto Serif Bengali",serif;color:#0f3d3e;margin:0 0 18px}.auvi-chandra-copy p{margin:0 0 18px}.auvi-chandra-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.auvi-chandra-links a{display:inline-block;padding:9px 13px;border:1px solid #b89248;color:#0f3d3e;text-decoration:none;font:13px "Noto Serif Bengali",serif;background:#faf4e8}.auvi-chandra-links a:hover{background:#0f3d3e;color:#fff}.auvi-selected{background:#fffaf0;padding:72px 0}.auvi-writing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.auvi-writing-card{display:flex;flex-direction:column;min-height:210px;padding:22px;background:#f7f2e7;border:1px solid rgba(184,146,72,.4);text-decoration:none;color:#1a1410}.auvi-writing-card span{font:italic 12px "EB Garamond",serif;color:#a83a27}.auvi-writing-card h3{margin:14px 0 9px;color:#8a1818;font:700 20px/1.45 "Noto Serif Bengali",serif}.auvi-writing-card p{margin:0;color:#6b5a48;font:14px/1.7 "Noto Serif Bengali",serif}.auvi-writing-card b{margin-top:auto;color:#0f3d3e;font:13px "Noto Serif Bengali",serif}.auvi-more{margin-top:22px;text-align:right}.auvi-more a{color:#0f3d3e;text-decoration:none;border-bottom:1px solid #b89248;font:14px "Noto Serif Bengali",serif}.auvi-contact{background:#0f3d3e;color:#fff;padding:65px 0 72px}.auvi-contact-grid{display:grid;grid-template-columns:1.5fr .7fr;gap:55px;align-items:end}.auvi-contact-lead{max-width:680px;margin:0 0 18px;color:#f5eee0;font:21px/1.6 "Noto Serif Bengali",serif}.auvi-email{color:#d4b468;font:700 clamp(21px,3vw,32px) "EB Garamond",serif;text-decoration:none;border-bottom:1px solid rgba(212,180,104,.5)}.auvi-contact-note{padding-left:22px;border-left:1px solid rgba(212,180,104,.4)}.auvi-contact-note span{display:block;color:#cdbf98;font:12px "Noto Serif Bengali",serif}.auvi-contact-note strong{display:block;margin:6px 0 18px;color:#fff;font:600 19px "Noto Serif Bengali",serif}.auvi-contact-note a{color:#d4b468;font:14px "Noto Serif Bengali",serif;text-decoration:none}@media(max-width:680px){.auvi-chandra,.auvi-selected,.auvi-contact{padding:50px 0}.auvi-chandra-grid,.auvi-contact-grid{grid-template-columns:1fr;gap:28px}.auvi-chandra-cover{max-width:360px}.auvi-writing-grid{grid-template-columns:1fr}.auvi-writing-card{min-height:170px}.auvi-contact-note{padding:18px 0 0;border-left:0;border-top:1px solid rgba(212,180,104,.4)}}@media(max-width:640px){.zai-wrap{width:calc(100% - 28px)}.zai-about{padding:46px 0}.zai-books{padding:30px 0 34px}.zai-photo{padding:6px}.zai-photo img{height:230px}.zai-bio{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;font-size:14px;line-height:1.8}.zai-bio p,.zai-bio p:first-child{display:block;padding:14px 15px;grid-row:auto;font-size:14px;line-height:1.8}.zai-bio .drop:first-letter{font-size:40px}.zai-bio blockquote{font-size:16px}.zai-stats{margin-top:18px;padding-top:14px}.zai-stat{padding:0 9px}.zai-stat span{font-size:11px}.zai-book{flex-basis:155px}.zai-book-cover{height:220px}.zai-nav{justify-content:flex-start;padding:12px 14px}}
-</style>
 
-<style id="auvi-overflow-and-photo-fix-20261202">
-/* Keep every editorial section inside the viewport; only the book rail scrolls sideways. */
-html,body{width:100%;max-width:100%;overflow-x:clip}
-.page-wrap,main{width:100%;max-width:100%;min-width:0;overflow-x:clip}
-.page-wrap *,main *{box-sizing:border-box}
-.zai-about,.zai-books,.auvi-chandra,.auvi-selected,.auvi-contact,.recent-wrap{width:100%;max-width:100%;min-width:0}
-.zai-wrap,.auvi-wrap{width:min(1120px,calc(100% - 48px));max-width:100%;min-width:0;margin-left:auto;margin-right:auto}
-.zai-heading,.zai-bio,.zai-stats,.zai-books-intro,.auvi-chandra-grid,.auvi-chandra-copy,.auvi-writing-grid,.auvi-contact-grid{min-width:0;max-width:100%}
-.zai-bio,.auvi-chandra-copy,.auvi-writing-card{overflow-wrap:anywhere;word-break:normal}
-.zai-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-.zai-stat{min-width:0}
-.zai-book-rail{width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain}
-.zai-book{min-width:0}
-.zai-book-cover img,.auvi-chandra-cover img,.auvi-writing-card img{max-width:100%}
-img,svg,video,iframe{max-width:100%}
-.auvi-chandra-grid>* ,.auvi-contact-grid>*{min-width:0}
-@media(max-width:680px){
- .zai-wrap,.auvi-wrap{width:calc(100% - 32px)}
- .zai-about,.zai-books,.auvi-chandra,.auvi-selected,.auvi-contact{padding-left:0;padding-right:0}
- .zai-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
- .zai-stat{padding-left:8px;padding-right:8px}
- .zai-stat strong{font-size:clamp(22px,7vw,30px)}
- .zai-stat span{font-size:10px;line-height:1.45;overflow-wrap:anywhere}
- .zai-filters{gap:18px;max-width:100%}
- .zai-book-rail{gap:16px;padding-left:2px;padding-right:2px}
- .zai-book{flex-basis: min(44vw,165px)}
- .zai-book-cover{height: min(62vw,220px)}
- .auvi-chandra-grid{grid-template-columns:minmax(0,1fr);gap:26px}
- .auvi-chandra-cover{width:min(100%,340px);margin:0 auto}
- .auvi-writing-grid{grid-template-columns:minmax(0,1fr)}
- .auvi-contact-grid{grid-template-columns:minmax(0,1fr);gap:26px}
-}
-@media(max-width:360px){
- .zai-wrap,.auvi-wrap{width:calc(100% - 24px)}
- .zai-stat{padding-left:5px;padding-right:5px}
- .zai-stat span{font-size:9px}
-}
-</style>
+
+
 
 <style id="auvi-english-hero-seal-20261202">
 #single-english-hero{position:relative}
@@ -245,9 +85,9 @@ img,svg,video,iframe{max-width:100%}
 @media(max-width:600px){.auvi-hero-seal{right:12px;bottom:12px;width:66px}.auvi-hero-seal text{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.auvi-hero-seal svg{animation:none}}
 </style>
+<link rel="stylesheet" href="assets/css/home-harmonised.css?v=20261202-1">
 </head>
-</head>
-<body>
+<body class="lang-bn">
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
 
 <div class="page-wrap">
@@ -270,7 +110,7 @@ img,svg,video,iframe{max-width:100%}
 <section id="single-english-hero" aria-label="মোস্তফা অভি — কথাসাহিত্যিক"><img src="assets/img/hero-final.webp%20ban.png?v=20261202-1" alt="মোস্তফা অভি — কথাসাহিত্যিক"><div class="auvi-hero-seal" aria-label="মোস্তফা অভি · কথাসাহিত্যিক"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-bn-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-bn-seal-path">MOSTAFA AUVI · কথাসাহিত্যিক · MOSTAFA AUVI ·</textPath></text></svg><span>অ</span></div></section>
 
 
-<!-- Z.ai-inspired editorial sections; original hero banner remains untouched -->
+<!-- Editorial homepage sections -->
 <nav class="zai-nav" aria-label="বিভাগীয় নেভিগেশন">
   <a href="#about">লেখকের কথা</a><a href="#books">গ্রন্থাবলি</a><a href="#chandradwip">চন্দ্রদ্বীপ</a><a href="#selected">নির্বাচিত লেখা</a><a href="#contact">যোগাযোগ</a>
 </nav>
