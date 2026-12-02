@@ -81,38 +81,105 @@
 </style>
 <link rel="stylesheet" href="assets/css/home-harmonised.css?v=20261202-1">
 
-<style id="spacing-tighten-bn">
-/* Spacing refinement only. Hero banner and hero seal are not changed. */
-.zai-nav { padding-block: 10px !important; }
-.zai-about, .zai-books, .auvi-chandra, .auvi-selected, .auvi-contact {
-  padding-block: clamp(36px, 5vw, 60px) !important;
+<style id="spacing-tighten">
+/* Tighten vertical gaps only. Hero banner and seal are not touched. */
+
+/* Keep the hero exactly as it is, but stop extra space after it */
+#single-english-hero { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+#single-english-hero + nav.zai-nav { margin-top: 0 !important; }
+
+/* Section spacing: the main source of the big gaps */
+section.zai-about,
+section.zai-books,
+section.auvi-chandra,
+section.auvi-selected,
+section.auvi-contact {
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
 }
-.zai-heading, .auvi-section-head {
-  margin-bottom: clamp(16px, 2.5vw, 24px) !important;
-}
-.zai-books-intro, .zai-book-foot {
-  margin-top: 12px !important;
+
+/* Inner wrappers should not add their own space */
+.zai-wrap, .auvi-wrap, .auvi-chandra .auvi-wrap, .zai-about .zai-wrap, .zai-books .zai-wrap {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
-.zai-stats { margin-top: 18px !important; }
-.zai-book-rail { gap: clamp(14px, 2vw, 22px) !important; }
+
+/* Section nav strip */
+.zai-nav { padding: 8px 16px !important; min-height: 0 !important; }
+
+/* Headings */
+.zai-heading, .auvi-section-head {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+  padding-bottom: 0 !important;
+}
+
+/* Bio and stats */
+.zai-bio { padding: 16px 20px !important; margin: 0 !important; }
+.zai-bio p { margin: 0 0 0.7em !important; line-height: 1.75 !important; }
+.zai-stats { margin-top: 14px !important; padding-top: 12px !important; }
+
+/* Books */
+.zai-books-intro { margin: 10px 0 14px !important; }
+.zai-filters { margin-bottom: 14px !important; }
+.zai-book-rail { gap: 14px !important; padding-bottom: 0 !important; }
+.zai-book-foot { margin-top: 10px !important; margin-bottom: 0 !important; }
+
+/* Chandradwip section */
 .auvi-chandra-grid {
-  gap: clamp(20px, 4vw, 40px) !important;
-  align-items: start;
+  display: grid !important;
+  grid-template-columns: minmax(180px, 280px) 1fr !important;
+  gap: 28px !important;
+  align-items: start !important;
 }
-.auvi-writing-grid { gap: clamp(12px, 1.8vw, 18px) !important; }
-.auvi-more { margin-top: 18px !important; }
-.auvi-contact-grid { gap: 16px !important; }
-.recent-wrap { padding-block: 20px !important; }
-footer { padding-block: 20px !important; }
-.lang-bn p, .zai-bio p, .auvi-chandra-copy p {
-  line-height: 1.85;
-  margin-block: 0 0.9em;
+.auvi-chandra-cover img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+.auvi-chandra-copy p { margin: 0 0 0.75em !important; }
+.auvi-chandra-links { margin-top: 12px !important; }
+
+/* Selected writings: remove the empty space inside the cards */
+.auvi-writing-grid { gap: 14px !important; align-items: stretch !important; }
+.auvi-writing-card {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
 }
-@media (max-width: 600px) {
-  .zai-about, .zai-books, .auvi-chandra, .auvi-selected, .auvi-contact {
-    padding-block: 32px !important;
+.auvi-writing-card h3 { margin: 0 !important; }
+.auvi-writing-card p { margin: 0 !important; }
+.auvi-writing-card b { margin-top: auto !important; }
+.auvi-more { margin-top: 14px !important; }
+
+/* Contact block */
+.auvi-contact-grid { gap: 14px !important; }
+.auvi-contact-lead { margin: 0 0 8px !important; }
+.auvi-contact-note { margin: 0 !important; padding: 0 !important; }
+
+/* Latest writing strip */
+.recent-wrap { padding-top: 12px !important; padding-bottom: 12px !important; margin: 0 !important; }
+.recent-wrap .head { margin-bottom: 10px !important; }
+
+/* Footer */
+footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 0 !important; }
+
+@media (max-width: 760px) {
+  section.zai-about,
+  section.zai-books,
+  section.auvi-chandra,
+  section.auvi-selected,
+  section.auvi-contact {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
   }
+  .auvi-chandra-grid { grid-template-columns: 1fr !important; }
+  .auvi-chandra-cover img { max-width: 240px; margin: 0 auto; }
 }
 </style>
 </head>
