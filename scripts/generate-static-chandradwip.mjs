@@ -36,11 +36,8 @@ html,body{margin:0;background:#7f875f;color:#222;font-family:'Noto Serif Bengali
 @media(max-width:1000px){body{background:#fff}.reader-grid{grid-template-columns:1fr}.sidebar{padding:22px 18px}.side-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.comments-inner{padding:0 18px}}
 @media(max-width:600px){body{background:#fff}.brand-name{font-size:44px}.nav{overflow:auto}.nav-links{min-width:max-content}.nav-links a{font-size:12px;padding:10px 9px}.article{padding:18px 14px 42px}.title{font-size:22px}.cover{max-width:100%}.body{font-size:16px;line-height:1.9}.side-list{grid-template-columns:1fr}.footer{flex-direction:column;gap:8px}}`;
 const sideHtml=(current)=>SIDE.filter(x=>x[0]!==current).slice(0,7).map(([s,t])=>{
- const q=data[s];
- const img=q?.cover_image_url?(String(q.cover_image_url).startsWith("assets/")?"../"+String(q.cover_image_url).slice(7):String(q.cover_image_url)):"";
- const media=img?'<img src="'+esc(img)+'" alt="">':'<div class="side-placeholder">গ</div>';
- const cat=s.startsWith("chandradwip-")?"চন্দ্রদ্বীপ":"আরও লেখা";
- return '<a class="side-card" href="./'+encodeURIComponent(s)+'.html">'+media+'<div><div class="side-cat">'+esc(cat)+'</div><div class="side-title">'+esc(t)+'</div><div class="side-date">'+esc(q?.published_at||"")+'</div></div></a>';
+ const q=data[s]; const img=q?.cover_image_url?String(q.cover_image_url).replace(/^assets\\//,"../assets/"):"";
+ return `<a class="side-card" href="./\${encodeURIComponent(s)}.html">\${img?`<img src="\${esc(img)}" alt="">`:`<div class="side-placeholder">গ</div>`}<div><div class="side-cat">${s.startsWith("chandradwip-") ? "চন্দ্রদ্বীপ" : "আরও লেখা"}</div><div class="side-title">\${esc(t)}</div><div class="side-date">\${esc(q?.published_at||"")}</div></div></a>`;
 }).join("");
 for(const slug of slugs){
  const p=data[slug]; if(!p?.title||!p?.body||p.body.length<1000) throw new Error("Missing article content: "+slug);
@@ -48,17 +45,16 @@ for(const slug of slugs){
  const desc=plain.slice(0,155); const url=SITE+"/posts/"+slug+".html";
  const body=String(p.body).replace(/\\bsrc=(["'])assets\\//g,'src=$1../assets/').replace(/\\bhref=(["'])assets\\//g,'href=$1../assets/');
  const schema={"@context":"https://schema.org","@type":"Article","headline":p.title,"description":desc,"url":url,"mainEntityOfPage":{"@type":"WebPage","@id":url},"author":{"@type":"Person","name":"Mostafa Auvi"},"datePublished":p.published_at,"inLanguage":"bn"};
- const img=p.cover_image_url?(String(p.cover_image_url).startsWith("assets/")?"../"+String(p.cover_image_url).slice(7):String(p.cover_image_url)):"";
- const coverHtml=img?'<img class="cover" src="'+esc(img)+'" alt="'+esc(p.title)+'">':"";
+ const img=p.cover_image_url?String(p.cover_image_url).replace(/^assets\\//,"../assets/"):"";
  const html=`<!-- GENERATED-CHANDRADWIP-ARTICLE: source is read.html -->
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(p.title)} | Mostafa Auvi</title><meta name="description" content="${esc(desc)}"><meta name="author" content="Mostafa Auvi"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="${url}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
-<script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="stylesheet" href="../assets/css/site-wide-theme.css"><link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261205"><style>${CSS}</style></head><body><div class="page-wrap">
+<title>\${esc(p.title)} | Mostafa Auvi</title><meta name="description" content="\${esc(desc)}"><meta name="author" content="Mostafa Auvi"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="\${url}"><meta property="og:type" content="article"><meta property="og:title" content="\${esc(p.title)}"><meta property="og:description" content="\${esc(desc)}"><meta property="og:url" content="\${url}">
+<script type="application/ld+json">\${JSON.stringify(schema)}</script><link rel="stylesheet" href="../assets/css/site-wide-theme.css"><style>\${CSS}</style></head><body><div class="page-wrap">
 <header class="site-header"><a class="brand" href="../index.html"><div class="brand-name">Mostafa Auvi</div><div class="brand-tag">কথাসাহিত্যিক ◆ সাহিত্যসমালোচক</div></a></header>
 <nav class="nav"><div class="nav-links"><a href="../index.html">Home</a><a href="../posts.html?category=kothasahitya">কথাসাহিত্য</a><a href="../posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সাহিত্যসমালোচনা</a><a href="../posts.html?category=ain-oadalot">আইন ও আদালত</a><a href="../about.html">লেখক পরিচিতি</a><a href="../posts.html">সব লেখা</a></div><span class="search">⌕</span></nav>
-<main class="reader-shell"><div class="crumb">Mostafa Auvi · প্রকাশিত লেখা</div><div class="reader-grid"><article class="article"><h1 class="title">${esc(p.title)}</h1><div class="meta">মোস্তফা অভি · ${esc(p.published_at||"")}</div>${coverHtml}<div class="body">${body}</div></article>
-<aside class="sidebar"><div class="side-head"><span>আরও পড়ুন</span></div><div class="side-list">${sideHtml(slug)}</div></aside></div></main>
+<main class="reader-shell"><div class="crumb">Mostafa Auvi · প্রকাশিত লেখা</div><div class="reader-grid"><article class="article"><h1 class="title">\${esc(p.title)}</h1><div class="meta">মোস্তফা অভি · \${esc(p.published_at||"")}</div>\${img?`<img class="cover" src="\${esc(img)}" alt="\${esc(p.title)}">`:""}<div class="body">\${body}</div></article>
+<aside class="sidebar"><div class="side-head"><span>আরও পড়ুন</span></div><div class="side-list">\${sideHtml(slug)}</div></aside></div></main>
 <section class="comments"><div class="comments-inner"><div class="comments-heading"><h2>পাঠকের কথা</h2><p>লেখাটি নিয়ে আপনার ভাবনা জানাতে পারেন।</p></div><form class="comment-form" onsubmit="return false"><label>আপনার নাম</label><input type="text" placeholder="নাম লিখুন"><label>আপনার মন্তব্য</label><textarea rows="4" placeholder="লেখাটি পড়ে আপনার মতামত লিখুন…"></textarea><button type="submit">মন্তব্য প্রকাশ করুন</button></form></div></section>
 <footer class="footer"><span>Mostafa Auvi · মোস্তফা অভি</span><span><a href="../posts.html">সব লেখা</a> · <a href="../about.html">লেখক পরিচিতি</a></span></footer></div></body></html>`;
  await fs.writeFile("posts/"+slug+".html",html,"utf8");
