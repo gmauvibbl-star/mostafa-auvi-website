@@ -118,6 +118,44 @@ footer { padding-block: 20px !important; }
 
 <style id="books-editorial-grid-20261204">
 /* Editorial book shelf: English homepage only */
+
+/* Compact editorial heading and introduction */
+.zai-books .zai-heading{
+  max-width:520px;
+  margin-bottom:12px;
+}
+.zai-books .zai-heading h2{
+  font-size:58px;
+  font-weight:700;
+  line-height:1;
+  color:#f5f0e6;
+}
+.zai-books-intro{
+  max-width:520px;
+  margin:0 0 16px;
+  color:#f0ece2;
+  font-size:17px;
+  font-weight:400;
+  line-height:1.8;
+}
+.zai-filters{
+  max-width:520px;
+  gap:10px;
+  margin:16px 0 24px;
+}
+.zai-filter{
+  color:#e9e2d3;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:.02em;
+}
+.zai-book-foot{display:none}
+@media(max-width:600px){
+  .zai-books .zai-heading h2{font-size:42px}
+  .zai-books-intro{font-size:16px}
+  .zai-filters{margin:14px 0 20px}
+}
+
 .zai-books .zai-wrap{
   width:calc(100% - 48px);
   max-width:1060px;
@@ -276,7 +314,7 @@ footer { padding-block: 20px !important; }
 <section class="zai-books" id="books">
   <div class="zai-wrap">
     <header class="zai-heading"><small>02 / BOOKS & FICTION</small><h2>Books</h2></header>
-    <p class="zai-books-intro">This shelf brings together three published books and one novel in progress. The original Bengali book covers are shown unchanged. <em>Chandradwip</em> is an unpublished work in progress.</p>
+    <p class="zai-books-intro">Three books published. One novel in progress.</p>
     <div class="zai-filters" role="group" aria-label="Book type">
       <button class="zai-filter" type="button" data-filter="all" aria-pressed="true">All books</button>
       <button class="zai-filter" type="button" data-filter="story" aria-pressed="false">Story collections</button>
