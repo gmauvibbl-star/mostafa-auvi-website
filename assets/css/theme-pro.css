@@ -1390,21 +1390,20 @@ html.dark .body h2,html.dark .body h3{color:var(--gold-bright)}
   background:var(--surface-2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
 }
 
-/* chandradwip banner */
+/* chandradwip banner — full-width scene banner (v1.2) */
 .chandradwip-page-banner{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,200px);gap:20px;align-items:center;
+  display:block;
   background:linear-gradient(135deg,var(--teal-deep),#0A2B2C 75%);
-  border-radius:14px;padding:clamp(18px,3vw,30px);margin:0 0 28px;
+  border-radius:14px;padding:10px 10px 12px;margin:0 0 28px;
   border:1px solid rgba(212,180,104,.4);
   color:var(--cream);box-shadow:var(--shadow-1);
 }
 html.dark .chandradwip-page-banner{background:linear-gradient(135deg,#123734,#0A2A2B 78%)}
-.chandradwip-banner-copy .chandradwip-kicker{
-  display:block;font-family:var(--font-num);font-size:.72rem;letter-spacing:.24em;
-  color:var(--gold-bright);text-transform:uppercase;margin-bottom:8px;
+.chandradwip-page-banner .cdw-scene{
+  display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  border-radius:10px;box-shadow:0 12px 26px rgba(0,0,0,.35);
 }
-.chandradwip-banner-copy p{font-family:var(--font-bn-display);font-size:1.15rem;color:var(--cream);margin:0 0 14px;line-height:1.8}
-.chandradwip-page-nav{display:flex;gap:8px;flex-wrap:wrap}
+.chandradwip-page-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
 .chandradwip-page-nav a{
   font-family:var(--font-ui);font-weight:600;font-size:.83rem;
   padding:7px 15px;border-radius:var(--radius-pill);
@@ -1655,8 +1654,8 @@ html.dark .subscription-details h2{color:var(--gold-bright)}
   .hdr .date{display:none}
   .site-header .header-row,.header .header-row{flex-direction:column;align-items:flex-start;gap:8px}
   .brand .tagline,.header .tagline{text-align:left}
-  .chandradwip-page-banner{grid-template-columns:1fr}
-  .chandradwip-page-banner img{max-width:200px;margin:0 auto}
+  .chandradwip-page-banner{padding:8px 8px 10px}
+  .chandradwip-page-banner .cdw-scene{border-radius:8px}
   .fbar{flex-direction:column;align-items:center;text-align:center}
 }
 @media (max-width:600px){
