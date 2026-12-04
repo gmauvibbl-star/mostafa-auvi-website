@@ -1,0 +1,215 @@
+/* ════════════════════════════════════════════════════════════════
+   site-unified.css — সব পেইজের জন্য একটি সাধারণ লেআউট ও হেডার
+   • দুই পাশের ফাঁকা জায়গায় অলিভ রং
+   • লেখার অংশ চওড়া (পুরো পেইজ জুড়ে)
+   • সাইডবারের লিংক লেখার পাশে, পেইজের উপরের দিকে
+   • সব পেইজে একই হেডার (.auvi-hd)
+   এই ফাইলটি theme-pro.css-এর পরে লোড হয় (body.auvi-unified দিয়ে সীমাবদ্ধ)
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  --auvi-olive:#7f875f;
+  --auvi-olive-dark:#343a2a;
+  --auvi-wrap:min(1560px,calc(100% - 40px));
+  --auvi-side:340px;
+  --auvi-hd-bg:#0F3D3E;
+  --auvi-hd-nav:#4b5334;
+  --auvi-gold:#E3C67A;
+}
+html,html body.auvi-unified{background:var(--auvi-olive)!important}
+html.dark,html.dark body.auvi-unified{background:var(--auvi-olive-dark)!important}
+body.auvi-unified{margin:0}
+
+/* ── পুরোনো হেডারগুলো লুকানো (DOM-এ থাকে, যাতে পুরোনো JS না ভাঙে) ── */
+body.auvi-unified .utility-bar,
+body.auvi-unified .page-wrap>header.header,
+body.auvi-unified .page-wrap>.site-header,
+body.auvi-unified .page-wrap>nav.nav,
+body.auvi-unified .page>header,
+body.auvi-unified>header:not(.auvi-hd),
+body.auvi-unified .v2>header.hdr,
+body.auvi-unified.subscribe-page .back-link{display:none!important}
+
+/* ════════ একই হেডার ════════ */
+.auvi-hd{position:relative;z-index:50;background:var(--auvi-hd-bg);color:#F6EFD9;border-bottom:3px solid var(--auvi-gold);font-family:var(--font-bn,"Noto Serif Bengali",serif)}
+.auvi-hd-top{width:var(--auvi-wrap);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0 14px;flex-wrap:wrap}
+.auvi-hd-brand{display:flex;flex-direction:column;gap:5px;text-decoration:none;border:0!important}
+.auvi-hd-name{font-family:"Playfair Display","Noto Serif Bengali",serif;font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:800;line-height:1;letter-spacing:.03em;color:#FFFDF4}
+.auvi-hd-tag{font-size:.82rem;letter-spacing:.1em;color:var(--auvi-gold)}
+.auvi-hd-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.auvi-hd-lang{display:flex;align-items:center;gap:7px;font-size:.88rem;color:#d9d3bd}
+.auvi-hd-lang a{color:#F6EFD9;text-decoration:none;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+.auvi-hd-lang a.on{border-color:var(--auvi-gold);color:var(--auvi-gold)}
+.auvi-hd-lang a:hover{border-color:rgba(227,198,122,.6)}
+.auvi-hd-sub{font-size:.9rem;font-weight:600;color:#0F3D3E!important;background:var(--auvi-gold);padding:7px 16px;border-radius:999px;text-decoration:none;border:0!important}
+.auvi-hd-sub:hover{background:#f1d98f}
+.auvi-hd .theme-toggle,.auvi-hd .theme-toggle-slot .theme-toggle{position:static!important;margin:0!important}
+.auvi-hd-nav{background:var(--auvi-hd-nav)}
+.auvi-hd-nav>ul{list-style:none;margin:0 auto;padding:0;width:var(--auvi-wrap);display:flex;flex-wrap:wrap;align-items:stretch}
+.auvi-hd-nav li{position:relative;margin:0}
+.auvi-hd-nav a{display:block;padding:12px 17px;color:#F6EFD9;text-decoration:none;font-size:.95rem;font-weight:600;white-space:nowrap;border:0!important}
+.auvi-hd-nav>ul>li>a:hover,.auvi-hd-nav>ul>li:focus-within>a,.auvi-hd-nav>ul>li:hover>a{background:rgba(0,0,0,.2);color:var(--auvi-gold)}
+.auvi-hd-nav a.cur{box-shadow:inset 0 -3px 0 var(--auvi-gold);color:var(--auvi-gold)}
+.auvi-hd-nav .sub{display:none;position:absolute;left:0;top:100%;min-width:250px;background:#3a4128;list-style:none;margin:0;padding:6px 0;box-shadow:0 10px 24px rgba(0,0,0,.28);border-top:2px solid var(--auvi-gold)}
+.auvi-hd-nav li:hover>.sub,.auvi-hd-nav li:focus-within>.sub{display:block}
+.auvi-hd-nav .sub a{font-weight:500;padding:10px 18px;white-space:normal}
+.auvi-hd-nav .sub a:hover{background:rgba(0,0,0,.22);color:var(--auvi-gold)}
+@media(max-width:860px){
+  .auvi-hd-top{padding:12px 0 10px}
+  .auvi-hd-nav>ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .auvi-hd-nav>ul::-webkit-scrollbar{display:none}
+  .auvi-hd-nav .sub{display:none!important}
+  .auvi-hd-nav a{padding:11px 13px;font-size:.9rem}
+}
+
+/* ════════ চওড়া পাত্র — সব পেইজে একই প্রস্থ ════════ */
+body.auvi-unified .page-wrap,
+body.auvi-unified .page,
+body.auvi-unified .page:has(>.auvi-reader-layout){
+  width:var(--auvi-wrap)!important;max-width:1560px!important;margin:0 auto!important;
+  background:var(--paper,#FBF6EA)!important;box-shadow:none!important;min-height:60vh;
+}
+body.auvi-unified .page:has(>.auvi-reader-layout){padding:0 clamp(14px,2vw,28px) clamp(36px,5vw,60px)!important}
+
+/* ── সাধারণ লেখার পেইজ (posts/*.html): লেখা বামে, সাইডবার ডানে একদম উপরে ── */
+body.auvi-unified .page:has(>.auvi-reader-layout) .auvi-reader-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--auvi-side)!important;
+  gap:clamp(20px,2.4vw,34px)!important;align-items:start!important;
+  width:100%!important;max-width:none!important;margin:clamp(18px,2.4vw,30px) 0 0!important;
+}
+body.auvi-unified .page:has(>.auvi-reader-layout) .auvi-reader-layout>main{min-width:0!important;width:100%!important;max-width:none!important}
+body.auvi-unified .page:has(>.auvi-reader-layout) .auvi-reader-layout>.auvi-reader-sidebar{
+  position:sticky!important;top:16px!important;align-self:start!important;grid-column:2!important;grid-row:1!important;min-width:0!important;margin-top:0!important;
+}
+body.auvi-unified .article-body{max-width:none!important}
+
+/* ── চন্দ্রদ্বীপের তিনটি পেইজ: সাইডবার নিচে নেমে যাওয়ার সমস্যার সমাধান ──
+   reader-grid-এ JS reader-stats ও reader-comments ঢুকিয়ে দেয়; তাই সাইডবার
+   স্বয়ংক্রিয়ভাবে দ্বিতীয় সারিতে চলে যাচ্ছিল। এখন সব ঘর স্পষ্টভাবে বসানো।  */
+body.auvi-unified .page-wrap:has(.reader-grid) .auvi-reader-layout{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:transparent!important}
+body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid{
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--auvi-side)!important;
+  gap:clamp(20px,2.4vw,34px)!important;align-items:start!important;
+  width:calc(100% - 40px)!important;max-width:none!important;margin:clamp(18px,2.4vw,30px) auto 0!important;padding:0!important;
+}
+body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.article{grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important}
+body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.sidebar{grid-column:2!important;grid-row:1 / span 3!important;position:sticky!important;top:16px!important;align-self:start!important;min-width:0!important}
+body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.reader-stats{grid-column:1!important;grid-row:2!important}
+body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.reader-comments{grid-column:1!important;grid-row:3!important;min-width:0!important}
+body.auvi-unified .page-wrap:has(.reader-grid) .article .body{max-width:none!important}
+body.auvi-unified .page-wrap:has(.reader-grid) .comments-inner{width:calc(100% - 40px)!important;max-width:none!important}
+
+/* ── লেখক পরিচিতি (about): হিরো ও লেখা বামে, সাইডবার ডানে উপরে ── */
+body.auvi-unified .page-wrap:has(>.author-hero){
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--auvi-side);column-gap:clamp(20px,2.4vw,34px);align-items:start;
+  padding:clamp(18px,2.4vw,30px) clamp(14px,2vw,28px) 0!important;box-sizing:border-box;
+}
+body.auvi-unified .page-wrap:has(>.author-hero)>*{grid-column:1 / -1}
+body.auvi-unified .page-wrap:has(>.author-hero)>.author-hero{grid-column:1;grid-row:1}
+body.auvi-unified .page-wrap:has(>.author-hero)>.layout{display:contents!important}
+body.auvi-unified .page-wrap:has(>.author-hero) .layout>main{grid-column:1;grid-row:2;min-width:0;max-width:none!important;width:100%!important}
+body.auvi-unified .page-wrap:has(>.author-hero) .layout>.sidebar{grid-column:2;grid-row:1 / span 2;position:sticky;top:16px;align-self:start;min-width:0}
+
+/* ── read.html (সাম্প্রতিক/সব লেখার পাঠ-পেইজ) ── */
+body.auvi-unified .read-main{max-width:none!important;width:100%!important;padding:clamp(14px,2vw,26px) clamp(14px,2vw,28px) 40px!important;box-sizing:border-box;background:transparent!important}
+body.auvi-unified .read-main .back-bar{max-width:none!important}
+body.auvi-unified .read-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--auvi-side)!important;
+  gap:clamp(20px,2.4vw,34px)!important;align-items:start!important;max-width:none!important;width:100%!important;margin:0!important;
+}
+body.auvi-unified .read-layout>#article{min-width:0!important;grid-column:1;grid-row:1;max-width:none!important;width:100%!important}
+body.auvi-unified .read-layout>.reader-side-column{grid-column:2;grid-row:1;position:sticky;top:16px;align-self:start;min-width:0}
+body.auvi-unified .read-layout .a4-page,
+body.auvi-unified .read-layout .a4-body{max-width:none!important;width:100%!important;box-sizing:border-box}
+body.auvi-unified .reader-comments-inner,
+body.auvi-unified .reader-comments .comments-inner{max-width:none!important;width:calc(100% - 40px)!important}
+
+/* ── গোপনীয়তা-নীতি পেইজ ── */
+body.auvi-unified.doc-page>main{
+  width:var(--auvi-wrap)!important;max-width:1560px!important;margin:0 auto!important;box-sizing:border-box;
+  background:var(--paper,#FBF6EA)!important;padding:clamp(22px,3.4vw,48px) clamp(18px,3vw,44px)!important;min-height:50vh;
+}
+body.auvi-unified.doc-page>footer{width:var(--auvi-wrap)!important;max-width:1560px!important;margin:0 auto!important;box-sizing:border-box}
+
+/* ── সাবস্ক্রাইব পেইজ ── */
+body.auvi-unified.subscribe-page .action-view{
+  max-width:none!important;width:var(--auvi-wrap)!important;margin:0 auto!important;box-sizing:border-box;
+  background:var(--paper,#FBF6EA);padding:clamp(24px,3.4vw,48px) clamp(18px,3vw,44px) clamp(40px,6vw,64px)!important;
+}
+body.auvi-unified.subscribe-page .action-view .card{max-width:720px}
+
+/* ── মূল সূচি ও লেখা-তালিকা পেইজ ── */
+body.auvi-unified .page-wrap:not(:has(>.author-hero)):not(:has(.reader-grid)){padding-bottom:0}
+
+/* ════════ ডার্ক মোড ════════ */
+html.dark .auvi-hd{background:#0A2C2C}
+html.dark .auvi-hd-nav{background:#2d331f}
+
+/* ════════ ছোট পর্দা: সাইডবার লেখার নিচে, এক কলাম ════════ */
+@media(max-width:900px){
+  :root{--auvi-wrap:calc(100% - 20px)}
+  body.auvi-unified .page:has(>.auvi-reader-layout) .auvi-reader-layout,
+  body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid,
+  body.auvi-unified .read-layout,
+  body.auvi-unified .page-wrap:has(>.author-hero){grid-template-columns:minmax(0,1fr)!important}
+  body.auvi-unified .page:has(>.auvi-reader-layout) .auvi-reader-layout>.auvi-reader-sidebar,
+  body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.sidebar,
+  body.auvi-unified .read-layout>.reader-side-column,
+  body.auvi-unified .page-wrap:has(>.author-hero) .layout>.sidebar{grid-column:1!important;grid-row:auto!important;position:static!important}
+  body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.reader-stats,
+  body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.reader-comments{grid-column:1!important;grid-row:auto!important}
+  body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid{width:calc(100% - 20px)!important}
+}
+
+/* ── চন্দ্রদ্বীপ ব্যানার: ছবি যেন লেখাকে ১০০০px নিচে ঠেলে না দেয় ── */
+body.auvi-unified .chandradwip-page-banner{position:relative;max-height:clamp(220px,30vw,420px);overflow:hidden}
+body.auvi-unified .chandradwip-page-banner>img.cdw-scene{display:block;width:100%!important;height:clamp(220px,30vw,420px)!important;object-fit:cover!important;object-position:center 58%}
+
+/* ── হেডার: পুরোনো `body.doc-page header` ইত্যাদি নিয়মের চেয়ে বেশি অগ্রাধিকার ── */
+body.auvi-unified header.auvi-hd{
+  display:block!important;position:relative!important;background:var(--auvi-hd-bg)!important;color:#F6EFD9!important;
+  border:0!important;border-bottom:3px solid var(--auvi-gold)!important;padding:0!important;margin:0!important;
+  box-shadow:none!important;text-align:left!important;line-height:1.4!important;width:100%!important;max-width:none!important;
+}
+html.dark body.auvi-unified header.auvi-hd{background:#0A2C2C!important}
+body.auvi-unified header.auvi-hd a{border:0!important;border-bottom:0!important;text-decoration:none!important;box-shadow:none}
+body.auvi-unified header.auvi-hd .auvi-hd-name{color:#FFFDF4!important}
+body.auvi-unified header.auvi-hd .auvi-hd-tag{color:var(--auvi-gold)!important}
+body.auvi-unified header.auvi-hd .auvi-hd-lang a{color:#F6EFD9;border:1px solid transparent!important}
+body.auvi-unified header.auvi-hd .auvi-hd-lang a.on{color:var(--auvi-gold);border:1px solid var(--auvi-gold)!important}
+body.auvi-unified header.auvi-hd .auvi-hd-sub{color:#0F3D3E!important;background:var(--auvi-gold)}
+body.auvi-unified header.auvi-hd .auvi-hd-nav{background:var(--auvi-hd-nav)!important;margin:0!important;padding:0!important}
+html.dark body.auvi-unified header.auvi-hd .auvi-hd-nav{background:#2d331f!important}
+body.auvi-unified header.auvi-hd .auvi-hd-nav a{color:#F6EFD9;padding:12px 17px}
+body.auvi-unified header.auvi-hd .auvi-hd-nav .sub a{padding:10px 18px}
+body.auvi-unified header.auvi-hd .auvi-hd-nav a.cur,
+body.auvi-unified header.auvi-hd .auvi-hd-nav>ul>li>a:hover{color:var(--auvi-gold)}
+body.auvi-unified header.auvi-hd ul,body.auvi-unified header.auvi-hd li{list-style:none;padding-left:0}
+body.auvi-unified header.auvi-hd .auvi-hd-nav>ul{margin:0 auto!important;padding:0!important}
+body.auvi-unified header.auvi-hd .auvi-hd-nav .sub{margin:0!important;padding:6px 0!important}
+
+/* ── হেডারের লিংকের রং (site-wide-theme.css ইত্যাদির `nav a` নিয়ম ঠেকাতে) ── */
+body.auvi-unified header.auvi-hd .auvi-hd-nav a{color:#F6EFD9!important;background:transparent}
+body.auvi-unified header.auvi-hd .auvi-hd-nav>ul>li>a:hover,
+body.auvi-unified header.auvi-hd .auvi-hd-nav a.cur{color:var(--auvi-gold)!important}
+body.auvi-unified header.auvi-hd .auvi-hd-nav>ul>li:hover>a,
+body.auvi-unified header.auvi-hd .auvi-hd-nav>ul>li:focus-within>a{background:rgba(0,0,0,.2)}
+body.auvi-unified header.auvi-hd .auvi-hd-nav .sub a:hover{color:var(--auvi-gold)!important;background:rgba(0,0,0,.22)}
+body.auvi-unified header.auvi-hd .auvi-hd-lang a{color:#F6EFD9!important}
+body.auvi-unified header.auvi-hd .auvi-hd-lang a.on{color:var(--auvi-gold)!important}
+body.auvi-unified header.auvi-hd .auvi-hd-lang span{color:#d9d3bd!important}
+body.auvi-unified header.auvi-hd .auvi-hd-sub{color:#0F3D3E!important}
+
+/* ── সাইডবারের শিরোনাম "আরও পড়ুন" পড়ার যোগ্য করা ── */
+body.auvi-unified .auvi-side-heading,
+body.auvi-unified .side-head,
+body.auvi-unified .reader-side-head{
+  font-size:1.12rem!important;font-weight:700!important;letter-spacing:0!important;line-height:1.5!important;
+  color:#0F3D3E!important;border-bottom:2px solid #B89248!important;padding:0 0 8px!important;margin:0 0 12px!important;background:transparent!important;
+}
+body.auvi-unified .auvi-side-heading span,
+body.auvi-unified .side-head span,
+body.auvi-unified .reader-side-head span{background:transparent!important;font-size:inherit!important;letter-spacing:0!important;padding:2px 0 2px 10px!important;border-left:3px solid #B89248!important;color:inherit!important}
+html.dark body.auvi-unified .auvi-side-heading,
+html.dark body.auvi-unified .side-head,
+html.dark body.auvi-unified .reader-side-head{color:#E3C67A!important}
+body.auvi-unified .read-main .back-bar{margin-bottom:16px!important}
