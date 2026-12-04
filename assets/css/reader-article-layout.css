@@ -143,3 +143,123 @@ main h1{font-family:"Noto Serif Bengali","Noto Serif",serif!important;font-size:
   }
   .page .brand span{font-size:11px!important}
 }
+
+/* Final audit pass — identical wide reader, sidebar and masthead on every article page */
+.auvi-reader-layout{
+  width:calc(100% - 48px)!important;
+  max-width:1440px!important;
+  grid-template-columns:minmax(0,1fr) minmax(290px,330px)!important;
+  gap:clamp(22px,2.4vw,34px)!important;
+  margin:22px auto 0!important;
+  padding:0!important;
+}
+.auvi-reader-layout>main{
+  width:100%!important;
+  min-width:0!important;
+  padding:34px clamp(28px,3.2vw,44px) 54px!important;
+}
+.article-body{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  font-size:18px!important;
+  line-height:2!important;
+}
+.auvi-reader-sidebar{
+  position:sticky!important;
+  top:18px!important;
+  align-self:start!important;
+  margin-top:0!important;
+}
+.page-wrap:has(.reader-grid) .reader-grid{
+  width:calc(100% - 48px)!important;
+  max-width:1440px!important;
+  grid-template-columns:minmax(0,1fr) minmax(290px,330px)!important;
+  gap:clamp(22px,2.4vw,34px)!important;
+  margin:22px auto 0!important;
+}
+.page-wrap:has(.reader-grid) .reader-grid>.article{
+  padding:34px clamp(28px,3.2vw,44px) 54px!important;
+}
+.page-wrap:has(.reader-grid) .article .body{
+  width:100%!important;
+  max-width:none!important;
+  font-size:18px!important;
+  line-height:2!important;
+}
+.page-wrap:has(.reader-grid) .reader-grid>.sidebar{
+  position:sticky!important;
+  top:18px!important;
+  margin-top:0!important;
+}
+.page>header,
+.page-wrap>.site-header{
+  background:#123A5A!important;
+  color:#fff!important;
+  border-bottom:3px solid #D4AF55!important;
+}
+.page .brand,
+.page-wrap .brand-name{
+  color:#FFFDF7!important;
+  font-family:"Playfair Display","Noto Serif Bengali",serif!important;
+  font-size:44px!important;
+  font-weight:800!important;
+  letter-spacing:.035em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.2)!important;
+}
+.page .brand span,
+.page-wrap .brand-tag{
+  color:#F1D58A!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+.page nav,
+.page-wrap>nav.nav{
+  background:#0B2D46!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+}
+.page nav a,
+.page-wrap>nav.nav .nav-links a{
+  color:#FFFDF7!important;
+}
+.page nav a:hover,
+.page-wrap>nav.nav .nav-links a:hover{
+  background:#174C70!important;
+}
+@media(max-width:900px){
+  .auvi-reader-layout,
+  .page-wrap:has(.reader-grid) .reader-grid{
+    width:calc(100% - 24px)!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:18px!important;
+  }
+  .auvi-reader-layout>main,
+  .page-wrap:has(.reader-grid) .reader-grid>.article{
+    padding:28px 24px 42px!important;
+  }
+  .auvi-reader-sidebar,
+  .page-wrap:has(.reader-grid) .reader-grid>.sidebar{
+    position:static!important;
+    width:100%!important;
+  }
+}
+@media(max-width:640px){
+  .auvi-reader-layout,
+  .page-wrap:has(.reader-grid) .reader-grid{
+    width:100%!important;
+  }
+  .auvi-reader-layout>main,
+  .page-wrap:has(.reader-grid) .reader-grid>.article{
+    padding:24px 16px 38px!important;
+  }
+  .article-body,
+  .page-wrap:has(.reader-grid) .article .body{
+    font-size:17px!important;
+    line-height:1.92!important;
+  }
+  .page .brand,
+  .page-wrap .brand-name{font-size:34px!important}
+  .page .brand span,
+  .page-wrap .brand-tag{font-size:11px!important}
+}
+
