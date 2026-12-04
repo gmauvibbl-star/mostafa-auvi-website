@@ -213,3 +213,25 @@ html.dark body.auvi-unified .auvi-side-heading,
 html.dark body.auvi-unified .side-head,
 html.dark body.auvi-unified .reader-side-head{color:#E3C67A!important}
 body.auvi-unified .read-main .back-bar{margin-bottom:16px!important}
+
+
+/* ── Homepage: olive margins on both sides ── */
+body.auvi-unified:has(#single-english-hero){
+  background:var(--auvi-olive)!important;
+}
+html.dark body.auvi-unified:has(#single-english-hero){
+  background:var(--auvi-olive-dark)!important;
+}
+body.auvi-unified:has(#single-english-hero)>.page-wrap{
+  display:block!important;
+  width:min(1560px,calc(100% - 40px))!important;
+  max-width:1560px!important;
+  margin:0 auto!important;
+  background:var(--paper,#FBF6EA)!important;
+  box-shadow:none!important;
+}
+@media(max-width:600px){
+  body.auvi-unified:has(#single-english-hero)>.page-wrap{
+    width:calc(100% - 20px)!important;
+  }
+}
