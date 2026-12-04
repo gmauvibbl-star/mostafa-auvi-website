@@ -29,7 +29,7 @@ function dateOnly(value) {
   return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
 }
 function safeSlug(value) {
-  const slug = String(value || "").trim().replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+  const slug = String(value || "").trim().normalize("NFC").replace(/[^\p{L}\p{N}._-]/gu, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
   if (!slug) throw new Error(`Cannot generate a static filename from slug: ${value}`);
   return slug;
 }
