@@ -50,201 +50,43 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-touch-fullscreen" content="yes">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>(function(){try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700;1,900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Anek+Bangla:wdth,wght@75..100,100..800&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/responsive.css">
-<link rel="stylesheet" href="assets/css/explore.css">
-<link rel="stylesheet" href="assets/css/header-new.css?v=20261122-2">
-<link rel="stylesheet" href="assets/css/hero.css">
-<link rel="stylesheet" href="assets/css/auth.css">
-<link rel="stylesheet" href="assets/css/site-chrome.css?v=20261121-3">
-<link rel="stylesheet" href="assets/css/polish.css?v=20261125-2">
-<link rel="stylesheet" href="assets/css/site-refinement.css?v=20261126-1">
-<link rel="stylesheet" href="assets/css/page-harmonisation.css?v=20261126-1">
-<link rel="stylesheet" href="assets/css/auvi-fixes.css?v=20261126-4">
-<link rel="stylesheet" href="assets/css/new-style.css?v=20261202-1">
-
-<style id="auvi-english-hero-seal-20261202">
-#single-english-hero{position:relative}
-.auvi-hero-seal{position:absolute;z-index:5;right:clamp(18px,7vw,105px);bottom:clamp(16px,7%,70px);width:clamp(76px,9vw,118px);aspect-ratio:1;border:1px solid rgba(184,146,72,.8);border-radius:50%;display:grid;place-items:center;background:rgba(250,244,232,.9);box-shadow:0 8px 26px rgba(0,0,0,.18);pointer-events:none}
-.auvi-hero-seal svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);animation:auviHeroSealSpin 18s linear infinite}
-.auvi-hero-seal text{font:600 8.5px "EB Garamond",serif;letter-spacing:1.5px;fill:#173c3c}
-.auvi-hero-seal span{display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#a83a27;color:#faf4e8;font:800 1.35rem "Noto Serif Bengali",serif}
-@keyframes auviHeroSealSpin{to{transform:rotate(360deg)}}
-@media(max-width:600px){.auvi-hero-seal{right:12px;bottom:12px;width:66px}.auvi-hero-seal text{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.auvi-hero-seal svg{animation:none}}
-</style>
-<link rel="stylesheet" href="assets/css/home-harmonised.css?v=20261202-1">
-
-<style id="spacing-tighten">
-/* Tighten vertical gaps only. Hero banner and seal are not touched. */
-
-/* Keep the hero exactly as it is, but stop extra space after it */
-#single-english-hero { margin-bottom: 0 !important; padding-bottom: 0 !important; }
-#single-english-hero + nav.zai-nav { margin-top: 0 !important; }
-
-/* Section spacing: the main source of the big gaps */
-section.zai-about,
-section.zai-books,
-section.auvi-chandra,
-section.auvi-selected,
-section.auvi-contact {
-  padding-top: 40px !important;
-  padding-bottom: 40px !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-}
-
-/* Inner wrappers should not add their own space */
-.zai-wrap, .auvi-wrap, .auvi-chandra .auvi-wrap, .zai-about .zai-wrap, .zai-books .zai-wrap {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* Section nav strip */
-.zai-nav { padding: 8px 16px !important; min-height: 0 !important; }
-
-/* Headings */
-.zai-heading, .auvi-section-head {
-  margin-top: 0 !important;
-  margin-bottom: 16px !important;
-  padding-bottom: 0 !important;
-}
-
-/* Bio and stats */
-.zai-bio { padding: 16px 20px !important; margin: 0 !important; }
-.zai-bio p { margin: 0 0 0.7em !important; line-height: 1.75 !important; }
-.zai-stats { margin-top: 14px !important; padding-top: 12px !important; }
-
-/* Books */
-.zai-books-intro { margin: 10px 0 14px !important; }
-.zai-filters { margin-bottom: 14px !important; }
-.zai-book-rail { gap: 14px !important; padding-bottom: 0 !important; }
-.zai-book-foot { margin-top: 10px !important; margin-bottom: 0 !important; }
-
-/* Chandradwip section */
-.auvi-chandra-grid {
-  display: grid !important;
-  grid-template-columns: minmax(180px, 280px) 1fr !important;
-  gap: 28px !important;
-  align-items: start !important;
-}
-.auvi-chandra-cover img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; }
-.auvi-chandra-copy p { margin: 0 0 0.75em !important; }
-.auvi-chandra-links { margin-top: 12px !important; }
-
-/* Selected writings: remove the empty space inside the cards */
-.auvi-writing-grid { gap: 14px !important; align-items: stretch !important; }
-.auvi-writing-card {
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 16px 18px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 6px !important;
-}
-.auvi-writing-card h3 { margin: 0 !important; }
-.auvi-writing-card p { margin: 0 !important; }
-.auvi-writing-card b { margin-top: auto !important; }
-.auvi-more { margin-top: 14px !important; }
-
-/* Contact block */
-.auvi-contact-grid { gap: 14px !important; }
-.auvi-contact-lead { margin: 0 0 8px !important; }
-.auvi-contact-note { margin: 0 !important; padding: 0 !important; }
-
-/* Latest writing strip */
-.recent-wrap { padding-top: 12px !important; padding-bottom: 12px !important; margin: 0 !important; }
-.recent-wrap .head { margin-bottom: 10px !important; }
-
-/* Footer */
-footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 0 !important; }
-
-@media (max-width: 760px) {
-  section.zai-about,
-  section.zai-books,
-  section.auvi-chandra,
-  section.auvi-selected,
-  section.auvi-contact {
-    padding-top: 28px !important;
-    padding-bottom: 28px !important;
-  }
-  .auvi-chandra-grid { grid-template-columns: 1fr !important; }
-  .auvi-chandra-cover img { max-width: 240px; margin: 0 auto; }
-}
-</style>
-
-<style id="homepage-refinement-20261204">
-/* Homepage polish: the hero banner and footer are deliberately untouched. */
-.zai-books .zai-book{border:1px solid rgba(255,255,255,.08)!important;box-shadow:none}
-.zai-books .zai-book:hover{border-color:rgba(255,255,255,.12)!important}
-.zai-about,.zai-books,.auvi-chandra,.auvi-selected{
-  padding-block:clamp(24px,3.2vw,38px)!important;
-}
-.auvi-writing-card{
-  min-height:150px!important;
-  height:auto!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:space-between!important;
-  box-sizing:border-box;
-}
-@media(max-width:600px){
-  .zai-about,.zai-books,.auvi-chandra,.auvi-selected{padding-block:24px!important}
-}
-</style>
-
-
-<style id="chandradwip-books-card-20261205">
-/* Upcoming Chandradwip card: keep its links neatly inside the Books card. */
-.zai-book-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px!important}
-.zai-book-links a{font-size:13px;line-height:1.45;text-decoration:none}
-.zai-book-links a:hover{text-decoration:underline}
-.zai-upcoming-book .zai-book-cover{background:#e9e1d0}
-</style>
-
-
-<style id="chandradwip-sidecards-20261205">
-/* Chandradwip: cover on the left, three linked cards stacked on the right. */
-.zai-book-rail .zai-upcoming-book{
-  flex:0 0 100%!important;
-  width:100%!important;
-  max-width:none!important;
-  box-sizing:border-box;
-  padding:16px!important;
-}
-.zai-upcoming-layout{
-  display:grid;
-  grid-template-columns:minmax(150px,230px) minmax(0,1fr);
-  gap:22px;
-  align-items:stretch;
-}
-.zai-upcoming-book .zai-book-cover{width:100%;margin:0!important}
-.zai-upcoming-book .zai-book-cover img{display:block;width:100%;height:auto;object-fit:contain}
-.zai-book-links{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
-.zai-book-link-card{
-  display:flex;align-items:center;min-height:62px;
-  padding:12px 16px;border:1px solid rgba(255,255,255,.12);
-  border-radius:8px;text-decoration:none;font-weight:600;line-height:1.45;
-  box-sizing:border-box;transition:background .2s ease,border-color .2s ease;
-}
-.zai-book-link-card:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
-@media(max-width:600px){
-  .zai-upcoming-layout{grid-template-columns:minmax(0,1fr);gap:14px}
-  .zai-upcoming-book .zai-book-cover{max-width:220px;margin:0 auto!important}
-  .zai-book-link-card{min-height:54px}
-}
-</style>
-
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Anek+Bangla:wght@500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
 </head>
 <body class="lang-bn">
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -256,9 +98,9 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
 <a class="logo" href="index.html"><span class="bn"><span class="a">মোস্তফা</span><i class="bar"></i><span class="b">অভি</span></span></a>
 <div class="tools"><div class="header-meta"><div class="date" id="today-date-bn" aria-live="polite" aria-atomic="true"></div><div class="lang"><span class="lang-label">ভাষা:</span><a href="index.html" class="active" lang="bn">বাংলা</a><span class="sep" aria-hidden="true">·</span><a href="index-en.html" lang="en">English</a></div></div>
 <div class="share-icons" aria-label="শেয়ার">
-<a href="#" onclick="return sharePage('facebook')" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14C11.8 4.5 10.5 5.9 10.5 8v2H8v3.5h2.5V20H14v-6.5h2.4l.6-3.5H14V8.6c0-.4.2-.6.6-.6z"/></svg></a>
-<a href="#" onclick="return sharePage('twitter')" aria-label="X"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
-<a href="#" onclick="return sharePage('whatsapp')" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-4A8 8 0 1 1 9 18.6z"/><path d="M9.5 9c.5 2.5 2.5 4.5 5 5"/></svg></a>
+<a href="#" onclick="return sharePage('facebook')" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+<a href="#" onclick="return sharePage('twitter')" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="#" onclick="return sharePage('whatsapp')" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
 <a href="mailto:mostafaauvi@gmail.com" aria-label="ইমেইল"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4.5 7.5l7.5 6 7.5-6"/></svg></a></div></div>
 <nav class="menu" aria-label="প্রধান নেভিগেশন"><a href="index.html">প্রচ্ছদ</a>
 <details class="dropdown"><summary>নির্বাচিত লেখা ▾</summary><div class="dropdown-panel">
@@ -267,13 +109,13 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
 <a href="posts.html?category=prokashona-o-pdf&amp;lang=bn">প্রকাশনা</a><a href="about.html">লেখক পরিচিতি</a></nav></header></div><main id="main">
 
 <!-- HERO BANNER -->
-<section id="single-english-hero" aria-label="মোস্তফা অভি — কথাসাহিত্যিক"><img src="assets/img/hero-final.webp%20ban.png?v=20261202-1" alt="মোস্তফা অভি — কথাসাহিত্যিক"><div class="auvi-hero-seal" aria-label="মোস্তফা অভি · কথাসাহিত্যিক"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-bn-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-bn-seal-path">MOSTAFA AUVI · কথাসাহিত্যিক · MOSTAFA AUVI ·</textPath></text></svg><span>অ</span></div></section>
+<section id="single-english-hero" aria-label="মোস্তফা অভি — কথাসাহিত্যিক"><img src="assets/img/hero-banner.webp" fetchpriority="high" decoding="async" alt="মোস্তফা অভি — কথাসাহিত্যিক"><div class="auvi-hero-seal" aria-label="মোস্তফা অভি · কথাসাহিত্যিক"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-bn-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-bn-seal-path">MOSTAFA AUVI · কথাসাহিত্যিক · MOSTAFA AUVI ·</textPath></text></svg><span>অ</span></div></section>
 
 <!-- Editorial homepage sections -->
 <nav class="zai-nav" aria-label="বিভাগীয় নেভিগেশন">
   <a href="#about">লেখকের কথা</a><a href="#books">গ্রন্থাবলি</a><a href="#chandradwip">চন্দ্রদ্বীপ</a><a href="#selected">নির্বাচিত লেখা</a><a href="#contact">যোগাযোগ</a>
 </nav>
-<section class="auvi-about-link">
+<section class="auvi-about-link" id="about">
   <div class="auvi-wrap">
     <p>মোস্তফা অভি একজন কথাসাহিত্যিক ও ব্যাংকার। ২০১৬ সাল থেকে বাংলায় গল্প, উপন্যাস ও প্রবন্ধ লিখছেন।</p>
     <a href="about.html">লেখকের কথা পড়ুন →</a>
@@ -292,7 +134,7 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="বাজপাখির পুনর্জন্ম বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বাজপাখির পুনর্জন্ম</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০১৭</div></article>
       <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3><div class="zai-book-kind">আইন ও ভূমি-বিষয়ক গ্রন্থ</div><div class="zai-book-meta">২০১৯</div></article>
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="বেড়ালের কোয়ারেন্টাইন বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বেড়ালের কোয়ারেন্টাইন</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০২২</div></article>
-      <article class="zai-book zai-upcoming-book" data-category="forthcoming" aria-label="চন্দ্রদ্বীপ">
+      <article class="zai-book zai-upcoming-book" id="chandradwip" data-category="forthcoming" aria-label="চন্দ্রদ্বীপ">
         <div class="zai-upcoming-layout">
           <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="চন্দ্রদ্বীপ উপন্যাসের প্রচ্ছদ" loading="lazy" decoding="async"></div>
           <div class="zai-book-links" aria-label="চন্দ্রদ্বীপের বিভাগসমূহ">
@@ -331,7 +173,7 @@ document.querySelectorAll('.zai-filter').forEach(function(button){
 
 <div class="recent-wrap"><section class="recent latest-writings" aria-labelledby="recent-title"><div class="head"><div><div class="eyebrow">সাম্প্রতিক লেখা</div><h2 id="recent-title">সাম্প্রতিক লেখা</h2></div><a class="all" href="posts.html?lang=bn">সব লেখা →</a></div><div class="cards" id="latestGrid"><div class="latest-loading" style="grid-column:1/-1;text-align:center;padding:30px;color:var(--gold-dim);font-style:italic;font-size:14px;">সাম্প্রতিক লেখা লোড হচ্ছে…</div></div></section></div>
 
-<footer>
+<footer id="contact">
   <div class="wrap fbar">
     <span class="fbrand">মোস্তফা অভি <em>« লেখা মানুষকে একটু বেশি মানুষ করে »</em></span>
     <span class="contact">ইমেইল: <a href="mailto:mostafaauvi@gmail.com">mostafaauvi@gmail.com</a></span>
@@ -439,5 +281,6 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
+<script src="assets/js/theme.js?v=1.0" defer></script>
 </body>
 </html>

@@ -50,419 +50,51 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-fullscreen" content="yes">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>(function(){try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,700;1,900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Anek+Bangla:wdth,wght@75..100,100..800&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/responsive.css">
-<link rel="stylesheet" href="assets/css/explore.css">
-<link rel="stylesheet" href="assets/css/header-new.css?v=20261122-2">
-<link rel="stylesheet" href="assets/css/hero.css">
-<link rel="stylesheet" href="assets/css/auth.css">
-<link rel="stylesheet" href="assets/css/site-chrome.css?v=20261121-3">
-<link rel="stylesheet" href="assets/css/polish.css?v=20261125-2">
-<link rel="stylesheet" href="assets/css/site-refinement.css?v=20261126-1">
-<link rel="stylesheet" href="assets/css/page-harmonisation.css?v=20261126-1">
-<link rel="stylesheet" href="assets/css/auvi-fixes.css?v=20261126-4">
-<link rel="stylesheet" href="assets/css/new-style.css?v=20261202-1">
-
-<style id="auvi-english-hero-seal-20261202">
-#single-english-hero{position:relative}
-.auvi-hero-seal{position:absolute;z-index:5;right:clamp(18px,7vw,105px);bottom:clamp(16px,7%,70px);width:clamp(76px,9vw,118px);aspect-ratio:1;border:1px solid rgba(184,146,72,.8);border-radius:50%;display:grid;place-items:center;background:rgba(250,244,232,.9);box-shadow:0 8px 26px rgba(0,0,0,.18);pointer-events:none}
-.auvi-hero-seal svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);animation:auviHeroSealSpin 18s linear infinite}
-.auvi-hero-seal text{font:600 8.5px "EB Garamond",serif;letter-spacing:1.5px;fill:#173c3c}
-.auvi-hero-seal span{display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#a83a27;color:#faf4e8;font:800 1.35rem "Noto Serif Bengali",serif}
-@keyframes auviHeroSealSpin{to{transform:rotate(360deg)}}
-@media(max-width:600px){.auvi-hero-seal{right:12px;bottom:12px;width:66px}.auvi-hero-seal text{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.auvi-hero-seal svg{animation:none}}
-</style>
-<link rel="stylesheet" href="assets/css/home-harmonised.css?v=20261202-1">
-
-<style id="spacing-tighten-en">
-/* Spacing refinement only. Hero banner and hero seal are not changed. */
-.zai-nav { padding-block: 10px !important; }
-.zai-about, .zai-books, .auvi-chandra, .auvi-selected, .auvi-contact {
-  padding-block: clamp(36px, 5vw, 60px) !important;
-}
-.zai-heading, .auvi-section-head {
-  margin-bottom: clamp(16px, 2.5vw, 24px) !important;
-}
-.zai-books-intro, .zai-book-foot {
-  margin-top: 12px !important;
-  margin-bottom: 0 !important;
-}
-.zai-stats { margin-top: 18px !important; }
-.zai-book-rail { gap: clamp(14px, 2vw, 22px) !important; }
-.auvi-chandra-grid {
-  gap: clamp(20px, 4vw, 40px) !important;
-  align-items: start;
-}
-.auvi-writing-grid { gap: clamp(12px, 1.8vw, 18px) !important; }
-.auvi-more { margin-top: 18px !important; }
-.auvi-contact-grid { gap: 16px !important; }
-.recent-wrap { padding-block: 20px !important; }
-footer { padding-block: 20px !important; }
-.lang-en p, .zai-bio p, .auvi-chandra-copy p {
-  line-height: 1.7;
-  margin-block: 0 0.9em;
-}
-@media (max-width: 600px) {
-  .zai-about, .zai-books, .auvi-chandra, .auvi-selected, .auvi-contact {
-    padding-block: 32px !important;
-  }
-}
-</style>
-
-<style id="books-editorial-grid-20261204">
-/* Editorial book shelf: English homepage only */
-
-/* Compact editorial heading and introduction */
-.zai-books .zai-heading{
-  max-width:520px;
-  margin-bottom:12px;
-}
-.zai-books .zai-heading h2{
-  font-size:58px;
-  font-weight:700;
-  line-height:1;
-  color:#f5f0e6;
-}
-.zai-books-intro{
-  max-width:520px;
-  margin:0 0 16px;
-  color:#f0ece2;
-  font-size:17px;
-  font-weight:400;
-  line-height:1.8;
-}
-.zai-filters{
-  max-width:520px;
-  gap:10px;
-  margin:16px 0 24px;
-}
-.zai-filter{
-  color:#e9e2d3;
-  font-size:15px;
-  font-weight:500;
-  letter-spacing:.02em;
-}
-.zai-book-foot{display:none}
-@media(max-width:600px){
-  .zai-books .zai-heading h2{font-size:42px}
-  .zai-books-intro{font-size:16px}
-  .zai-filters{margin:14px 0 20px}
-}
-
-.zai-books .zai-wrap{
-  width:calc(100% - 48px);
-  max-width:1060px;
-  margin-inline:auto;
-}
-.zai-books-intro{
-  max-width:700px;
-  margin:0 0 22px;
-}
-.zai-filters{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:24px 0 24px;
-  padding:0;
-  overflow:visible;
-  white-space:normal;
-}
-.zai-filter{
-  padding:8px 16px;
-  border:1px solid rgba(230,220,198,.18);
-  border-radius:999px;
-  background:rgba(255,255,255,.06);
-  color:#e8e5d9;
-  transition:background .3s ease,border-color .3s ease,color .3s ease;
-}
-.zai-filter:hover{
-  background:rgba(255,255,255,.12);
-  border-color:rgba(214,184,117,.5);
-}
-.zai-filter[aria-pressed="true"]{
-  border-color:#d6b875;
-  background:rgba(214,184,117,.16);
-  color:#fff;
-}
-.zai-book-rail{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:24px;
-  width:100%;
-  max-width:100%;
-  padding:0;
-  overflow:visible;
-  scroll-snap-type:none;
-}
-.zai-book{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  padding:18px;
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:16px;
-  background:rgba(255,255,255,.04);
-  transition:transform .35s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease;
-}
-.zai-book:hover{
-  transform:translateY(-6px);
-  background:rgba(255,255,255,.08);
-  border-color:rgba(214,184,117,.25);
-  box-shadow:0 14px 30px rgba(0,0,0,.14);
-}
-.zai-book-cover{
-  width:100%;
-  height:auto;
-  aspect-ratio:2 / 3;
-  box-sizing:border-box;
-  overflow:hidden;
-  border-radius:10px;
-  padding:10px;
-  background:#e9e1d0;
-  box-shadow:0 8px 18px rgba(0,0,0,.2);
-}
-.zai-book-cover img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.zai-book-title{
-  margin-top:16px;
-  font-size:20px;
-  line-height:1.4;
-  overflow-wrap:anywhere;
-}
-.zai-book-kind{
-  margin-top:5px;
-  color:#c8a87d;
-  font-size:13px;
-}
-.zai-book-meta{
-  margin-top:5px;
-  opacity:.78;
-  font-size:14px;
-}
-.zai-book-foot{
-  margin-top:30px;
-  opacity:.65;
-  font-size:13px;
-}
-@media(max-width:900px){
-  .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-}
-@media(max-width:600px){
-  .zai-books .zai-wrap{width:calc(100% - 32px)}
-  .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .zai-book{padding:11px;border-radius:13px}
-  .zai-book-cover{padding:7px;border-radius:8px}
-  .zai-book-title{font-size:16px;margin-top:12px}
-  .zai-book-kind{font-size:12px}
-  .zai-book-meta{font-size:12px}
-  .zai-filters{gap:8px;margin-top:20px}
-  .zai-filter{padding:7px 12px;font-size:13px}
-}
-@media(max-width:360px){
-  .zai-book-rail{grid-template-columns:minmax(0,1fr)}
-}
-@media(prefers-reduced-motion:reduce){
-  .zai-book,.zai-filter{transition:none}
-  .zai-book:hover{transform:none}
-}
-
-/* Final compact editorial hierarchy for the Books section */
-.zai-books{padding-block:clamp(28px,4vw,44px)!important}
-.books-header{margin-bottom:32px!important}
-.books-title{margin-bottom:12px!important}
-.books-divider{width:100%;max-width:520px;height:1px;margin:0 0 16px;background:rgba(230,220,198,.38)}
-.book-filters{margin:0 0 24px!important}
-/* Published-books shelf: three covers in a balanced row */
-.zai-book-rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.zai-books{padding-block:clamp(26px,3.5vw,40px)!important}
-.zai-books .zai-heading{margin-bottom:20px!important}
-.books-divider{margin-bottom:24px}
-@media(max-width:900px){.zai-book-rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
-@media(max-width:600px){
-  .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .zai-books .zai-heading{margin-bottom:16px!important}
-  .books-divider{margin-bottom:18px}
-}
-
-/* Keep all four filters on one horizontal line */
-.book-filters{
-  display:flex!important;
-  flex-wrap:nowrap!important;
-  align-items:center;
-  gap:8px!important;
-  width:max-content;
-  max-width:100%;
-  margin:0 0 20px!important;
-}
-.book-filters .zai-filter{
-  flex:0 0 auto;
-  white-space:nowrap;
-  padding:7px 13px;
-  font-size:13px;
-  line-height:1.2;
-}
-@media(max-width:700px){
-  .book-filters{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:2px}
-  .book-filters::-webkit-scrollbar{display:none}
-  .book-filters .zai-filter{padding:7px 10px;font-size:12px}
-}
-@media(max-width:600px){
-  .books-header{margin-bottom:24px!important}
-  .books-divider{margin-bottom:14px}
-  .book-filters{margin-bottom:18px!important}
-}
-</style>
-
-
-<style id="editorial-refinement-20261204">
-/* Keep the existing deep-green and cream palette; refine spacing and card weight. */
-/* Keep the English hero seal visible over the restored banner. */
-
-.zai-books .zai-book{
-  border:1px solid rgba(255,255,255,.08) !important;
-  box-shadow:none;
-}
-.zai-books .zai-book:hover{
-  border-color:rgba(255,255,255,.12) !important;
-}
-
-.zai-about,
-.zai-books,
-.auvi-chandra,
-.auvi-selected{
-  padding-block:clamp(30px,4vw,48px) !important;
-}
-.auvi-chandra-grid{gap:clamp(18px,3.2vw,32px) !important;}
-.auvi-writing-grid{gap:clamp(12px,1.6vw,16px) !important;}
-.auvi-writing-card{
-  min-height:150px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  box-sizing:border-box;
-}
-@media(max-width:600px){
-  .zai-about,.zai-books,.auvi-chandra,.auvi-selected{
-    padding-block:28px !important;
-  }
-}
-</style>
-
-
-<style id="plain-text-hero-20261204">
-#single-english-hero.auvi-text-hero{
-  min-height:clamp(260px,34vw,410px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  padding:clamp(48px,8vw,92px) 24px;
-  background:#103f3b;
-  color:#f5f0e6;
-  text-align:center;
-}
-.auvi-text-hero-inner{width:min(100%,900px);margin-inline:auto;}
-.auvi-text-hero h1{
-  margin:0;
-  color:#f5f0e6;
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:clamp(42px,7vw,76px);
-  font-weight:600;
-  letter-spacing:.075em;
-  line-height:1.05;
-}
-.auvi-text-hero .auvi-hero-role{
-  margin:18px 0 0;
-  color:#eee6d7;
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:clamp(18px,2.2vw,24px);
-  letter-spacing:.025em;
-}
-.auvi-text-hero .auvi-hero-motto{
-  margin:14px 0 0;
-  color:#d8c69e;
-  font-family:"EB Garamond",Georgia,serif;
-  font-size:clamp(16px,1.8vw,20px);
-  font-style:italic;
-}
-@media(max-width:600px){
-  #single-english-hero.auvi-text-hero{min-height:240px;padding-block:54px;}
-}
-</style>
-
-
-<style id="homepage-refinement-20261204">
-/* Homepage polish: the hero banner and footer are deliberately untouched. */
-.zai-books .zai-book{border:1px solid rgba(255,255,255,.08)!important;box-shadow:none}
-.zai-books .zai-book:hover{border-color:rgba(255,255,255,.12)!important}
-.zai-about,.zai-books,.auvi-chandra,.auvi-selected{
-  padding-block:clamp(24px,3.2vw,38px)!important;
-}
-.auvi-writing-card{
-  min-height:150px!important;
-  height:auto!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:space-between!important;
-  box-sizing:border-box;
-}
-@media(max-width:600px){
-  .zai-about,.zai-books,.auvi-chandra,.auvi-selected{padding-block:24px!important}
-}
-</style>
-
-
-<style id="chandradwip-books-card-20261205">
-/* Upcoming Chandradwip card: keep its links neatly inside the Books card. */
-.zai-book-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px!important}
-.zai-book-links a{font-size:13px;line-height:1.45;text-decoration:none}
-.zai-book-links a:hover{text-decoration:underline}
-.zai-upcoming-book .zai-book-cover{background:#e9e1d0}
-</style>
-
-<style id="chandradwip-sidecards-20261205">
-/* Same Chandradwip book-card layout as the Bengali homepage. */
-.zai-book-rail .zai-upcoming-book{
-  grid-column:1 / -1!important;
-  flex:0 0 100%!important;
-  width:100%!important;
-  max-width:none!important;
-  box-sizing:border-box;
-  padding:16px!important;
-}
-.zai-upcoming-layout{
-  display:grid;
-  grid-template-columns:minmax(150px,230px) minmax(0,1fr);
-  gap:22px;
-  align-items:stretch;
-}
-.zai-upcoming-book .zai-book-cover{width:100%;margin:0!important}
-.zai-upcoming-book .zai-book-cover img{display:block;width:100%;height:auto;object-fit:contain}
-.zai-book-links{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
-.zai-book-link-card{
-  display:flex;align-items:center;min-height:62px;
-  padding:12px 16px;border:1px solid rgba(255,255,255,.12);
-  border-radius:8px;text-decoration:none;font-weight:600;line-height:1.45;
-  box-sizing:border-box;transition:background .2s ease,border-color .2s ease;
-}
-.zai-book-link-card:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
-@media(max-width:600px){
-  .zai-upcoming-layout{grid-template-columns:minmax(0,1fr);gap:14px}
-  .zai-upcoming-book .zai-book-cover{max-width:220px;margin:0 auto!important}
-  .zai-book-link-card{min-height:54px}
-}
-</style>
-
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Anek+Bangla:wght@500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
 </head>
 <body class="lang-en">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -474,9 +106,9 @@ footer { padding-block: 20px !important; }
 <a class="logo" href="index-en.html"><span class="bn"><span class="a">MOSTAFA</span><i class="bar"></i><span class="b">AUVI</span></span></a>
 <div class="tools"><div class="header-meta"><div class="date" id="today-date-en" aria-live="polite" aria-atomic="true"></div><div class="lang"><span class="lang-label">Language:</span><a href="index.html" lang="bn">বাংলা</a><span class="sep" aria-hidden="true">·</span><a href="index-en.html" class="active" lang="en">English</a></div></div>
 <div class="share-icons" aria-label="Share">
-<a href="#" onclick="return sharePage('facebook')" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14C11.8 4.5 10.5 5.9 10.5 8v2H8v3.5h2.5V20H14v-6.5h2.4l.6-3.5H14V8.6c0-.4.2-.6.6-.6z"/></svg></a>
-<a href="#" onclick="return sharePage('twitter')" aria-label="X"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
-<a href="#" onclick="return sharePage('whatsapp')" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-4A8 8 0 1 1 9 18.6z"/><path d="M9.5 9c.5 2.5 2.5 4.5 5 5"/></svg></a>
+<a href="#" onclick="return sharePage('facebook')" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+<a href="#" onclick="return sharePage('twitter')" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="#" onclick="return sharePage('whatsapp')" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
 <a href="mailto:mostafaauvi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4.5 7.5l7.5 6 7.5-6"/></svg></a></div></div>
 <nav class="menu" aria-label="Main navigation"><a href="index-en.html">Home</a>
 <details class="dropdown"><summary>Selected Writings ▾</summary><div class="dropdown-panel">
@@ -485,7 +117,7 @@ footer { padding-block: 20px !important; }
 <a href="posts.html?category=prokashona-o-pdf&amp;lang=en">Publications</a><a href="about-en.html">About the Author</a></nav></header></div><main id="main">
 
 <!-- HERO BANNER -->
-<section id="single-english-hero" aria-label="Mostafa Auvi — Fiction Writer"><img src="assets/img/hero-final.webp%20ban.png?v=20261202-1" alt="Mostafa Auvi — Fiction Writer"><div class="auvi-hero-seal" aria-label="Mostafa Auvi · Fiction Writer"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-en-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-en-seal-path">MOSTAFA AUVI · FICTION WRITER · MOSTAFA AUVI ·</textPath></text></svg><span>A</span></div></section>
+<section id="single-english-hero" aria-label="Mostafa Auvi — Fiction Writer"><img src="assets/img/hero-banner.webp" fetchpriority="high" decoding="async" alt="Mostafa Auvi — Fiction Writer"><div class="auvi-hero-seal" aria-label="Mostafa Auvi · Fiction Writer"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-en-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-en-seal-path">MOSTAFA AUVI · FICTION WRITER · MOSTAFA AUVI ·</textPath></text></svg><span>A</span></div></section>
 
 <!-- Editorial homepage sections -->
 <nav class="zai-nav" aria-label="Section navigation">
@@ -510,7 +142,7 @@ footer { padding-block: 20px !important; }
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
       <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land records</div><div class="zai-book-meta">2019</div></article>
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
-      <article class="zai-book zai-upcoming-book" data-category="forthcoming" aria-label="Chandradwip">
+      <article class="zai-book zai-upcoming-book" id="chandradwip" data-category="forthcoming" aria-label="Chandradwip">
         <div class="zai-upcoming-layout">
           <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="Cover of the forthcoming novel Chandradwip" loading="lazy" decoding="async"></div>
           <div class="zai-book-links" aria-label="Chandradwip articles">
@@ -543,7 +175,7 @@ footer { padding-block: 20px !important; }
 
 <div class="recent-wrap"><section class="recent latest-writings" aria-labelledby="recent-title"><div class="head"><div><div class="eyebrow">Recent Writing</div><h2 id="recent-title">Recent Writing</h2></div><a class="all" href="posts.html?lang=en">All Writings →</a></div><div class="cards" id="latestGrid"><div class="latest-loading" style="grid-column:1/-1;text-align:center;padding:30px;color:var(--gold-dim);font-style:italic;font-size:14px;">Loading recent writings…</div></div></section></div>
 
-<footer>
+<footer id="contact">
   <div class="wrap fbar">
     <span class="fbrand">Mostafa Auvi <em>« Writing makes people a little more human »</em></span>
     <span class="contact">Write to the Author: <a href="mailto:mostafaauvi@gmail.com">mostafaauvi@gmail.com</a></span>
@@ -658,5 +290,6 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
+<script src="assets/js/theme.js?v=1.0" defer></script>
 </body>
 </html>
