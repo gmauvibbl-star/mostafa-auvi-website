@@ -478,12 +478,17 @@ footer { padding-block: 20px !important; }
 </section>
 <section class="zai-books" id="books">
   <div class="zai-wrap">
-    <header class="zai-heading books-header"><small>02 / BOOKS & FICTION</small><h2 class="books-title">Books</h2></header>
-    <div class="books-divider" aria-hidden="true"></div>
+    <header class="zai-heading"><small>02 / BOOKS &amp; FICTION</small><h2>Books</h2></header>
+    <p class="zai-books-intro">The covers of the three published books are featured here.</p>
+    <div class="zai-filters" role="group" aria-label="Filter books">
+      <button class="zai-filter" type="button" data-filter="all" aria-pressed="true">All Books</button>
+      <button class="zai-filter" type="button" data-filter="story" aria-pressed="false">Story Collections</button>
+      <button class="zai-filter" type="button" data-filter="nonfiction" aria-pressed="false">Essays &amp; Research</button>
+    </div>
     <div class="zai-book-rail" aria-label="Published books">
-      <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
-      <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land-records</div><div class="zai-book-meta">2019</div></article>
-      <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
+      <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
+      <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land records</div><div class="zai-book-meta">2019</div></article>
+      <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
       <article class="zai-book zai-upcoming-book" data-category="forthcoming" aria-label="Chandradwip">
         <div class="zai-upcoming-layout">
           <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="Cover of the forthcoming novel Chandradwip" loading="lazy" decoding="async"></div>
@@ -495,6 +500,7 @@ footer { padding-block: 20px !important; }
         </div>
       </article>
     </div>
+    <p class="zai-book-foot">Browse the book covers and explore the related Chandradwip articles alongside the forthcoming novel.</p>
   </div>
 </section>
 
@@ -563,6 +569,16 @@ footer { padding-block: 20px !important; }
     </div>
   </div>
 </div>
+
+<script>
+document.querySelectorAll('.zai-filter').forEach(function(button){
+  button.addEventListener('click',function(){
+    var filter=button.getAttribute('data-filter');
+    document.querySelectorAll('.zai-filter').forEach(function(item){item.setAttribute('aria-pressed',item===button?'true':'false');});
+    document.querySelectorAll('.zai-book').forEach(function(book){book.hidden=filter!=='all'&&book.getAttribute('data-category')!==filter;});
+  });
+});
+</script>
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
