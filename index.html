@@ -182,6 +182,27 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
   .auvi-chandra-cover img { max-width: 240px; margin: 0 auto; }
 }
 </style>
+
+<style id="homepage-refinement-20261204">
+/* Homepage polish: the hero banner and footer are deliberately untouched. */
+.zai-books .zai-book{border:1px solid rgba(255,255,255,.08)!important;box-shadow:none}
+.zai-books .zai-book:hover{border-color:rgba(255,255,255,.12)!important}
+.zai-about,.zai-books,.auvi-chandra,.auvi-selected{
+  padding-block:clamp(24px,3.2vw,38px)!important;
+}
+.auvi-writing-card{
+  min-height:150px!important;
+  height:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .zai-about,.zai-books,.auvi-chandra,.auvi-selected{padding-block:24px!important}
+}
+</style>
+
 </head>
 <body class="lang-bn">
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -219,19 +240,17 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
 <section class="zai-books" id="books">
   <div class="zai-wrap">
     <header class="zai-heading"><small>02 / BOOKS &amp; FICTION</small><h2>গ্রন্থাবলি</h2></header>
-    <p class="zai-books-intro">প্রকাশিত তিনটি বইয়ের প্রচ্ছদ এখানে রাখা হয়েছে। বইয়ের প্রচ্ছদে কোনো পরিবর্তন করা হয়নি। ‘চন্দ্রদ্বীপ’ প্রকাশিত গ্রন্থ নয়; এটি চলমান উপন্যাস প্রকল্প।</p>
+    <p class="zai-books-intro">প্রকাশিত তিনটি বইয়ের প্রচ্ছদ এখানে রাখা হয়েছে।</p>
     <div class="zai-filters" role="group" aria-label="বইয়ের ধরন">
       <button class="zai-filter" type="button" data-filter="all" aria-pressed="true">সব গ্রন্থ</button>
       <button class="zai-filter" type="button" data-filter="story" aria-pressed="false">গল্পগ্রন্থ</button>
       <button class="zai-filter" type="button" data-filter="nonfiction" aria-pressed="false">প্রবন্ধ ও গবেষণা</button>
-      <button class="zai-filter" type="button" data-filter="forthcoming" aria-pressed="false">আসন্ন উপন্যাস</button>
-    </div>
-    <div class="zai-book-rail" aria-label="প্রকাশিত বই ও চলমান উপন্যাস">
+          </div>
+    <div class="zai-book-rail" aria-label="প্রকাশিত বই">
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="বাজপাখির পুনর্জন্ম বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বাজপাখির পুনর্জন্ম</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০১৭</div></article>
       <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3><div class="zai-book-kind">আইন ও ভূমি-বিষয়ক গ্রন্থ</div><div class="zai-book-meta">২০১৯</div></article>
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="বেড়ালের কোয়ারেন্টাইন বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বেড়ালের কোয়ারেন্টাইন</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০২২</div></article>
-      <article class="zai-book" data-category="forthcoming"><div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="চন্দ্রদ্বীপ উপন্যাসের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">চন্দ্রদ্বীপ</h3><div class="zai-book-kind">চলমান উপন্যাস · প্রকাশিত নয়</div><div class="zai-book-meta">ঐতিহাসিক সময়: ১৮৮০–১৯৪৭</div></article>
-    </div>
+      </div>
     <p class="zai-book-foot">বইয়ের প্রচ্ছদে ক্লিক বা ট্যাপ না করেও আঙুল/মাউস দিয়ে পাশে সরিয়ে অন্য বই দেখা যাবে।</p>
   </div>
 </section>
