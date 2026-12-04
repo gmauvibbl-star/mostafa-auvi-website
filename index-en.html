@@ -275,6 +275,18 @@ footer { padding-block: 20px !important; }
   .zai-book,.zai-filter{transition:none}
   .zai-book:hover{transform:none}
 }
+
+/* Final compact editorial hierarchy for the Books section */
+.zai-books{padding-block:clamp(28px,4vw,44px)!important}
+.books-header{margin-bottom:32px!important}
+.books-title{margin-bottom:12px!important}
+.books-divider{width:100%;max-width:520px;height:1px;margin:0 0 16px;background:rgba(230,220,198,.38)}
+.book-filters{margin:0 0 24px!important}
+@media(max-width:600px){
+  .books-header{margin-bottom:24px!important}
+  .books-divider{margin-bottom:14px}
+  .book-filters{margin-bottom:20px!important}
+}
 </style>
 
 </head>
@@ -313,9 +325,9 @@ footer { padding-block: 20px !important; }
 </section>
 <section class="zai-books" id="books">
   <div class="zai-wrap">
-    <header class="zai-heading"><small>02 / BOOKS & FICTION</small><h2>Books</h2></header>
-    <p class="zai-books-intro">Three books published. One novel in progress.</p>
-    <div class="zai-filters" role="group" aria-label="Book type">
+    <header class="zai-heading books-header"><small>02 / BOOKS & FICTION</small><h2 class="books-title">Books</h2></header>
+    <div class="books-divider" aria-hidden="true"></div>
+    <div class="zai-filters book-filters" role="group" aria-label="Book type">
       <button class="zai-filter" type="button" data-filter="all" aria-pressed="true">All books</button>
       <button class="zai-filter" type="button" data-filter="story" aria-pressed="false">Story collections</button>
       <button class="zai-filter" type="button" data-filter="nonfiction" aria-pressed="false">Law & research</button>
