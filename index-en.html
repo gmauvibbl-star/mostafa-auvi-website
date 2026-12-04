@@ -115,6 +115,130 @@ footer { padding-block: 20px !important; }
   }
 }
 </style>
+
+<style id="books-editorial-grid-20261204">
+/* Editorial book shelf: English homepage only */
+.zai-books .zai-wrap{
+  width:calc(100% - 48px);
+  max-width:1060px;
+  margin-inline:auto;
+}
+.zai-books-intro{
+  max-width:700px;
+  margin:0 0 22px;
+}
+.zai-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:24px 0 24px;
+  padding:0;
+  overflow:visible;
+  white-space:normal;
+}
+.zai-filter{
+  padding:8px 16px;
+  border:1px solid rgba(230,220,198,.18);
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  color:#e8e5d9;
+  transition:background .3s ease,border-color .3s ease,color .3s ease;
+}
+.zai-filter:hover{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(214,184,117,.5);
+}
+.zai-filter[aria-pressed="true"]{
+  border-color:#d6b875;
+  background:rgba(214,184,117,.16);
+  color:#fff;
+}
+.zai-book-rail{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  width:100%;
+  max-width:100%;
+  padding:0;
+  overflow:visible;
+  scroll-snap-type:none;
+}
+.zai-book{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:18px;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+  transition:transform .35s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.zai-book:hover{
+  transform:translateY(-6px);
+  background:rgba(255,255,255,.08);
+  border-color:rgba(214,184,117,.25);
+  box-shadow:0 14px 30px rgba(0,0,0,.14);
+}
+.zai-book-cover{
+  width:100%;
+  height:auto;
+  aspect-ratio:2 / 3;
+  box-sizing:border-box;
+  overflow:hidden;
+  border-radius:10px;
+  padding:10px;
+  background:#e9e1d0;
+  box-shadow:0 8px 18px rgba(0,0,0,.2);
+}
+.zai-book-cover img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.zai-book-title{
+  margin-top:16px;
+  font-size:20px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.zai-book-kind{
+  margin-top:5px;
+  color:#c8a87d;
+  font-size:13px;
+}
+.zai-book-meta{
+  margin-top:5px;
+  opacity:.78;
+  font-size:14px;
+}
+.zai-book-foot{
+  margin-top:30px;
+  opacity:.65;
+  font-size:13px;
+}
+@media(max-width:900px){
+  .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media(max-width:600px){
+  .zai-books .zai-wrap{width:calc(100% - 32px)}
+  .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .zai-book{padding:11px;border-radius:13px}
+  .zai-book-cover{padding:7px;border-radius:8px}
+  .zai-book-title{font-size:16px;margin-top:12px}
+  .zai-book-kind{font-size:12px}
+  .zai-book-meta{font-size:12px}
+  .zai-filters{gap:8px;margin-top:20px}
+  .zai-filter{padding:7px 12px;font-size:13px}
+}
+@media(max-width:360px){
+  .zai-book-rail{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .zai-book,.zai-filter{transition:none}
+  .zai-book:hover{transform:none}
+}
+</style>
+
 </head>
 <body class="lang-en">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -165,7 +289,7 @@ footer { padding-block: 20px !important; }
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
       <article class="zai-book" data-category="forthcoming"><div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="Cover artwork for the novel Chandradwip" loading="lazy"></div><h3 class="zai-book-title">Chandradwip</h3><div class="zai-book-kind">Novel in progress · Unpublished</div><div class="zai-book-meta">Historical setting: 1880–1947</div></article>
     </div>
-    <p class="zai-book-foot">Swipe or scroll horizontally to browse the book covers.</p>
+    <p class="zai-book-foot">Browse the published books and the novel in progress.</p>
   </div>
 </section>
 <section class="auvi-chandra" id="chandradwip"><div class="auvi-wrap">
