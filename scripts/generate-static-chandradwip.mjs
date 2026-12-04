@@ -49,12 +49,12 @@ for(const slug of slugs){
  const body=String(p.body).replace(/\\bsrc=(["'])assets\\//g,'src=$1../assets/').replace(/\\bhref=(["'])assets\\//g,'href=$1../assets/');
  const schema={"@context":"https://schema.org","@type":"Article","headline":p.title,"description":desc,"url":url,"mainEntityOfPage":{"@type":"WebPage","@id":url},"author":{"@type":"Person","name":"Mostafa Auvi"},"datePublished":p.published_at,"inLanguage":"bn"};
  const img=p.cover_image_url?(String(p.cover_image_url).startsWith("assets/")?"../"+String(p.cover_image_url).slice(7):String(p.cover_image_url)):"";
+ const coverHtml=img?'<img class="cover" src="'+esc(img)+'" alt="'+esc(p.title)+'">':"";
  const html=`<!-- GENERATED-CHANDRADWIP-ARTICLE: source is read.html -->
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>\${esc(p.title)} | Mostafa Auvi</title><meta name="description" content="\${esc(desc)}"><meta name="author" content="Mostafa Auvi"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="\${url}"><meta property="og:type" content="article"><meta property="og:title" content="\${esc(p.title)}"><meta property="og:description" content="\${esc(desc)}"><meta property="og:url" content="\${url}">
-<script type="application/ld+json">\${JSON.stringify(schema)}</script><link rel="stylesheet" href="../assets/css/site-wide-theme.css"><style>\${CSS}</style></head><body><div class="page-wrap">
-<link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261205">
+<script type="application/ld+json">\${JSON.stringify(schema)}</script><link rel="stylesheet" href="../assets/css/site-wide-theme.css"><link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261205"><style>\${CSS}</style></head><body><div class="page-wrap">
 <header class="site-header"><a class="brand" href="../index.html"><div class="brand-name">Mostafa Auvi</div><div class="brand-tag">কথাসাহিত্যিক ◆ সাহিত্যসমালোচক</div></a></header>
 <nav class="nav"><div class="nav-links"><a href="../index.html">Home</a><a href="../posts.html?category=kothasahitya">কথাসাহিত্য</a><a href="../posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সাহিত্যসমালোচনা</a><a href="../posts.html?category=ain-oadalot">আইন ও আদালত</a><a href="../about.html">লেখক পরিচিতি</a><a href="../posts.html">সব লেখা</a></div><span class="search">⌕</span></nav>
 <main class="reader-shell"><div class="crumb">Mostafa Auvi · প্রকাশিত লেখা</div><div class="reader-grid"><article class="article"><h1 class="title">\${esc(p.title)}</h1><div class="meta">মোস্তফা অভি · \${esc(p.published_at||"")}</div>\${img?`<img class="cover" src="\${esc(img)}" alt="\${esc(p.title)}">`:""}<div class="body">\${body}</div></article>
