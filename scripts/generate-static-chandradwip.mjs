@@ -36,7 +36,7 @@ html,body{margin:0;background:#7f875f;color:#222;font-family:'Noto Serif Bengali
 @media(max-width:1000px){body{background:#fff}.reader-grid{grid-template-columns:1fr}.sidebar{padding:22px 18px}.side-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.comments-inner{padding:0 18px}}
 @media(max-width:600px){body{background:#fff}.brand-name{font-size:44px}.nav{overflow:auto}.nav-links{min-width:max-content}.nav-links a{font-size:12px;padding:10px 9px}.article{padding:18px 14px 42px}.title{font-size:22px}.cover{max-width:100%}.body{font-size:16px;line-height:1.9}.side-list{grid-template-columns:1fr}.footer{flex-direction:column;gap:8px}}`;
 const sideHtml=(current)=>SIDE.filter(x=>x[0]!==current).slice(0,7).map(([s,t])=>{
- const q=data[s]; const img=q?.cover_image_url?String(q.cover_image_url).replace(/^assets\\//,"../assets/"):"";
+ const q=data[s]; const img=q?.cover_image_url?(String(q.cover_image_url).startsWith("assets/")?"../"+String(q.cover_image_url).slice(7):String(q.cover_image_url)):"";
  return `<a class="side-card" href="./\${encodeURIComponent(s)}.html">\${img?`<img src="\${esc(img)}" alt="">`:`<div class="side-placeholder">গ</div>`}<div><div class="side-cat">${s.startsWith("chandradwip-") ? "চন্দ্রদ্বীপ" : "আরও লেখা"}</div><div class="side-title">\${esc(t)}</div><div class="side-date">\${esc(q?.published_at||"")}</div></div></a>`;
 }).join("");
 for(const slug of slugs){
@@ -45,7 +45,7 @@ for(const slug of slugs){
  const desc=plain.slice(0,155); const url=SITE+"/posts/"+slug+".html";
  const body=String(p.body).replace(/\\bsrc=(["'])assets\\//g,'src=$1../assets/').replace(/\\bhref=(["'])assets\\//g,'href=$1../assets/');
  const schema={"@context":"https://schema.org","@type":"Article","headline":p.title,"description":desc,"url":url,"mainEntityOfPage":{"@type":"WebPage","@id":url},"author":{"@type":"Person","name":"Mostafa Auvi"},"datePublished":p.published_at,"inLanguage":"bn"};
- const img=p.cover_image_url?String(p.cover_image_url).replace(/^assets\\//,"../assets/"):"";
+ const img=p.cover_image_url?(String(p.cover_image_url).startsWith("assets/")?"../"+String(p.cover_image_url).slice(7):String(p.cover_image_url)):"";
  const html=`<!-- GENERATED-CHANDRADWIP-ARTICLE: source is read.html -->
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>\${esc(p.title)} | Mostafa Auvi</title><meta name="description" content="\${esc(desc)}"><meta name="author" content="Mostafa Auvi"><meta name="robots" content="index,follow,max-image-preview:large">
