@@ -323,6 +323,41 @@ footer { padding-block: 20px !important; }
 }
 </style>
 
+
+<style id="editorial-refinement-20261204">
+/* Keep the existing deep-green and cream palette; refine spacing and card weight. */
+#single-english-hero .auvi-hero-seal{display:none !important;}
+
+.zai-books .zai-book{
+  border:1px solid rgba(255,255,255,.08) !important;
+  box-shadow:none;
+}
+.zai-books .zai-book:hover{
+  border-color:rgba(255,255,255,.12) !important;
+}
+
+.zai-about,
+.zai-books,
+.auvi-chandra,
+.auvi-selected{
+  padding-block:clamp(30px,4vw,48px) !important;
+}
+.auvi-chandra-grid{gap:clamp(18px,3.2vw,32px) !important;}
+.auvi-writing-grid{gap:clamp(12px,1.6vw,16px) !important;}
+.auvi-writing-card{
+  min-height:150px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .zai-about,.zai-books,.auvi-chandra,.auvi-selected{
+    padding-block:28px !important;
+  }
+}
+</style>
+
 </head>
 <body class="lang-en">
 <a class="skip-link" href="#main">Skip to main content</a>
