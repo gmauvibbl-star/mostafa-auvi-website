@@ -421,6 +421,27 @@ footer { padding-block: 20px !important; }
 }
 </style>
 
+
+<style id="chandradwip-books-card-20261205">
+/* Upcoming Chandradwip card: keep its links neatly inside the Books card. */
+.zai-book-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:12px!important}
+.zai-book-links a{font-size:13px;line-height:1.45;text-decoration:none}
+.zai-book-links a:hover{text-decoration:underline}
+.zai-upcoming-book .zai-book-cover{background:#e9e1d0}
+</style>
+
+<style id="chandradwip-sidecards-20261205">
+/* Chandradwip: cover on the left, three linked cards stacked on the right. */
+.zai-book-rail .zai-upcoming-book{flex:0 0 100%!important;width:100%!important;max-width:none!important;box-sizing:border-box;padding:16px!important}
+.zai-upcoming-layout{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:22px;align-items:stretch}
+.zai-upcoming-book .zai-book-cover{width:100%;margin:0!important}
+.zai-upcoming-book .zai-book-cover img{display:block;width:100%;height:auto;object-fit:contain}
+.zai-book-links{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.zai-book-link-card{display:flex;align-items:center;min-height:62px;padding:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:8px;text-decoration:none;font-weight:600;line-height:1.45;box-sizing:border-box;transition:background .2s ease,border-color .2s ease}
+.zai-book-link-card:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
+@media(max-width:600px){.zai-upcoming-layout{grid-template-columns:minmax(0,1fr);gap:14px}.zai-upcoming-book .zai-book-cover{max-width:220px;margin:0 auto!important}.zai-book-link-card{min-height:54px}}
+</style>
+
 </head>
 <body class="lang-en">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -447,12 +468,12 @@ footer { padding-block: 20px !important; }
 
 <!-- Editorial homepage sections -->
 <nav class="zai-nav" aria-label="Section navigation">
-  <a href="#about">About</a><a href="#books">Books</a><a href="#chandradwip">Chandradwip</a><a href="#selected">Selected Writings</a>
+  <a href="#about">About</a><a href="#books">Books</a><a href="#selected">Selected Writings</a>
 </nav>
-<section class="auvi-about-link">
+<section class="auvi-about-link" id="about">
   <div class="auvi-wrap">
-    <p>মোস্তফা অভি একজন কথাসাহিত্যিক ও ব্যাংকার। ২০১৬ সাল থেকে বাংলায় গল্প, উপন্যাস ও প্রবন্ধ লিখছেন।</p>
-    <a href="about.html">লেখকের কথা পড়ুন →</a>
+    <p>Mostafa Auvi is a fiction writer and banker. Since 2016, he has been writing stories, novels and essays in Bengali.</p>
+    <a href="about-en.html">Read the author’s profile →</a>
   </div>
 </section>
 <section class="zai-books" id="books">
@@ -463,17 +484,20 @@ footer { padding-block: 20px !important; }
       <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
       <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land-records</div><div class="zai-book-meta">2019</div></article>
       <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
+      <article class="zai-book zai-upcoming-book" data-category="forthcoming" aria-label="Chandradwip">
+        <div class="zai-upcoming-layout">
+          <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="Cover of the forthcoming novel Chandradwip" loading="lazy" decoding="async"></div>
+          <div class="zai-book-links" aria-label="Chandradwip articles">
+            <a class="zai-book-link-card" href="read.html?slug=chandradwip-writing&amp;lang=en">The Making of Chandradwip</a>
+            <a class="zai-book-link-card" href="read.html?slug=chandradwip-characters&amp;lang=en">The Characters of Chandradwip</a>
+            <a class="zai-book-link-card" href="read.html?slug=chandradwip-settlement&amp;lang=en">A Lost Settlement</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
-<section class="auvi-chandra" id="chandradwip"><div class="auvi-wrap">
-<div class="auvi-section-head"><span class="auvi-no">03</span><div><span class="auvi-eyebrow">Novel in progress</span><h2>Chandradwip</h2></div></div>
-<div class="auvi-chandra-grid"><a class="auvi-chandra-cover" href="assets/img/chandradwip-cover.svg" target="_blank" rel="noopener" aria-label="View the Chandradwip cover larger"><img src="assets/img/chandradwip-cover.svg" alt="Cover artwork for Chandradwip" loading="lazy" decoding="async"></a>
-<div class="auvi-chandra-copy"><p class="auvi-lead">A chronicle of a settlement's beginnings, the journey of people displaced by river erosion, and lives shaped by water, land and memory.</p>
-<p>The idea for the novel took shape in 2022, while I was staying at my family home in Bighai. The soil of my village, the lost Badamtala Canal, memories of older settlements and stories heard from local people gradually formed the foundation of this narrative.</p>
-<p>The story centres on Bighai, a settlement in the Chandradwip region. It follows the arrival of thirteen families driven from their homes by river erosion and waterlogging, their search for shelter, and the making of a new settlement amid rivers, forests, markets, agriculture and the struggles of everyday livelihood. The narrative spans 1880–1947.</p>
-<p>Old maps, CS and RS land records, books on the history of Barisal, local recollections and family accounts inform the reconstruction of this settlement's past. <em>Chandradwip</em> remains an unpublished manuscript in progress.</p>
-<div class="auvi-chandra-links"><a href="posts.html?category=chandradwip&amp;lang=en">Chandradwip section</a><a href="read.html?slug=chandradwip-writing&amp;lang=en">Writing notes</a><a href="read.html?slug=chandradwip-characters&amp;lang=en">Characters</a><a href="read.html?slug=chandradwip-settlement&amp;lang=en">The settlement</a></div></div></div></div></section>
+
 <section class="auvi-selected" id="selected">
   <div class="auvi-wrap">
     <div class="auvi-section-head"><span class="auvi-no">04</span><div><span class="auvi-eyebrow">Selected writings</span><h2>Explore the Writing</h2></div></div>
