@@ -139,7 +139,7 @@ ${JSON.stringify({
 }, (k,v)=>v===undefined?undefined:v)}
 </script>
 <link rel="stylesheet" href="../assets/css/site-wide-theme.css?v=20261110-1">
-<link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261201">
+<link rel="stylesheet" href="../assets/css/reader-article-layout.css?v=20261205">
 <link rel="stylesheet" href="../assets/css/reader-comments.css?v=20261201">
 <style>
 :root{--teal:#77745F;--gold:#B89248;--paper:#F4ECD8;--cream:#FFFEF7;--ink:#1A1410;--muted:#6B5A48;--blood:#A71920}
