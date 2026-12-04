@@ -282,6 +282,18 @@ footer { padding-block: 20px !important; }
 .books-title{margin-bottom:12px!important}
 .books-divider{width:100%;max-width:520px;height:1px;margin:0 0 16px;background:rgba(230,220,198,.38)}
 .book-filters{margin:0 0 24px!important}
+/* Published-books shelf: three covers in a balanced row */
+.zai-book-rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.zai-books{padding-block:clamp(26px,3.5vw,40px)!important}
+.zai-books .zai-heading{margin-bottom:20px!important}
+.books-divider{margin-bottom:24px}
+@media(max-width:900px){.zai-book-rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(max-width:600px){
+  .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .zai-books .zai-heading{margin-bottom:16px!important}
+  .books-divider{margin-bottom:18px}
+}
+
 /* Keep all four filters on one horizontal line */
 .book-filters{
   display:flex!important;
@@ -349,19 +361,11 @@ footer { padding-block: 20px !important; }
   <div class="zai-wrap">
     <header class="zai-heading books-header"><small>02 / BOOKS & FICTION</small><h2 class="books-title">Books</h2></header>
     <div class="books-divider" aria-hidden="true"></div>
-    <div class="zai-filters book-filters" role="group" aria-label="Book type">
-      <button class="zai-filter" type="button" data-filter="all" aria-pressed="true">All books</button>
-      <button class="zai-filter" type="button" data-filter="story" aria-pressed="false">Story collections</button>
-      <button class="zai-filter" type="button" data-filter="nonfiction" aria-pressed="false">Law & research</button>
-      <button class="zai-filter" type="button" data-filter="forthcoming" aria-pressed="false">Novel in progress</button>
+    <div class="zai-book-rail" aria-label="Published books">
+      <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
+      <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land-records</div><div class="zai-book-meta">2019</div></article>
+      <article class="zai-book"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
     </div>
-    <div class="zai-book-rail" aria-label="Published books and novel in progress">
-      <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
-      <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land-records</div><div class="zai-book-meta">2019</div></article>
-      <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
-      <article class="zai-book" data-category="forthcoming"><div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="Cover artwork for the novel Chandradwip" loading="lazy"></div><h3 class="zai-book-title">Chandradwip</h3><div class="zai-book-kind">Novel in progress · Unpublished</div><div class="zai-book-meta">Historical setting: 1880–1947</div></article>
-    </div>
-    <p class="zai-book-foot">Browse the published books and the novel in progress.</p>
   </div>
 </section>
 <section class="auvi-chandra" id="chandradwip"><div class="auvi-wrap">
@@ -390,13 +394,7 @@ footer { padding-block: 20px !important; }
   </div>
 </section>
 <script>
-document.querySelectorAll('.zai-filter').forEach(function(button){
-  button.addEventListener('click',function(){
-    var filter=button.getAttribute('data-filter');
-    document.querySelectorAll('.zai-filter').forEach(function(item){item.setAttribute('aria-pressed',item===button?'true':'false');});
-    document.querySelectorAll('.zai-book').forEach(function(book){book.hidden=filter!=='all'&&book.getAttribute('data-category')!==filter;});
-  });
-});
+/* The Books shelf contains published titles only; no filter controls are needed. */
 </script>
 
 <div class="recent-wrap"><section class="recent latest-writings" aria-labelledby="recent-title"><div class="head"><div><div class="eyebrow">Recent Writing</div><h2 id="recent-title">Recent Writing</h2></div><a class="all" href="posts.html?lang=en">All Writings →</a></div><div class="cards" id="latestGrid"><div class="latest-loading" style="grid-column:1/-1;text-align:center;padding:30px;color:var(--gold-dim);font-style:italic;font-size:14px;">Loading recent writings…</div></div></section></div>
