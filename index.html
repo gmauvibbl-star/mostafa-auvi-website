@@ -212,6 +212,39 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
 .zai-upcoming-book .zai-book-cover{background:#e9e1d0}
 </style>
 
+
+<style id="chandradwip-sidecards-20261205">
+/* Chandradwip: cover on the left, three linked cards stacked on the right. */
+.zai-book-rail .zai-upcoming-book{
+  flex:0 0 100%!important;
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box;
+  padding:16px!important;
+}
+.zai-upcoming-layout{
+  display:grid;
+  grid-template-columns:minmax(150px,230px) minmax(0,1fr);
+  gap:22px;
+  align-items:stretch;
+}
+.zai-upcoming-book .zai-book-cover{width:100%;margin:0!important}
+.zai-upcoming-book .zai-book-cover img{display:block;width:100%;height:auto;object-fit:contain}
+.zai-book-links{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.zai-book-link-card{
+  display:flex;align-items:center;min-height:62px;
+  padding:12px 16px;border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;text-decoration:none;font-weight:600;line-height:1.45;
+  box-sizing:border-box;transition:background .2s ease,border-color .2s ease;
+}
+.zai-book-link-card:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
+@media(max-width:600px){
+  .zai-upcoming-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .zai-upcoming-book .zai-book-cover{max-width:220px;margin:0 auto!important}
+  .zai-book-link-card{min-height:54px}
+}
+</style>
+
 </head>
 <body class="lang-bn">
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -259,15 +292,14 @@ footer { padding-top: 16px !important; padding-bottom: 16px !important; margin: 
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="বাজপাখির পুনর্জন্ম বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বাজপাখির পুনর্জন্ম</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০১৭</div></article>
       <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3><div class="zai-book-kind">আইন ও ভূমি-বিষয়ক গ্রন্থ</div><div class="zai-book-meta">২০১৯</div></article>
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="বেড়ালের কোয়ারেন্টাইন বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বেড়ালের কোয়ারেন্টাইন</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০২২</div></article>
-      <article class="zai-book zai-upcoming-book" data-category="forthcoming">
-        <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="চন্দ্রদ্বীপ উপন্যাসের প্রচ্ছদ" loading="lazy" decoding="async"></div>
-        <h3 class="zai-book-title">চন্দ্রদ্বীপ</h3>
-        <div class="zai-book-kind">আসন্ন প্রকাশনা</div>
-        <div class="zai-chandra-links zai-book-links">
-          <a href="posts.html?category=chandradwip&amp;lang=bn">চন্দ্রদ্বীপ বিভাগ</a>
-          <a href="posts/chandradwip-writing.html">লেখার অভিজ্ঞতা</a>
-          <a href="posts/chandradwip-characters.html">চরিত্র</a>
-          <a href="posts/chandradwip-settlement.html">জনপদ</a>
+      <article class="zai-book zai-upcoming-book" data-category="forthcoming" aria-label="চন্দ্রদ্বীপ">
+        <div class="zai-upcoming-layout">
+          <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="চন্দ্রদ্বীপ উপন্যাসের প্রচ্ছদ" loading="lazy" decoding="async"></div>
+          <div class="zai-book-links" aria-label="চন্দ্রদ্বীপের বিভাগসমূহ">
+            <a class="zai-book-link-card" href="posts/chandradwip-writing.html">চন্দ্রদ্বীপ লেখার অভিজ্ঞতা</a>
+            <a class="zai-book-link-card" href="posts/chandradwip-characters.html">চন্দ্রদ্বীপের চরিত্রেরা</a>
+            <a class="zai-book-link-card" href="posts/chandradwip-settlement.html">হারিয়ে যাওয়া জনপদ</a>
+          </div>
         </div>
       </article>
       </div>
