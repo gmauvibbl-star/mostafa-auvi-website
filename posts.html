@@ -407,7 +407,7 @@ function subcategoryUrl(sub, cat=category){
   // Chandradwip sub-sections render as proper A4 reading articles on read.html
   // (same as other stories / essays) — so the reading experience matches the rest of the site.
   if(cat === 'chandradwip' && sub){
-    return './posts/' + encodeURIComponent(sub) + '.html';
+    return './read.html?slug=' + encodeURIComponent(sub) + (language === 'en' ? '&lang=en' : '');
   }
   const q=new URLSearchParams();
   q.set('lang',language);
