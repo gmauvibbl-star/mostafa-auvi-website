@@ -235,3 +235,20 @@ body.auvi-unified:has(#single-english-hero)>.page-wrap{
     width:calc(100% - 20px)!important;
   }
 }
+
+/* ── হিরো ব্যানারের বাংলা অংশ: শুধু নাম ও পরিচিতি — এই দুটি লাইনই ── */
+body.lang-bn #single-english-hero{padding-bottom:clamp(20px,2.6vw,44px)!important}
+.auvi-hero-bn{display:flex;flex-direction:column;align-items:center;gap:clamp(7px,.9vw,11px);padding:clamp(15px,2vw,25px) 12px 0;text-align:center}
+.auvi-hero-bn .auvi-hero-bn-name{font-family:var(--font-bn,'Noto Serif Bengali',serif);font-weight:800;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.3;color:var(--text,#241D11)}
+.auvi-hero-bn .auvi-hero-bn-title{font-family:var(--font-bn,'Noto Serif Bengali',serif);font-weight:600;font-size:clamp(1.02rem,1.5vw,1.22rem);letter-spacing:.14em;text-indent:.14em;color:var(--gold-dim,#8F6E2B)}
+
+/* ── ডেস্কটপে স্টিকি সাইডবারের ভেতরে স্ক্রল করা যাবে — সব লিংক পৌঁছানোর মধ্যে থাকবে ── */
+@media(min-width:901px){
+  body.auvi-unified .page:has(>.auvi-reader-layout) .auvi-reader-layout>.auvi-reader-sidebar,
+  body.auvi-unified .page-wrap:has(.reader-grid) .reader-grid>.sidebar,
+  body.auvi-unified .read-layout>.reader-side-column,
+  body.auvi-unified .page-wrap:has(>.author-hero) .layout>.sidebar{
+    max-height:calc(100vh - 32px)!important;overflow-y:auto!important;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:rgba(143,110,43,.55) transparent;
+  }
+}
