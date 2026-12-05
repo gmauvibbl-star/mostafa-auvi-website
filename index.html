@@ -81,13 +81,13 @@
 
 
 
-
 <script>(function(){try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Anek+Bangla:wght@500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
 <link rel="stylesheet" href="assets/css/site-unified.css?v=20261205-2">
+<link rel="stylesheet" href="assets/css/section-colors.css?v=1.1">
 </head>
 <body class="lang-bn auvi-unified">
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -107,6 +107,9 @@
 <li><a href="about.html">লেখক পরিচিতি</a></li>
 <li><a href="subscribe.html">সাবস্ক্রাইব</a></li>
 </ul></nav>
+<nav class="zai-nav" aria-label="বিভাগীয় নেভিগেশন">
+  <a href="#about">লেখকের কথা</a><a href="#books">গ্রন্থাবলি</a><a href="#chandradwip">চন্দ্রদ্বীপ</a><a href="#selected">নির্বাচিত লেখা</a><a href="#contact">যোগাযোগ</a>
+</nav>
 </header>
 
 
@@ -130,10 +133,6 @@
 <!-- HERO BANNER -->
 <section id="single-english-hero" aria-label="মোস্তফা অভি — কথাসাহিত্যিক"><img src="assets/img/hero-banner.webp" fetchpriority="high" decoding="async" alt="মোস্তফা অভি — কথাসাহিত্যিক"><div class="auvi-hero-bn" lang="bn"><span class="auvi-hero-bn-name">মোস্তফা অভি</span><span class="auvi-hero-bn-title">কথাসাহিত্যিক</span></div><div class="auvi-hero-seal" aria-label="মোস্তফা অভি · কথাসাহিত্যিক"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-bn-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-bn-seal-path">MOSTAFA AUVI · কথাসাহিত্যিক · MOSTAFA AUVI ·</textPath></text></svg><span>অ</span></div></section>
 
-<!-- Editorial homepage sections -->
-<nav class="zai-nav" aria-label="বিভাগীয় নেভিগেশন">
-  <a href="#about">লেখকের কথা</a><a href="#books">গ্রন্থাবলি</a><a href="#chandradwip">চন্দ্রদ্বীপ</a><a href="#selected">নির্বাচিত লেখা</a><a href="#contact">যোগাযোগ</a>
-</nav>
 <section class="auvi-about-link" id="about">
   <div class="auvi-wrap">
     <p>মোস্তফা অভি একজন কথাসাহিত্যিক ও ব্যাংকার। ২০১৬ সাল থেকে বাংলায় গল্প, উপন্যাস ও প্রবন্ধ লিখছেন।</p>
@@ -153,14 +152,27 @@
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="বাজপাখির পুনর্জন্ম বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বাজপাখির পুনর্জন্ম</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০১৭</div></article>
       <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3><div class="zai-book-kind">আইন ও ভূমি-বিষয়ক গ্রন্থ</div><div class="zai-book-meta">২০১৯</div></article>
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="বেড়ালের কোয়ারেন্টাইন বইয়ের প্রচ্ছদ" loading="lazy"></div><h3 class="zai-book-title">বেড়ালের কোয়ারেন্টাইন</h3><div class="zai-book-kind">গল্পগ্রন্থ</div><div class="zai-book-meta">২০২২</div></article>
-      <article class="zai-book zai-upcoming-book" id="chandradwip" data-category="forthcoming" aria-label="চন্দ্রদ্বীপ">
-        <div class="zai-upcoming-layout">
-          <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="চন্দ্রদ্বীপ উপন্যাসের প্রচ্ছদ" loading="lazy" decoding="async"></div>
-          <div class="zai-book-links" aria-label="চন্দ্রদ্বীপের বিভাগসমূহ">
-            <a class="zai-book-link-card" href="posts/chandradwip-writing.html">চন্দ্রদ্বীপ লেখার অভিজ্ঞতা</a>
-            <a class="zai-book-link-card" href="posts/chandradwip-characters.html">চন্দ্রদ্বীপের চরিত্রেরা</a>
-            <a class="zai-book-link-card" href="posts/chandradwip-settlement.html">হারিয়ে যাওয়া জনপদ</a>
-          </div>
+      <article class="zai-book zai-upcoming-book cd-panel" id="chandradwip" data-category="forthcoming" aria-label="চন্দ্রদ্বীপ — আসন্ন উপন্যাস">
+        <figure class="cd-scene">
+          <img src="assets/img/chandradwip-landscape.svg" alt="চন্দ্রদ্বীপের জনপদ — নদী, খাল, জলাবন, নৌকা, কুঁড়েঘর, চাষার দল আর খোলা প্রান্তর" loading="lazy" decoding="async">
+          <div class="cd-scene-veil" aria-hidden="true"></div>
+          <figcaption class="cd-scene-caption">
+            <span class="cd-soon">Coming Soon</span>
+            <strong class="cd-title">চন্দ্রদ্বীপ</strong>
+            <span class="cd-sub">ঐতিহাসিক উপন্যাস · বিঘাই জনপদ · ১৮৮০–১৯৪৭</span>
+          </figcaption>
+        </figure>
+        <div class="cd-note">
+          <span class="cd-note-eyebrow">উপন্যাসটি সম্পর্কে</span>
+          <p>চন্দ্রদ্বীপ একটি ঐতিহাসিক উপন্যাস। আখ্যানের সময়সীমা ১৮৮০ থেকে ১৯৪৭—দক্ষিণ বাংলার গ্রামজীবনের ছয়েষ্টি বছরের দীর্ঘ পথপর্ব। উপন্যাসের কেন্দ্রে বিঘাই নামের একটি জনপদ, যেখানে মানুষ আসে নদীপথ ধরে—কেউ নতুন বসতির খোঁজে, কেউ পুরোনো স্মৃতির টানে। কারও হাতে নৌকার হাল, কারও হাতে জাল, কারও কাঁধে সংসারের ভার। জেলে, কৃষক, কায়িক শ্রমিক, জমিদার ও পেশাদার মানুষ—সবার জীবিকা আর স্বপ্ন মিলেমিশে আছে এই জল-মাটির সঙ্গে। এই ভূখণ্ডের ভূগোল স্থির নয়: নদী ভাঙে, চর জাগে, বিল ভরাট হয়, খাল শুকিয়ে যায়; বর্ষায় যে জমি পানির নিচে হারিয়ে যায়, শুষ্ক মৌসুমে সেখানেই জেগে ওঠে কাদামাটির মাঠ আর ঘাসের চর।</p>
+          <p>উপন্যাসের উৎস লেখকের নিজের গ্রামের হারিয়ে যাওয়া বাদামতলা খাল। একসময় সেই খালে নৌকা চলত, ঘাটে মানুষ জড়ো হতো, জলপথে মাছ আর পণ্যের আদান-প্রদান চলত; আজ খালটি আর নেই—শুধু সিএস ও আরএস খতিয়ানের নকশায় তার রেখা বেঁচে আছে। খতিয়ানের সেই সরু রেখাকে কল্পনায় আবার জলপূর্ণ খালে ফিরিয়ে আনার চেষ্টা থেকেই চন্দ্রদ্বীপের জনপদ গড়ে উঠেছে। ভূমি তার পুরোনো রূপ মুছে দেয়, কিন্তু নকশা তা মুছতে দেয় না; সেই অতীতকে না-জানলে বর্তমানকেও পুরোপুরি বোঝা যায় না।</p>
+          <p>আখ্যানে তেরোটি পরিবারের হিজরত জনবসতি গঠনের দীর্ঘ ইতিহাসের এক কল্পিত রূপ পায়: তেরোটি নৌকা এসেছিল, একটি ডুবে যাওয়ায় থেকে যায় বারো নৌকা—তেরো ঘর, তেরো রকম মানুষ, তেরো ধরনের স্মৃতি, আর একটি হারিয়ে যাওয়া, যা আর ফিরে আসে না। সেই নৌবহরের নেতৃত্বে কেরামত মাঝি; তাঁর মেয়ে মানিকজান উপন্যাসের কেন্দ্রীয় চরিত্র—ষোলো-সতেরো বছরের এই মেয়ে বিঘাইয়ের বদলে যাওয়া জীবন, নদীর স্মৃতি আর মানুষের সম্পর্কের মধ্য দিয়ে ধীরে ধীরে বড় হয়ে ওঠে। হাচনদ্দি, মোন্তাজ, রুকিয়া বেগমের মতো মানুষেরা ঘুরে বেড়ায় তার চারপাশে।</p>
+          <p>জমিদারি প্রথা, কৃষি, বাজার, নদীপথের বাণিজ্য আর রাজনৈতিক পরিবর্তনের পটভূমিতে মানিকজানের চোখে পাঠক দেখে বদলে যাওয়া উঠোন, নতুন নকশার জমি, হারানো মানুষ আর টিকে থাকা সম্পর্কের ছবি। আর পুরো আখ্যান জুড়ে চন্দ্রদ্বীপ বারবার ফিরে আসে একটি প্রশ্নে—ভূমি কি শুধু মাটি, নাকি তার ভেতরে ঘুমিয়ে আছে আরেক কাল? প্রতিটি গ্রামের নিচে যেমন আরেকটি গ্রাম, প্রতিটি ঘরের তলায় তেমনি জমে থাকে এক পুরোনো ঘরের স্মৃতি।</p>
+        </div>
+        <div class="cd-links" aria-label="চন্দ্রদ্বীপের বিভাগসমূহ">
+          <a class="cd-card" href="posts/chandradwip-writing.html"><b>চন্দ্রদ্বীপ লেখার অভিজ্ঞতা</b><span>গ্রাম, নদী, খাল ও গবেষণার পেছনের কথা</span><i aria-hidden="true">→</i></a>
+          <a class="cd-card" href="posts/chandradwip-characters.html"><b>চন্দ্রদ্বীপের চরিত্রেরা</b><span>মানিকজান, হাচনদ্দি ও বিঘাইয়ের মানুষ</span><i aria-hidden="true">→</i></a>
+          <a class="cd-card" href="posts/chandradwip-settlement.html"><b>হারিয়ে যাওয়া জনপদ</b><span>বাদামতলা খাল ও নকশার রেখা</span><i aria-hidden="true">→</i></a>
         </div>
       </article>
       </div>
@@ -298,6 +310,18 @@ if ('serviceWorker' in navigator) {
       dropdowns.forEach(function (item) { item.open = false; });
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var hd=document.querySelector('.auvi-hd');
+  if(!hd) return;
+  function sync(){document.documentElement.style.setProperty('--auvi-sticky-h',Math.round(hd.getBoundingClientRect().height)+'px')}
+  sync(); window.addEventListener('resize',sync);
+  if('ResizeObserver' in window){ new ResizeObserver(sync).observe(hd); }
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>8){hd.classList.add('is-scrolled');}else{hd.classList.remove('is-scrolled');}
+  },{passive:true});
 })();
 </script>
 <script src="assets/js/theme.js?v=1.0" defer></script>
