@@ -1,0 +1,229 @@
+/* ══════════════════════════════════════════════════════════════════
+   MOSTAFA AUVI — SECTION COLOR SYSTEM  ·  v1.0 (2026-12)
+   Fixes: "পুরো হোমপেজ একটাই কালার, সেকশন আলাদা বোঝা যায় না"
+   Each homepage band now has its own background identity:
+
+     01 লেখকের কথা   → deep teal (dark band)
+     02 গ্রন্থাবলি    → cool green-mist band
+     04 লেখার ভুবন   → warm parchment band + per-card accents
+     সাম্প্রতিক লেখা  → cream paper band + labeled chip
+     footer          → dark teal (unchanged)
+
+   Load AFTER theme-pro.css and site-unified.css.
+   Light + dark mode both handled via CSS tokens.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── band tokens ─────────────────────────────────────────────────── */
+:root{
+  --band-intro-a:#0F3D3E;
+  --band-intro-b:#0B3032;
+  --band-books-a:#E7F0EB;
+  --band-books-b:#DBE9E2;
+  --band-selected-a:#F3E8D1;
+  --band-selected-b:#EBDDBF;
+  --accent-fiction:#2A7A7E;   /* কথাসাহিত্য card */
+  --accent-essay:#8A1818;     /* প্রবন্ধ card */
+  --accent-law:#B89248;       /* আইন ও সমাজ card */
+  --chip-bg:#0F3D3E;
+  --chip-text:#D4B468;
+  --chip-border:transparent;
+}
+html.dark{
+  --band-intro-a:#0F3D3E;
+  --band-intro-b:#0B3032;
+  --band-books-a:#123634;
+  --band-books-b:#0C2726;
+  --band-selected-a:#1A2E23;
+  --band-selected-b:#0F231D;
+  --accent-fiction:#4A9A9E;
+  --accent-essay:#C95C4E;
+  --accent-law:#CBAF6B;
+  --chip-bg:rgba(212,180,104,.14);
+  --chip-text:#E2C584;
+  --chip-border:rgba(212,180,104,.38);
+}
+
+/* ── 01 · লেখকের কথা — DEEP TEAL BAND ───────────────────────────── */
+.auvi-about-link{
+  background:
+    radial-gradient(560px 220px at 82% 6%,rgba(184,146,72,.16),transparent 62%),
+    radial-gradient(420px 200px at 8% 90%,rgba(74,154,158,.14),transparent 60%),
+    linear-gradient(168deg,var(--band-intro-a),var(--band-intro-b) 78%);
+  border-block:none;
+  box-shadow:inset 0 1px 0 rgba(212,180,104,.28),inset 0 -1px 0 rgba(212,180,104,.28);
+}
+.auvi-about-link p{color:rgba(250,244,232,.92)}
+.auvi-about-link p::before{color:var(--gold-bright)}
+.auvi-about-link a{
+  background:rgba(250,244,232,.05);
+  border-color:rgba(212,180,104,.52);
+  color:var(--gold-bright);
+}
+.auvi-about-link a:hover{
+  background:rgba(212,180,104,.15);
+  border-color:var(--gold-bright);
+  color:#F5EDDC;
+}
+
+/* ── seam ornaments (diamond carved on each band seam) ───────────── */
+.zai-books,.auvi-selected,.recent-wrap{position:relative}
+.zai-books::before,.auvi-selected::before,.recent-wrap::before{
+  content:"◆";
+  position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+  font-size:.9rem;line-height:1;padding:0 12px;z-index:3;
+}
+.zai-books::before{background:var(--band-intro-b);color:var(--gold-bright)}
+.auvi-selected::before{background:var(--band-books-b);color:var(--gold-dim)}
+.recent-wrap::before{background:var(--band-selected-b);color:var(--gold-dim)}
+
+/* ── 02 · গ্রন্থাবলি — COOL MIST BAND ────────────────────────────── */
+.zai-books{
+  background:linear-gradient(180deg,var(--band-books-a),var(--band-books-b));
+  border-top:1px solid rgba(184,146,72,.4);
+}
+.zai-books-intro{color:var(--text-soft)}
+
+/* ── section label chips (consistent per-section identity) ───────── */
+.zai-heading small{
+  display:inline-flex;align-items:center;
+  background:var(--chip-bg);color:var(--chip-text);
+  border:1px solid var(--chip-border);
+  padding:6px 18px;border-radius:var(--radius-pill,999px);
+  font-family:var(--font-num,Oswald,sans-serif);
+  letter-spacing:.26em;
+  margin-right:14px;
+}
+.auvi-eyebrow,.recent-wrap .eyebrow{
+  background:var(--chip-bg);color:var(--chip-text);
+  border:1px solid var(--chip-border);
+  padding:6px 16px;border-radius:var(--radius-pill,999px);
+  margin-right:12px;
+}
+.auvi-eyebrow::before,.recent-wrap .eyebrow::before{display:none}
+
+/* ── 04 · লেখার ভুবন — WARM PARCHMENT BAND ──────────────────────── */
+.auvi-selected{
+  background:linear-gradient(180deg,var(--band-selected-a),var(--band-selected-b));
+  border-block:1px solid rgba(184,146,72,.38);
+}
+.auvi-section-head h2{
+  position:relative;display:inline-block;padding-bottom:12px;
+}
+.auvi-section-head h2::after{
+  content:"";position:absolute;left:0;bottom:0;width:84px;height:2px;
+  background:linear-gradient(90deg,var(--gold),rgba(184,146,72,0));
+}
+
+/* category cards: each gets its own always-visible accent bar */
+.auvi-writing-card::before{
+  left:0;right:0;top:0;bottom:auto;width:auto;height:4px;
+  transform:scaleX(1);transform-origin:left;opacity:1;
+}
+.auvi-writing-grid a:nth-child(1)::before{background:linear-gradient(90deg,var(--accent-fiction),rgba(42,122,126,0) 88%)}
+.auvi-writing-grid a:nth-child(2)::before{background:linear-gradient(90deg,var(--accent-essay),rgba(138,24,24,0) 88%)}
+.auvi-writing-grid a:nth-child(3)::before{background:linear-gradient(90deg,var(--accent-law),rgba(184,146,72,0) 88%)}
+.auvi-writing-grid a:nth-child(1) span{color:var(--accent-fiction)}
+.auvi-writing-grid a:nth-child(2) span{color:var(--accent-essay)}
+.auvi-writing-grid a:nth-child(3) span{color:var(--accent-law)}
+.auvi-writing-card:hover{border-color:rgba(184,146,72,.55)}
+
+/* ── সাম্প্রতিক লেখা — CREAM BAND ───────────────────────────────── */
+.recent-wrap{
+  background:var(--paper);
+  border-top:1px solid var(--hairline);
+}
+.recent-wrap h2{
+  position:relative;display:inline-block;padding-bottom:12px;
+}
+.recent-wrap h2::after{
+  content:"";position:absolute;left:0;bottom:0;width:84px;height:2px;
+  background:linear-gradient(90deg,var(--gold),rgba(184,146,72,0));
+}
+
+/* ── dark-mode contrast fixes ────────────────────────────────────── */
+html.dark .auvi-more a{
+  border-color:rgba(212,180,104,.6);
+  color:var(--gold-bright);
+}
+html.dark .auvi-more a:hover{
+  background:rgba(212,180,104,.16);
+  color:#F5EDDC;
+  box-shadow:none;
+}
+html.dark .zai-filter{
+  background:rgba(255,255,255,.05);
+  border-color:var(--hairline-2);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   v1.1 — STICKY HEADER + CHANDRADWIP "COMING SOON" PANEL
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── হেডার স্ক্রলেও স্থির থাকবে ─────────────────────────────────── */
+body.auvi-unified header.auvi-hd{position:sticky!important;top:0!important;z-index:950!important}
+body.auvi-unified header.auvi-hd.is-scrolled{box-shadow:0 12px 32px rgba(6,20,20,.35)!important}
+body.auvi-unified header.auvi-hd .zai-nav{position:relative!important;top:auto!important;z-index:auto!important;border-bottom:none!important}
+#main,#about,#books,#selected,#chandradwip,#contact{
+  scroll-margin-top:calc(var(--auvi-sticky-h,160px) + 16px);
+}
+
+/* ── চন্দ্রদ্বীপ প্যানেল: ইমেজ + নোট + ৩টি বাটন-কার্ড ───────────── */
+.zai-upcoming-book.cd-panel{padding:0;overflow:hidden}
+.zai-upcoming-book.cd-panel::before{display:none}
+.cd-scene{margin:0;position:relative}
+.cd-scene img{
+  display:block;width:100%;height:auto;
+  aspect-ratio:1440/609;object-fit:cover;
+}
+.cd-scene-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,26,26,.34),rgba(7,26,26,.02) 44%,rgba(6,22,22,.88) 100%);
+}
+.cd-scene-caption{
+  position:absolute;left:clamp(18px,4vw,46px);bottom:clamp(14px,2.6vw,26px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;
+}
+.cd-soon{
+  font-family:var(--font-num,Oswald,sans-serif);font-weight:500;
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold-bright);background:rgba(6,22,22,.55);
+  border:1px solid rgba(212,180,104,.55);
+  padding:6px 16px;border-radius:var(--radius-pill,999px);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.cd-title{
+  font-family:var(--font-bn-display,var(--font-bn));
+  font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.25;
+  color:#FAF4E8;text-shadow:0 2px 20px rgba(0,0,0,.5);
+}
+.cd-sub{font-family:var(--font-ui);font-size:.9rem;color:rgba(250,244,232,.86)}
+.cd-note{max-width:1060px;margin:0 auto;padding:clamp(22px,3vw,36px) clamp(18px,4vw,46px) 0}
+.cd-note-eyebrow{
+  display:block;font-family:var(--font-num,Oswald,sans-serif);
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-bright);margin-bottom:14px;
+}
+.cd-note p{margin:0 0 1.05em;color:rgba(250,244,232,.9);font-size:1rem;line-height:2.02;text-align:justify;text-justify:inter-word}
+.cd-note p:last-of-type{margin-bottom:0}
+.cd-links{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,1.8vw,20px);max-width:1060px;margin:0 auto;
+  padding:clamp(20px,2.8vw,32px) clamp(18px,4vw,46px) clamp(24px,3.2vw,36px);
+}
+.cd-card{
+  position:relative;display:flex;flex-direction:column;gap:5px;
+  padding:16px 46px 16px 20px;
+  border:1px solid rgba(212,180,104,.35);border-radius:12px;
+  background:rgba(255,255,255,.045);color:var(--cream);
+  transition:background var(--t-fast),border-color var(--t-fast),transform var(--t-base),box-shadow var(--t-base);
+}
+.cd-card b{font-family:var(--font-ui);font-weight:600;font-size:.98rem;line-height:1.5;color:#FAF4E8}
+.cd-card span{font-size:.84rem;line-height:1.7;color:rgba(250,244,232,.68)}
+.cd-card i{position:absolute;right:18px;top:16px;font-style:normal;font-size:1.05rem;color:var(--gold-bright);transition:transform var(--t-fast)}
+.cd-card:hover{background:rgba(212,180,104,.14);border-color:var(--gold-bright);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.cd-card:hover i{transform:translateX(5px)}
+@media (max-width:720px){
+  .cd-links{grid-template-columns:1fr}
+  .cd-card{padding:14px 44px 14px 16px}
+  .cd-scene img{aspect-ratio:3/2}
+}
