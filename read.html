@@ -872,9 +872,12 @@ function renderArticle(post, sibling, sb) {
   const seoDescription = (plainArticleText || 'মোস্তফা অভির প্রকাশিত লেখা।').slice(0, 155);
   // Published articles have a stable, crawlable static URL. Keep the
   // interactive reader URL for reading, but use the static page for SEO/social.
-  const safeStaticSlug = String(post.slug || slug || '').trim().replace(/[^a-zA-Z0-9._-]/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
-  const staticArticleUrl = new URL('./posts/' + safeStaticSlug + '.html', location.href);
-  const canonicalUrl = staticArticleUrl.toString();
+  const articleSlug = String(post.slug || slug || '').trim();
+  // Keep Unicode slugs intact. Slugs containing spaces use the database reader URL,
+  // because no matching static filename is guaranteed to exist.
+  const canonicalUrl = /\\s/.test(articleSlug)
+    ? new URL('./read.html?slug=' + encodeURIComponent(articleSlug), location.href).toString()
+    : new URL('./posts/' + encodeURIComponent(articleSlug) + '.html', location.href).toString();
   const setSeoMeta = (selector, attr, key, value) => {
     let node = document.head.querySelector(selector);
     if (!node) { node = document.createElement('meta'); node.setAttribute(attr, key); document.head.appendChild(node); }
