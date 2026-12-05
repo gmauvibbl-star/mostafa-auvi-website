@@ -1038,7 +1038,7 @@ async function renderReaderSideColumn(post, sb, isEn) {
         ? '<img src="' + esc(item.cover_image) + '" alt="">'
         : '<div class="reader-side-fallback">❦</div>';
 
-      const sideHref = './posts/' + encodeURIComponent(String(item.slug || '').replace(/[^a-zA-Z0-9._-]/g,'-')) + '.html' + (lang === 'en' ? '?lang=en' : '');
+      const sideHref = './read.html?slug=' + encodeURIComponent(String(item.slug || '')) + (lang === 'en' ? '&lang=en' : '');
       return '<a class="reader-side-card" href="' + sideHref + '">' +
         cover +
         '<span class="reader-side-copy">' +
