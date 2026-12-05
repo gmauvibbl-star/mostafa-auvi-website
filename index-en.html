@@ -87,15 +87,13 @@
 
 
 
-
-
-
 <script>(function(){try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Anek+Bangla:wght@500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
 <link rel="stylesheet" href="assets/css/site-unified.css?v=20261205">
+<link rel="stylesheet" href="assets/css/section-colors.css?v=1.1">
 </head>
 <body class="lang-en auvi-unified">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -115,6 +113,9 @@
 <li><a href="about-en.html">About</a></li>
 <li><a href="subscribe-en.html">Subscribe</a></li>
 </ul></nav>
+<nav class="zai-nav" aria-label="Section navigation">
+  <a href="#about">About</a><a href="#books">Books</a><a href="#selected">Selected Writings</a>
+</nav>
 </header>
 
 
@@ -138,10 +139,6 @@
 <!-- HERO BANNER -->
 <section id="single-english-hero" aria-label="Mostafa Auvi — Fiction Writer"><img src="assets/img/hero-banner.webp" fetchpriority="high" decoding="async" alt="Mostafa Auvi — Fiction Writer"><div class="auvi-hero-seal" aria-label="Mostafa Auvi · Fiction Writer"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="auvi-en-seal-path" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#auvi-en-seal-path">MOSTAFA AUVI · FICTION WRITER · MOSTAFA AUVI ·</textPath></text></svg><span>A</span></div></section>
 
-<!-- Editorial homepage sections -->
-<nav class="zai-nav" aria-label="Section navigation">
-  <a href="#about">About</a><a href="#books">Books</a><a href="#selected">Selected Writings</a>
-</nav>
 <section class="auvi-about-link" id="about">
   <div class="auvi-wrap">
     <p>Mostafa Auvi is a fiction writer and banker. Since 2016, he has been writing stories, novels and essays in Bengali.</p>
@@ -161,14 +158,27 @@
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of Bajpakhir Punorjonmo" loading="lazy"></div><h3 class="zai-book-title">Bajpakhir Punorjonmo</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2017</div></article>
       <article class="zai-book" data-category="nonfiction"><div class="zai-book-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian O Ekti Mamlar Itibritta" loading="lazy"></div><h3 class="zai-book-title">CS Khatian O Ekti Mamlar Itibritta</h3><div class="zai-book-kind">Law and land records</div><div class="zai-book-meta">2019</div></article>
       <article class="zai-book" data-category="story"><div class="zai-book-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="Cover of Beraler Quarantine" loading="lazy"></div><h3 class="zai-book-title">Beraler Quarantine</h3><div class="zai-book-kind">Story collection</div><div class="zai-book-meta">2022</div></article>
-      <article class="zai-book zai-upcoming-book" id="chandradwip" data-category="forthcoming" aria-label="Chandradwip">
-        <div class="zai-upcoming-layout">
-          <div class="zai-book-cover"><img src="assets/img/chandradwip-cover.svg" alt="Cover of the forthcoming novel Chandradwip" loading="lazy" decoding="async"></div>
-          <div class="zai-book-links" aria-label="Chandradwip articles">
-            <a class="zai-book-link-card" href="read.html?slug=chandradwip-writing&amp;lang=en">The Making of Chandradwip</a>
-            <a class="zai-book-link-card" href="read.html?slug=chandradwip-characters&amp;lang=en">The Characters of Chandradwip</a>
-            <a class="zai-book-link-card" href="read.html?slug=chandradwip-settlement&amp;lang=en">A Lost Settlement</a>
-          </div>
+      <article class="zai-book zai-upcoming-book cd-panel" id="chandradwip" data-category="forthcoming" aria-label="Chandradwip - forthcoming novel">
+        <figure class="cd-scene">
+          <img src="assets/img/chandradwip-landscape.svg" alt="The riverine world of Chandradwip - rivers, canals, water forest, a country boat, mud huts, farmers on a field ridge and open grassland" loading="lazy" decoding="async">
+          <div class="cd-scene-veil" aria-hidden="true"></div>
+          <figcaption class="cd-scene-caption">
+            <span class="cd-soon">Coming Soon</span>
+            <strong class="cd-title">Chandradwip</strong>
+            <span class="cd-sub">A Historical Novel &middot; The Settlement of Bighai &middot; 1880&ndash;1947</span>
+          </figcaption>
+        </figure>
+        <div class="cd-note">
+          <span class="cd-note-eyebrow">About the novel</span>
+          <p>Chandradwip is a historical novel spanning 1880 to 1947 &mdash; sixty-seven years of rural life in southern Bengal. At its centre lies Bighai, a riverine settlement where people arrive by water: some in search of new land, some pulled by old memories. One holds the oar of a boat, one a fishing net, another the weight of a household. Fishers, farmers, labourers, landholders and professionals &mdash; every livelihood and every dream is woven into this water-and-earth world. And its geography never stands still: rivers shift, chars emerge, wetlands fill in, canals dry up; land that vanishes under monsoon water reappears in the dry season as mud fields and grass meadows.</p>
+          <p>The novel grew out of a real loss &mdash; the Badamtola canal of the author&rsquo;s own village. Boats once moved along it; people gathered at its ghats; fish and goods travelled its water. Today the canal is gone &mdash; only a thin line survives on the old CS and RS survey maps (khatiyan). Imagining that drawn line back into a living, water-filled canal is where Chandradwip begins. The land erases its old shape, but the map refuses to forget it; without that past, the present cannot be fully understood either.</p>
+          <p>In the narrative, the migration of thirteen families takes the fictional form of a long history of settlement: thirteen boats came, one sank, twelve remained &mdash; thirteen households, thirteen kinds of people, thirteen kinds of memory, and one loss that never returns. Keramat Majhi leads the fleet; his daughter Manikjan, the novel&rsquo;s central character, grows up as Bighai changes around her &mdash; through its shifting life, the river&rsquo;s memory and the bonds between people. Hachondi, Montaj and Rukia Begum move through her world.</p>
+          <p>Against the backdrop of the zamindari system, agriculture, markets, river-borne trade and political change, the reader sees through Manikjan&rsquo;s eyes a changing homestead, new survey-map land, lost people and relationships that survive. And through the whole narrative Chandradwip returns to one question &mdash; is land merely soil, or does another time lie sleeping within it? Just as every village holds another village beneath it, every homestead keeps the memory of an older home under its floor.</p>
+        </div>
+        <div class="cd-links" aria-label="Chandradwip articles">
+          <a class="cd-card" href="read.html?slug=chandradwip-writing&amp;lang=en"><b>The Making of Chandradwip</b><span>Village, river, canal and the research behind the novel</span><i aria-hidden="true">&rarr;</i></a>
+          <a class="cd-card" href="read.html?slug=chandradwip-characters&amp;lang=en"><b>The Characters of Chandradwip</b><span>Manikjan, Hachondi and the people of Bighai</span><i aria-hidden="true">&rarr;</i></a>
+          <a class="cd-card" href="read.html?slug=chandradwip-settlement&amp;lang=en"><b>A Lost Settlement</b><span>The Badamtola canal and the line on the survey map</span><i aria-hidden="true">&rarr;</i></a>
         </div>
       </article>
     </div>
@@ -307,6 +317,18 @@ if ('serviceWorker' in navigator) {
       dropdowns.forEach(function (item) { item.open = false; });
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var hd=document.querySelector('.auvi-hd');
+  if(!hd) return;
+  function sync(){document.documentElement.style.setProperty('--auvi-sticky-h',Math.round(hd.getBoundingClientRect().height)+'px')}
+  sync(); window.addEventListener('resize',sync);
+  if('ResizeObserver' in window){ new ResizeObserver(sync).observe(hd); }
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>8){hd.classList.add('is-scrolled');}else{hd.classList.remove('is-scrolled');}
+  },{passive:true});
 })();
 </script>
 <script src="assets/js/theme.js?v=1.0" defer></script>
