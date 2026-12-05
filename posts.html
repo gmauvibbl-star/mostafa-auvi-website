@@ -537,7 +537,7 @@ function renderCards(rows){
       ?'<img class="card-cover" src="'+esc(p.cover_image)+'" alt="'+esc(p.title||'')+'" loading="lazy" width="400" height="225">'
       :'<div class="card-cover-fallback">❦</div>';
     const excerpt=excerptText(p);
-    const articleHref = p.slug === 'sarala-erendira-o-tar-bhoyongkori-dadima' ? './read.html?slug=' + encodeURIComponent(p.slug) : './posts/' + encodeURIComponent(p.slug) + '.html';
+    const articleHref = (p.slug === 'sarala-erendira-o-tar-bhoyongkori-dadima' || p.slug === 'বাংলার-কৃষক-ভূমি-ও-দুর্ভিক্ষের-ইতিহাস' || p.title === 'বাঙলার মাটি, দলিল ও ক্ষুধার ইতিহাস') ? './read.html?slug=' + encodeURIComponent(p.slug) : './posts/' + encodeURIComponent(p.slug) + '.html';
     return '<a class="card" href="'+esc(articleHref)+'">'+
       cover+
       '<div class="card-body">'+
