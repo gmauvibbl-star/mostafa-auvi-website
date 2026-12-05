@@ -262,3 +262,23 @@ body.lang-bn #single-english-hero{padding-bottom:clamp(20px,2.6vw,44px)!importan
 }
 .reader-count svg{width:17px;height:17px;flex:0 0 auto;stroke:var(--teal-deep,#0F3D3E)}
 .reader-count .reader-count-value{color:var(--teal-deep,#0F3D3E);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* English typography: EB Garamond throughout the English interface and content. */
+html[lang="en"] body,
+html[lang="en"] body :not(:lang(bn)):not(svg):not(svg *) {
+  font-family: "EB Garamond", Georgia, serif !important;
+}
+html[lang="en"] body {
+  font-size: 18px;
+}
+html[lang="en"] .a4-body.en,
+html[lang="en"] #articleBody.en {
+  font-size: 22px !important;
+  line-height: 1.82 !important;
+}
+html[lang="en"] .a4-body.en p,
+html[lang="en"] #articleBody.en p {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
