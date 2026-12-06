@@ -250,3 +250,14 @@ body.auvi-unified .zai-upcoming-book.cd-panel .cd-links{padding:clamp(16px,2.2vw
 @media (max-width:720px){
   .cd-scene img{aspect-ratio:3/2}
 }
+
+/* ------------------------------------------------------------------
+   SEO refinements (v1.2):
+   1. The hero name is now a real <h1> — reset UA margins so the
+      original visual design stays identical.
+   2. Book covers and titles link to the individual book pages.
+------------------------------------------------------------------ */
+.auvi-hero-bn .auvi-hero-bn-name{margin:0}
+.zai-book-cover-link{display:block;text-decoration:none}
+.zai-book-title a{color:inherit;text-decoration:none}
+.zai-book-title a:hover{text-decoration:underline}
