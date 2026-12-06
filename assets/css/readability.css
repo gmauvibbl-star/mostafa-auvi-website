@@ -1,0 +1,157 @@
+/* ============================================================
+   readability.css — পাঠ-স্বাচ্ছন্দ্য সংশোধনী (v1.0, ২০২৬-১২-০৭)
+   ------------------------------------------------------------
+   পুরোনো CSS ফাইল (theme-pro.css, site-unified.css ইত্যাদি) অক্ষত
+   রেখে সব পাঠ-স্বাচ্ছন্দ্য সংশোধনী এই একটি ওভাররাইড ফাইলে। theme.js
+   প্রতিটি পেজে এটি লোড করে (সব স্টাইলশিটের পরে), তাই একই সিলেক্টরের
+   নিয়ম এখানেই জেতে। পরবর্তী সংস্করণে মান বদলালে ?v= বাড়ান।
+   ============================================================ */
+.eyebrow,.auvi-eyebrow,.bio-eyebrow{font-size:.82rem}
+/* generic pill button */ .btn{font-size:1rem}
+/* ─────────────────────────────────────────────────────────────────    05 · SKIP LINK · BACK-TO-TOP · TOAST    ───────────────────────────────────────────────────────────────── */ .skip-link{font-size:1rem}
+.hdr .date{font-size:.9rem}
+.hdr .lang{font-size:.9rem}
+.hdr .menu>a,.hdr .menu summary{font-size:1rem}
+.dropdown-panel a{font-size:.95rem}
+.brand .tagline,.header .tagline{font-size:.9rem}
+/* about page utility bar */ .utility-bar{font-size:.9rem}
+.site-header .nav a,.header .nav a,nav.nav a,nav.nav ul li a{font-size:.92rem}
+.search-box input{font-size:.92rem}
+/* subscribe button (about) */ .subscribe-btn{font-size:.92rem}
+.zai-nav a{font-size:.95rem}
+.zai-heading small{font-size:.82rem}
+.zai-filter{font-size:.95rem}
+.zai-book-kind{font-size:.82rem}
+.zai-book-meta{font-size:.9rem}
+.zai-book-foot{font-size:.9rem}
+.auvi-writing-card span{font-size:.82rem}
+.auvi-writing-card p{font-size:1rem}
+.auvi-writing-card b{font-size:1rem}
+.recent-wrap .all{font-size:1rem}
+.lw-cat{font-size:.82rem}
+.lw-excerpt{font-size:.95rem}
+.lw-date{font-size:.9rem}
+.fbrand em{font-size:1rem}
+.fbar .contact{font-size:.95rem}
+.fbar .legal{font-size:.92rem}
+.footer-nav a{font-size:.95rem}
+.footer-copy{font-size:.9rem}
+/* about page footer strip */ .footer-strip{font-size:.92rem}
+.footer-strip .left .author{font-size:1rem}
+.author-login-btn{font-size:.92rem}
+.modal-sub{font-size:.95rem}
+.modal-status{font-size:.92rem}
+.form-group label{font-size:.92rem}
+#archiveLanguageSwitch a{font-size:.92rem}
+.essay-hub-label{font-size:.82rem}
+.hub-action{font-size:.82rem}
+.filter-pill{font-size:.92rem}
+.status-row{font-size:1rem}
+.archive-seo-intro p{font-size:1rem}
+.badge{font-size:.82rem}
+.card-excerpt{font-size:1rem}
+.card-meta{font-size:.9rem}
+.empty p{font-size:1rem}
+.book-cover-missing{font-size:.92rem}
+.book-info span{font-size:.9rem}
+.book-year{font-size:.92rem}
+.book-rokomari-link{font-size:.92rem}
+.hero-divider .diamond{font-size:.9rem}
+.photo-credit{font-size:.82rem}
+.sidebox p{font-size:.95rem}
+.sidebox li .desc{font-size:.82rem}
+.side-link-btn{font-size:1rem}
+.page>header .brand span{font-size:1rem}
+.page>header nav a{font-size:.95rem}
+.category{font-size:.82rem}
+.page .meta{font-size:1rem}
+.tags{font-size:.9rem}
+.auvi-side-heading{font-size:.82rem}
+.auvi-side-card .kicker{font-size:.82rem}
+.crumb{font-size:.82rem}
+.reader-grid .meta{font-size:1rem}
+.chandradwip-page-nav a{font-size:.9rem}
+.side-cat{font-size:.82rem}
+.side-title{font-size:.92rem}
+.side-date{font-size:.82rem}
+.comments-heading p{font-size:.9rem}
+.comment-form label{font-size:.92rem}
+.comment-form button{font-size:1rem}
+/* reader classic footer */ .footer,.reader-footer{font-size:.95rem}
+body.doc-page header .in>a:last-child{font-size:.92rem}
+body.doc-page .meta{font-size:.92rem}
+body.doc-page footer{font-size:.92rem}
+.back-link{font-size:1rem}
+.action-view .kicker{font-size:.82rem}
+.action-view label{font-size:1rem}
+.status{font-size:1rem}
+.footer-note{font-size:.92rem}
+.brand-tag{font-size:.9rem}
+.page-wrap > nav.nav .nav-links a{font-size:.95rem}
+.auvi-side-info .kicker{font-size:.82rem}
+.auvi-side-info .title{font-size:1rem}
+.auvi-side-info .side-date,.auvi-side-info .side-readers{font-size:.82rem}
+.auvi-hd-tag{font-size:.9rem}
+.auvi-hd-lang{font-size:.95rem}
+.auvi-hd-sub{font-size:1rem}
+/* ── read.html: "পাঠক:" ব্যাজ — আগে এর কোনো CSS ছিল না, ফলে চোখ-আইকন (SVG) পাতা জুড়ে বিশাল হয়ে যেত ──    এখন ব্যাজটি শিরোনাম ও তারিখ-লেখক লাইনের নিচে বসে ── */ .reader-count{font-size:.92rem}
+body.auvi-unified .read-layout .a4-cat-badge{font-size:.82rem}
+body.auvi-unified .read-layout .a4-meta{font-size:.92rem}
+.reader-tools-label{font-size:.82rem}
+.reader-tool-btn{font-size:.9rem}
+/* ── ৩) স্ট্যাটিক প্রকাশনা পেইজ: "পাঠকসংখ্যা" এখন শিরোনামের ঠিক নিচে পিল আকারে ── */ body.auvi-unified .reader-stats{font-size:.92rem}
+.cd-soon{font-size:.82rem}
+.cd-sub{font-size:1rem}
+.cd-note-eyebrow{font-size:.82rem}
+.cd-card span{font-size:.92rem}
+
+@media (max-width:600px){
+  .hub-card-content strong{font-size:1rem}
+}
+
+@media(max-width:860px){
+  .auvi-hd-nav a{font-size:1rem}
+}
+
+/* ── মূল পাঠের আরামদায়ক আকার: ২০px (বাংলা) / ১৯px (ইংরেজি) ── */
+body.auvi-unified .read-layout .a4-body,
+body.auvi-unified .article .body,
+body.auvi-unified .article-body{font-size:20px}
+html[lang="en"] body.auvi-unified .read-layout .a4-body,
+html[lang="en"] body.auvi-unified .article .body,
+html[lang="en"] body.auvi-unified .article-body{font-size:19px}
+
+/* ── বডির ভিত্তি: ডেস্কটপ ১৮px, ছোট স্ক্রিনে ১৭px ── */
+body{font-size:18px}
+@media (max-width:600px){body{font-size:17px}}
+
+/* ── WCAG AA কনট্রাস্ট: --gold-dim গাঢ় সোনালি (#8F6E2B → #7F6226; paper-এ ৪.৩৯:১ → ৫.৩:১) ── */
+:root{--gold-dim:#7F6226}
+
+/* ── অক্ষর-নিয়ন্ত্রণ বোতাম: বড় ট্যাপ-টার্গেট (৪২px) ── */
+.reader-tool-btn{
+  min-width:52px;min-height:42px;padding:8px 18px;border-radius:999px;
+  font-size:1rem;
+}
+.reader-tools-label{font-size:.85rem;font-weight:700;letter-spacing:.06em;color:#7F6226}
+
+/* ── পুরোনো আর্কাইভ (posts/index.html) মোবাইল নেভ ১২px → ১৪px ── */
+@media (max-width:600px){
+  nav,.nav,.topnav,.main-nav,.navbar{font-size:14px}
+}
+
+/* ── পুরো পেজের মাপ (জুম) নিয়ন্ত্রণ — হেডারের − / + ── */
+.auvi-zoom{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.auvi-zoom-btn{
+  width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;border:1px solid var(--hairline-2,#DCCB9E);background:var(--surface,#FFFDF6);
+  color:var(--text-soft,#4D4028);font-family:var(--font-ui,'Hind Siliguri',sans-serif);
+  font-size:1.05rem;font-weight:700;line-height:1;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,color .18s ease;
+}
+.auvi-zoom-btn:hover:not(:disabled){border-color:var(--gold,#B89248);color:var(--teal-deep,#0F3D3E)}
+.auvi-zoom-btn:active:not(:disabled){transform:scale(.95)}
+.auvi-zoom-btn:disabled{opacity:.35;cursor:not-allowed}
+@media (max-width:760px){.auvi-zoom{display:none}}
+html.dark .auvi-zoom-btn{border-color:var(--hairline,#284A44);background:rgba(227,198,122,.08);color:var(--cream,#F1E9D6)}
+html.dark .auvi-zoom-btn:hover:not(:disabled){border-color:var(--gold-bright,#E2C584);color:var(--gold-bright,#E2C584)}
