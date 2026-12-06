@@ -253,13 +253,122 @@ body.lang-bn #single-english-hero{padding-bottom:clamp(20px,2.6vw,44px)!importan
   }
 }
 
-/* ── read.html: "পাঠক:" ব্যাজ — আগে এর কোনো CSS ছিল না, ফলে চোখ-আইকন (SVG) পাতা জুড়ে বিশাল হয়ে যেত ── */
+/* ── read.html: "পাঠক:" ব্যাজ — আগে এর কোনো CSS ছিল না, ফলে চোখ-আইকন (SVG) পাতা জুড়ে বিশাল হয়ে যেত ──
+   এখন ব্যাজটি শিরোনাম ও তারিখ-লেখক লাইনের নিচে বসে ── */
 .reader-count{
   display:inline-flex;align-items:center;gap:.5em;width:fit-content;
-  margin:0 0 20px;padding:.45em 1.05em;
+  margin:16px 0 0;padding:.45em 1.05em;
   border:1px solid rgba(15,61,62,.24);border-radius:999px;background:rgba(15,61,62,.05);
   font-size:.85rem;font-weight:600;line-height:1.3;letter-spacing:.02em;color:#6B6050;
 }
 .reader-count svg{width:17px;height:17px;flex:0 0 auto;stroke:var(--teal-deep,#0F3D3E)}
 .reader-count .reader-count-value{color:var(--teal-deep,#0F3D3E);font-weight:800;font-variant-numeric:tabular-nums}
 
+/* ════════════════════════════════════════════════════════════════
+   সংশোধনী (২০২৬-১২-০৬):
+   ১) চন্দ্রদ্বীপ প্যানেল: নোট-লেখা ও তিনটি কার্ডও ছবির মতো দুপাশে টেনে
+      পুরো পৃষ্ঠাজুড়ে — উপরে-নিচে ধারের অমিল থাকবে না
+   ২) প্রকাশনার পাঠ: নান্দনিক ফন্টে ১৪px, কষ্টহীন লাইন-স্পেসিং, জাস্টিফাইড
+   ৩) "পাঠক:" ব্যাজ শিরোনামের নিচে (read.html ও স্ট্যাটিক পেইজ দুটোতেই)
+   ৪) অক্ষর বড়/ছোট করার বাটনের পরিপাটি রূপ (read.html + স্ট্যাটিক পেইজ)
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── ১) চন্দ্রদ্বীপ প্যানেল ফুল-উইডথ: .cd-note ও .cd-links-এর 1060px সীমা তুলে নেওয়া ──
+   ছবি যেমন প্যানেলের দুই ধার ছুঁয়ে আছে, লেখা ও তিনটি কার্ডও তেমনি দুপাশে টেনে
+   প্রায় ধার পর্যন্ত — শুধু অক্ষর যেন কানায় না না-চাপিয়ে পড়তে পারে বলে সরু
+   গাটার (clamp(14px,1.8vw,24px)) রাখা হয়েছে ── */
+body.auvi-unified .zai-upcoming-book.cd-panel .cd-note{
+  max-width:none!important;width:100%;
+  padding:clamp(20px,3vw,34px) clamp(14px,1.8vw,24px) 0!important;
+}
+body.auvi-unified .zai-upcoming-book.cd-panel .cd-links{
+  max-width:none!important;width:100%;
+  padding:clamp(20px,2.8vw,30px) clamp(14px,1.8vw,24px) clamp(24px,3.2vw,36px)!important;
+}
+
+/* ── ২) read.html: শিরোনাম-অংশের নান্দনিক রূপ ── */
+body.auvi-unified .read-layout .a4-title{margin:.05em 0 0}
+body.auvi-unified .read-layout .a4-cat-badge{
+  display:inline-block;width:fit-content;padding:.35em 1.05em;border-radius:999px;
+  background:rgba(143,110,43,.09);border:1px solid rgba(143,110,43,.35);
+  font-family:var(--font-ui,'Hind Siliguri',sans-serif);font-size:.78rem;font-weight:600;
+  letter-spacing:.05em;color:#8F6E2B;margin-bottom:12px;
+}
+body.auvi-unified .read-layout .a4-meta-row{margin:8px 0 0}
+body.auvi-unified .read-layout .a4-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;
+  font-family:var(--font-ui,'Hind Siliguri',sans-serif);font-size:.85rem;color:#6B6050;
+}
+body.auvi-unified .read-layout .a4-meta .meta-sep{color:#B89248}
+body.auvi-unified .read-layout .a4-divider{border:0;border-top:1px solid rgba(143,110,43,.3);margin:16px 0 26px}
+
+/* ── ২) প্রকাশনার মূল পাঠ: ১৪px · উচ্চ লাইন-স্পেসিং · জাস্টিফাইড — কষ্টহীন পাঠ ── */
+body.auvi-unified .read-layout .a4-body{
+  font-family:var(--font-bn,'Noto Serif Bengali',serif);
+  font-size:14px;line-height:2.1;text-align:justify;text-justify:inter-word;
+  color:var(--text-soft,#3E3628);
+}
+body.auvi-unified .read-layout .a4-body.en{font-family:var(--font-en,'EB Garamond',Georgia,serif);letter-spacing:.01em}
+body.auvi-unified .read-layout .a4-body p{margin:0 0 1.15em}
+body.auvi-unified .read-layout .a4-body img{max-width:100%;height:auto;border-radius:8px}
+body.auvi-unified .read-layout .a4-body blockquote{
+  margin:1.4em 0;padding:.9em 1.4em;border-left:3px solid #B89248;
+  background:rgba(143,110,43,.06);border-radius:0 10px 10px 0;
+}
+/* স্ট্যাটিক প্রকাশনা পেইজ (posts/*.html) — একই পাঠ-রুচি */
+body.auvi-unified .article .body,body.auvi-unified .article-body{
+  font-family:var(--font-bn,'Noto Serif Bengali',serif);
+  font-size:14px;line-height:2.1;
+}
+
+/* ── ৩) পাঠের নিয়ন্ত্রণ (A− / A+) — read.html ও স্ট্যাটিক প্রকাশনা পেইজ দুটোতেই;
+      আগে JS দিয়ে বাটন তৈরি হলেও এর কোনো CSS ছিল না ── */
+.reader-tools{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:fit-content;max-width:100%;
+  margin:0 0 22px;padding:9px 14px;
+  border:1px solid rgba(15,61,62,.18);border-radius:14px;background:rgba(15,61,62,.045);
+  font-family:var(--font-ui,'Hind Siliguri',sans-serif);
+}
+.reader-tools-label{font-size:.76rem;font-weight:700;letter-spacing:.06em;color:#8F6E2B}
+.reader-tool-btn{
+  min-width:46px;padding:6px 15px;border-radius:999px;
+  border:1px solid rgba(15,61,62,.3);background:#FFFDF6;color:#0F3D3E;
+  font-family:var(--font-ui,'Hind Siliguri',sans-serif);font-size:.82rem;font-weight:700;line-height:1.3;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.reader-tool-btn:hover:not(:disabled){background:rgba(15,61,62,.08);border-color:#0F3D3E}
+.reader-tool-btn:active:not(:disabled){transform:scale(.96)}
+.reader-tool-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ── পাঠের অগ্রগতি-বার (উপরের ধারে সরু সোনালি রেখা) ── */
+.reader-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1400;pointer-events:none}
+.reader-progress-bar{display:block;height:100%;width:0;background:linear-gradient(90deg,#0F3D3E,#B89248 70%,#E3C67A)}
+
+/* ── মনোযোগ মোড: পাশের কলাম ও ফেরার বার লুকিয়ে শুধু লেখা ── */
+body.reader-focus-mode .read-layout{grid-template-columns:minmax(0,1fr)!important}
+body.reader-focus-mode .reader-side-column,
+body.reader-focus-mode .back-bar,
+body.reader-focus-mode #bottomBackBar{display:none!important}
+
+/* ── ৩) স্ট্যাটিক প্রকাশনা পেইজ: "পাঠকসংখ্যা" এখন শিরোনামের ঠিক নিচে পিল আকারে ── */
+body.auvi-unified .reader-stats{
+  display:block;width:fit-content;max-width:100%;
+  margin:0 0 18px;padding:.5em 1.15em;
+  border:1px solid rgba(15,61,62,.24);border-radius:999px;background:rgba(15,61,62,.05);
+  font-family:var(--font-ui,'Hind Siliguri',sans-serif);font-size:.85rem;line-height:1.5;color:#6B6050;
+}
+body.auvi-unified .reader-stats a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45em;color:inherit;text-decoration:none!important;border:0!important}
+body.auvi-unified .reader-stats .reader-stats-label{color:#8F6E2B;font-weight:700}
+body.auvi-unified .reader-stats strong{color:#0F3D3E;font-weight:800;font-variant-numeric:tabular-nums}
+body.auvi-unified .reader-stats .reader-stats-sep,body.auvi-unified .reader-stats .reader-stats-arrow{color:#B89248}
+
+/* ── ডার্ক মোডের রঙ-মিল ── */
+html.dark .reader-count{border-color:rgba(227,198,122,.3);background:rgba(227,198,122,.08);color:#c9bfa8}
+html.dark .reader-count svg,html.dark .reader-count .reader-count-value{color:#E3C67A;stroke:#E3C67A}
+html.dark .reader-tools{border-color:rgba(227,198,122,.28);background:rgba(227,198,122,.07)}
+html.dark .reader-tool-btn{border-color:rgba(227,198,122,.4);background:transparent;color:#E3C67A}
+html.dark .reader-tool-btn:hover:not(:disabled){background:rgba(227,198,122,.14);border-color:#E3C67A}
+html.dark body.auvi-unified .reader-stats{border-color:rgba(227,198,122,.3);background:rgba(227,198,122,.08);color:#c9bfa8}
+html.dark body.auvi-unified .reader-stats strong{color:#E3C67A}
+html.dark body.auvi-unified .read-layout .a4-meta{color:#c9bfa8}
+html.dark body.auvi-unified .read-layout .a4-cat-badge{background:rgba(227,198,122,.1);color:#E3C67A;border-color:rgba(227,198,122,.4)}
