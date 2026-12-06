@@ -264,14 +264,14 @@ body.lang-bn #single-english-hero{padding-bottom:clamp(20px,2.6vw,44px)!importan
 .reader-count svg{width:17px;height:17px;flex:0 0 auto;stroke:var(--teal-deep,#0F3D3E)}
 .reader-count .reader-count-value{color:var(--teal-deep,#0F3D3E);font-weight:800;font-variant-numeric:tabular-nums}
 
-/* ════════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════════
    সংশোধনী (২০২৬-১২-০৬):
    ১) চন্দ্রদ্বীপ প্যানেল: নোট-লেখা ও তিনটি কার্ডও ছবির মতো দুপাশে টেনে
       পুরো পৃষ্ঠাজুড়ে — উপরে-নিচে ধারের অমিল থাকবে না
    ২) প্রকাশনার পাঠ: নান্দনিক ফন্টে ১৪px, কষ্টহীন লাইন-স্পেসিং, জাস্টিফাইড
    ৩) "পাঠক:" ব্যাজ শিরোনামের নিচে (read.html ও স্ট্যাটিক পেইজ দুটোতেই)
    ৪) অক্ষর বড়/ছোট করার বাটনের পরিপাটি রূপ (read.html + স্ট্যাটিক পেইজ)
-   ════════════════════════════════════════════════════════════════ */
+   ══════════════════════════════════════════════════════════════════ */
 
 /* ── ১) চন্দ্রদ্বীপ প্যানেল ফুল-উইডথ: .cd-note ও .cd-links-এর 1060px সীমা তুলে নেওয়া ──
    ছবি যেমন প্যানেলের দুই ধার ছুঁয়ে আছে, লেখা ও তিনটি কার্ডও তেমনি দুপাশে টেনে
@@ -372,3 +372,8 @@ html.dark body.auvi-unified .reader-stats{border-color:rgba(227,198,122,.3);back
 html.dark body.auvi-unified .reader-stats strong{color:#E3C67A}
 html.dark body.auvi-unified .read-layout .a4-meta{color:#c9bfa8}
 html.dark body.auvi-unified .read-layout .a4-cat-badge{background:rgba(227,198,122,.1);color:#E3C67A;border-color:rgba(227,198,122,.4)}
+
+/* Book links on About pages: keep typography identical, only add affordance. */
+.book-info a{color:inherit;text-decoration:none}
+.book-info a:hover{text-decoration:underline}
+.book-cover-frame a{display:block}
