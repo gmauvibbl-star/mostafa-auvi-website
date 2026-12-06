@@ -194,7 +194,6 @@
     var sections = links
       .map(function (a) { return document.getElementById((a.getAttribute("href") || "").slice(1)); })
       .filter(Boolean);
-    if (!sections.length) return;
 
     var current = null;
     function update() {
@@ -220,4 +219,140 @@
     }, { passive: true });
     update();
   }
+})();
+
+/* ============================================================
+ *  read.html পাঠ-সংশোধনী (v1.1)
+ * ------------------------------------------------------------
+ *  শুধু /read.html-এ চলে। read.html-এর ইনলাইন স্ক্রিপ্ট "পাঠক:" ব্যাজটি
+ *  শিরোনামের উপরে এঁকে দেয় এবং অক্ষরের ভিত্তি-আকার পুরোনো ১৯px-এ রাখে।
+ *  রেন্ডার হওয়ার সাথে সাথেই এই মডিউল:
+ *    • #readerCount ব্যাজটি শিরোনাম ও তারিখ-লেখক লাইনের নিচে বসায়
+ *      (না থাকলে তৈরি করে — fallback পাথ ঢাকা পড়ে না)
+ *    • .reader-tools বারটি ১৪px-ভিত্তিক নিজের সংস্করণ দিয়ে বদলায়;
+ *      স্ট্যাটিক প্রকাশনা পেইজের সঙ্গে একই localStorage কী শেয়ার করে,
+ *      তাই অক্ষরের পছন্দ সব প্রকাশনা পেইজে একসঙ্গে মনে থাকে
+ *  MutationObserver rAF-থ্রটল করা — পেইন্টের আগেই বসে যায়, ঝলক নেই।
+ * ============================================================ */
+(function () {
+  "use strict";
+  if (!/\/read\.html$/.test(location.pathname)) return;
+
+  var SVG_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+  function placeBadge(header) {
+    if (!header) return;
+    var badge = document.getElementById("readerCount");
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.className = "reader-count";
+      badge.id = "readerCount";
+      badge.setAttribute("aria-live", "polite");
+      badge.innerHTML = SVG_EYE + '<span>পাঠক:</span><strong class="reader-count-value">—</strong>';
+    } else {
+      badge.classList.remove("reader-count-top");
+    }
+    if (!header.contains(badge)) {
+      var d0 = header.querySelector(".a4-divider");
+      if (d0) d0.parentNode.insertBefore(badge, d0);
+      else header.appendChild(badge);
+      return;
+    }
+    var divider = header.querySelector(".a4-divider");
+    if (divider && badge.nextElementSibling === divider) return; /* ঠিক জায়গাতেই আছে */
+    if (divider) divider.parentNode.insertBefore(badge, divider);
+    else header.appendChild(badge);
+  }
+
+  function isEnglishPage() {
+    return (document.documentElement.lang || "bn") === "en";
+  }
+
+  function ensureTools() {
+    var page = document.querySelector(".a4-page");
+    var body = document.getElementById("articleBody");
+    if (!page || !body) return;
+    var old = page.querySelector(".reader-tools");
+    if (old && old.getAttribute("data-auvi-tools") === "1") return; /* আমাদের বারই আছে */
+
+    var isEn = isEnglishPage();
+    var bar = document.createElement("div");
+    bar.className = "reader-tools";
+    bar.setAttribute("data-auvi-tools", "1");
+    bar.setAttribute("aria-label", isEn ? "Reading controls" : "পাঠের নিয়ন্ত্রণ");
+    bar.innerHTML =
+      '<span class="reader-tools-label">' + (isEn ? "Text size" : "অক্ষরের আকার") + '</span>' +
+      '<button type="button" class="reader-tool-btn" data-reader-action="smaller" aria-label="' + (isEn ? "Decrease text size" : "অক্ষর ছোট করুন") + '">A−</button>' +
+      '<button type="button" class="reader-tool-btn" data-reader-action="larger" aria-label="' + (isEn ? "Increase text size" : "অক্ষর বড় করুন") + '">A+</button>' +
+      '<button type="button" class="reader-tool-btn" data-reader-action="reset">' + (isEn ? "Reset" : "স্বাভাবিক") + '</button>' +
+      '<button type="button" class="reader-tool-btn" data-reader-action="focus" aria-pressed="false">' + (isEn ? "Focus mode" : "মনোযোগ দিয়ে পড়ুন") + '</button>';
+
+    if (old) old.parentNode.replaceChild(bar, old);
+    else {
+      var header = page.querySelector(".a4-header");
+      if (header) header.insertAdjacentElement("afterend", bar);
+      else page.insertBefore(bar, body);
+    }
+
+    var min = .9, max = 1.7, step = .1, base = 14;
+    var storageKey = "auvi-reader-font-scale-" + (isEn ? "en" : "bn");
+    var scale = 1;
+    try {
+      var s = parseFloat(localStorage.getItem(storageKey) || "");
+      if (Number.isFinite(s)) scale = Math.min(max, Math.max(min, s));
+    } catch (e) {}
+
+    function apply() {
+      body.style.fontSize = (base * scale).toFixed(1) + "px";
+      bar.querySelector('[data-reader-action="smaller"]').disabled = scale <= min;
+      bar.querySelector('[data-reader-action="larger"]').disabled = scale >= max;
+      try { localStorage.setItem(storageKey, scale.toFixed(2)); } catch (e) {}
+    }
+
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-reader-action]");
+      if (!b) return;
+      var a = b.getAttribute("data-reader-action");
+      if (a === "smaller") scale = Math.max(min, +(scale - step).toFixed(2));
+      else if (a === "larger") scale = Math.min(max, +(scale + step).toFixed(2));
+      else if (a === "reset") scale = 1;
+      else if (a === "focus") {
+        var active = document.body.classList.toggle("reader-focus-mode");
+        b.setAttribute("aria-pressed", String(active));
+        b.textContent = active ? (isEn ? "Exit focus mode" : "স্বাভাবিক ভিউ") : (isEn ? "Focus mode" : "মনোযোগ দিয়ে পড়ুন");
+        return;
+      }
+      apply();
+    });
+    apply();
+  }
+
+  function sync() {
+    placeBadge(document.querySelector(".a4-page .a4-header"));
+    ensureTools();
+  }
+
+  var frame = null;
+  function queue() {
+    if (frame) return;
+    frame = requestAnimationFrame(function () { frame = null; sync(); });
+  }
+
+  function start() {
+    var target = document.getElementById("article") || document.body;
+    if ("MutationObserver" in window) {
+      new MutationObserver(queue).observe(target, { childList: true, subtree: true });
+    }
+    sync();
+    /* দেরিতে রেন্ডার (Supabase ফেচ)-এর জন্য একটি নিরাপদ পোল পর্যন্ত চেক */
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries += 1;
+      sync();
+      if (tries >= 20 || document.querySelector('.reader-tools[data-auvi-tools="1"]')) clearInterval(poll);
+    }, 500);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
