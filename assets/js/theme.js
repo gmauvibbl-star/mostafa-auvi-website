@@ -194,6 +194,7 @@
     var sections = links
       .map(function (a) { return document.getElementById((a.getAttribute("href") || "").slice(1)); })
       .filter(Boolean);
+    if (!sections.length) return;
 
     var current = null;
     function update() {
