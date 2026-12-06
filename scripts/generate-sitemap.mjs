@@ -17,7 +17,12 @@ function dateOnly(value) {
   return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
 }
 function safeSlug(value) {
-  const slug = String(value || "").trim().replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+  // Keep Unicode letters/numbers (Bengali slugs) exactly like
+  // scripts/generate-static-articles.mjs so sitemap URLs always match
+  // the generated static filenames.
+  const slug = String(value || "").trim().normalize("NFC")
+    .replace(/[^\p{L}\p{N}\p{M}._-]/gu, "-").replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
   if (!slug) throw new Error(`Cannot generate a sitemap URL from slug: ${value}`);
   return slug;
 }
@@ -58,6 +63,13 @@ async function fetchPublishedPosts() {
 }
 
 function buildSitemap(posts) {
+  // Static pages: Bengali/English pairs keep reciprocal hreflang alternates.
+  const SITE_PAIRS = [
+    { bn: SITE + "/", en: SITE + "/index-en.html" },
+    { bn: SITE + "/about.html", en: SITE + "/about-en.html" },
+    { bn: SITE + "/privacy.html", en: SITE + "/privacy-en.html" },
+    { bn: SITE + "/subscribe.html", en: SITE + "/subscribe-en.html" }
+  ];
   const staticUrls = [
     SITE + "/",
     SITE + "/index-en.html",
@@ -66,9 +78,19 @@ function buildSitemap(posts) {
     SITE + "/about-en.html",
     SITE + "/privacy.html",
     SITE + "/privacy-en.html",
-    SITE + "/posts/"
+    SITE + "/subscribe.html",
+    SITE + "/subscribe-en.html",
+    SITE + "/posts/",
+    // Individual book pages (Book SEO).
+    SITE + "/books/bajpakhir-punorjonmo.html",
+    SITE + "/books/cs-khotiyan-o-ekti-mamlar-itibrityo.html",
+    SITE + "/books/beraler-quarantine.html"
   ];
-  const staticEntries = staticUrls.map(loc => ({ loc }));
+  const pairByLoc = new Map();
+  for (const pair of SITE_PAIRS) {
+    pairByLoc.set(pair.bn, pair); pairByLoc.set(pair.en, pair);
+  }
+  const staticEntries = staticUrls.map(loc => ({ loc, pair: pairByLoc.get(loc) }));
   const articleEntries = posts.map(post => ({
     loc: articleUrl(post),
     lastmod: dateOnly(post.updated_at || post.published_at),
@@ -104,11 +126,14 @@ function buildSitemap(posts) {
   });
 
   const body = unique.map(entry => {
-    const lines = ["  <url>", `    <loc>${xmlEscape(entry.loc)}</loc>`];
+    // Percent-encode non-ASCII (e.g. Bengali filenames) for sitemap <loc> per spec.
+    const encodedLoc = encodeURI(entry.loc);
+    const lines = ["  <url>", `    <loc>${xmlEscape(encodedLoc)}</loc>`];
     if (entry.lastmod) lines.push(`    <lastmod>${entry.lastmod}</lastmod>`);
-    if (entry.alternates) {
-      lines.push(`    <xhtml:link rel="alternate" hreflang="bn" href="${xmlEscape(entry.alternates.bn)}" />`);
-      lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${xmlEscape(entry.alternates.en)}" />`);
+    const pair = entry.pair || entry.alternates;
+    if (pair && pair.bn && pair.en) {
+      lines.push(`    <xhtml:link rel="alternate" hreflang="bn" href="${xmlEscape(encodeURI(pair.bn))}" />`);
+      lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${xmlEscape(encodeURI(pair.en))}" />`);
     }
     lines.push("  </url>");
     return lines.join("\n");
@@ -126,4 +151,4 @@ if (posts.length === 0) {
 }
 const xml = buildSitemap(posts);
 await import("node:fs/promises").then(fs => fs.writeFile("sitemap.xml", xml, "utf8"));
-console.log(`Generated sitemap.xml with ${7 + 3 + posts.length} URLs (${posts.length} published bilingual post records).`);
+console.log(`Generated sitemap.xml: ${13} static URLs, 3 Chandradwip articles, ${posts.length} published bilingual post records.`);

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /dashboard.html
+Disallow: /supabase/
 
 Sitemap: https://gmauvibbl-star.github.io/mostafa-auvi-website/sitemap.xml
