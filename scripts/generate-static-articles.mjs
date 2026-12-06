@@ -29,7 +29,7 @@ function dateOnly(value) {
   return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
 }
 function safeSlug(value) {
-  const slug = String(value || "").trim().normalize("NFC").replace(/[^\p{L}\p{N}._-]/gu, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+  const slug = String(value || "").trim().normalize("NFC").replace(/[^\p{L}\p{N}\p{M}._-]/gu, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
   if (!slug) throw new Error(`Cannot generate a static filename from slug: ${value}`);
   return slug;
 }
@@ -41,16 +41,31 @@ function langOf(post) {
 }
 function bodyHtml(post) {
   const body = String(post.body || "").trim();
-  if (!body) return "<p>এই লেখার পূর্ণ পাঠ এখনো প্রকাশিত হয়নি।</p>";
+  if (!body) return "<p>এই লেখার পূর্ণ পাঠ এখনো প্রকাশিত হয়নি।</p>";
   if (!/<\/?[a-z][\s\S]*>/i.test(body)) {
     return body.split(/\n\s*\n/).map(p => `<p>${esc(p).replaceAll("\n", "<br>")}</p>`).join("");
   }
   // Match the live reader's basic sanitization before publishing stored rich text.
-  return body
+  let html = body
     .replace(/<\s*(script|style|object|embed|form|input|button|textarea|select)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
     .replace(/<\s*(input|embed|br|hr)\b[^>]*\/?\s*>/gi, "")
     .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/\s+(href|src|xlink:href)\s*=\s*(["'])\s*javascript:[\s\S]*?\2/gi, "");
+  // SEO: the page already has exactly one <h1> (the article title). Demote any
+  // <h1> inside the stored body to <h2> so the document keeps a single H1.
+  html = html
+    .replace(/<h1(\s|>)/gi, "<h2$1").replace(/<\/h1>/gi, "</h2>");
+  // Static pages live one directory deep (posts/): rewrite root-relative asset
+  // paths from the stored rich text so article images do not 404.
+  html = html
+    .replace(/\bsrc=(["'])assets\//g, "src=$1../assets/")
+    .replace(/\bhref=(["'])assets\//g, "href=$1../assets/");
+  // Give every body image an accessible alt attribute (empty alt = decorative).
+  html = html.replace(/<img\b([^>]*)>/gi, (m, attrs) => {
+    const withAlt = /\balt\s*=/.test(attrs) ? attrs : `${attrs} alt=""`;
+    return `<img${withAlt}>`;
+  });
+  return html;
 }
 async function fetchPosts() {
   const rows = [];
@@ -75,6 +90,9 @@ async function fetchPosts() {
 function render(post, alternates, allPosts = []) {
   const lang = langOf(post);
   const title = String(post.title || "Mostafa Auvi");
+  // Keep page titles within ~65 characters: the " | Mostafa Auvi" suffix is
+  // only added when the article title is short enough.
+  const pageTitle = title.length <= 52 ? `${title} | Mostafa Auvi` : title;
   const description = text(post.meta_description || post.excerpt || post.subtitle || post.body).slice(0, 155) || "Mostafa Auvi-এর প্রকাশিত লেখা।";
   const url = articleUrl(post);
   const tags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
@@ -91,7 +109,9 @@ function render(post, alternates, allPosts = []) {
     const href = `./${safeSlug(item.slug)}.html`;
     const label = text(item.title || "Mostafa Auvi");
     const cat = text(item.category || (item.language === "en" ? "Writing" : "লেখা"));
-    const img = item.cover_image || item.cover_image_url || "";
+    // Sidebar thumbs live in ../assets/ on these static pages.
+    const img = String(item.cover_image || item.cover_image_url || "")
+      .replace(/^assets\//, "../assets/");
     const media = img ? `<img class="auvi-side-thumb" src="${esc(img)}" alt="" loading="lazy">` : '<div class="auvi-side-thumb auvi-side-placeholder">গ</div>';
     return `<a class="auvi-side-card" href="${esc(href)}">${media}<span class="auvi-side-info"><span class="kicker">${esc(cat)}</span><span class="title">${esc(label)}</span></span><span class="arrow">›</span></a>`;
   }).join("");
@@ -102,7 +122,7 @@ function render(post, alternates, allPosts = []) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} | Mostafa Auvi</title>
+<title>${esc(pageTitle)}</title>
 <meta name="author" content="Mostafa Auvi (মোস্তফা অভি)">
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -112,12 +132,13 @@ ${alternateEn ? `<link rel="alternate" hreflang="en" href="${esc(alternateEn)}">
 ${alternateBn && alternateEn ? `<link rel="alternate" hreflang="x-default" href="${esc(alternateBn)}">` : ""}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mostafa Auvi">
+<meta property="og:image" content="${esc(cover || SITE + "/og-image.jpg")}">
+<meta property="og:image:alt" content="${esc(title)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:locale" content="${isBn ? "bn_BD" : "en_US"}">
-${cover ? `<meta property="og:image" content="${esc(cover)}">` : ""}
-<meta name="twitter:card" content="${cover ? "summary_large_image" : "summary"}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 ${cover ? `<meta name="twitter:image" content="${esc(cover)}">` : ""}
@@ -178,7 +199,7 @@ ${tags.length ? `<div class="tags">${tags.map(tag => `<span>${esc(tag)}</span>`)
 ${cover ? `<img class="cover" src="${esc(cover)}" alt="${esc(title)}" loading="eager">` : ""}
 <article class="article-body">${bodyHtml(post)}</article>
 
-<div class="back"><a href="../posts.html">← ${isBn ? "প্রকাশিত লেখায় ফিরুন" : "Back to published writing"}</a></div>
+<div class="back"><a href="../posts.html">← ${isBn ? "প্রকাশিত লেখায় ফিরুন" : "Back to published writing"}</a></div>
 </main>
 <aside class="auvi-reader-sidebar"><div class="auvi-side-heading"><span>আরও পড়ুন</span></div><div class="auvi-side-list">${sidebarHtml}</div></aside>
 </div>
