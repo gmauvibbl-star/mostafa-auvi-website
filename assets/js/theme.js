@@ -1,7 +1,9 @@
 /* ============================================================
- *  theme.js — Auvi Theme Pro  ·  v1.0 (2026-12)
+ *  theme.js — Auvi Theme Pro  ·  v1.1 (2026-12)
  *  ------------------------------------------------------------
  *  Progressive enhancement for the redesigned site:
+ *    0. Readability override stylesheet (readability.css) — loaded
+ *       last on every page so font-size fixes win the cascade.
  *    1. Dark ("night reading") mode — persisted, respects OS
  *       preference, applied before paint via an inline snippet.
  *    2. Theme toggle button — binds to #themeToggle if present,
@@ -9,10 +11,39 @@
  *    3. Sticky header shadow on scroll.
  *    4. Scroll-reveal animations (IntersectionObserver).
  *    5. Scrollspy for the home section nav (.zai-nav).
+ *    6. Unified text-size toolbar (A−/A+) for reading pages +
+ *       sitewide page-zoom control in the header.
  *  Does NOT touch auth.js / main.js behaviour; safe on every page.
  * ============================================================ */
 (function () {
   "use strict";
+
+  /* ---------- 0. পাঠ-স্বাচ্ছন্দ্য সংশোধনী (readability.css) ----------
+     সব পেজে, সব স্টাইলশিটের পরে লোড হয় — পুরোনো CSS ফাইল অক্ষত রেখেই
+     অক্ষরের আরামদায়ক আকার, AA কনট্রাস্ট ও জুম-নিয়ন্ত্রণের স্টাইল প্রয়োগ করে। */
+  try {
+    var scriptEl = document.currentScript;
+    var cssBase = scriptEl && scriptEl.src
+      ? scriptEl.src.replace(/js\/theme\.js(?:\?.*)?$/, "css/readability.css?v=1.0")
+      : null;
+    if (cssBase && !document.getElementById("auviReadability")) {
+      var fix = document.createElement("link");
+      fix.id = "auviReadability";
+      fix.rel = "stylesheet";
+      fix.href = cssBase;
+      /* CSS আসার পরে পাঠ-মাপ আবার প্রয়োগ করতে হয় — নইলে আগের ভিত্তি (১৪px)
+         দিয়ে হিসাব করা inline মাপ আটকে থাকে */
+      fix.addEventListener("load", function () {
+        try {
+          var el = document.getElementById("articleBody") ||
+                   document.querySelector(".article .body") ||
+                   document.querySelector(".article-body");
+          if (el) { delete el.dataset.auviApplied; el.style.fontSize = ""; if (window.__auviSyncText) window.__auviSyncText(); }
+        } catch (e2) {}
+      });
+      document.head.appendChild(fix);
+    }
+  } catch (e) {}
 
   var STORAGE_KEY = "auvi-theme";
   var docEl = document.documentElement;
@@ -189,7 +220,9 @@
   function initScrollSpy() {
     var nav = document.querySelector(".zai-nav");
     if (!nav) return;
-    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var links = Array.prototype.filter.call(nav.querySelectorAll("a"), function (a) {
+      return (a.getAttribute("href") || "").charAt(0) === "#";
+    });
     if (!links.length) return;
     var sections = links
       .map(function (a) { return document.getElementById((a.getAttribute("href") || "").slice(1)); })
@@ -223,114 +256,139 @@
 })();
 
 /* ============================================================
- *  read.html পাঠ-সংশোধনী (v1.1)
+ *  অক্ষরের আকার (text size) — একক বাস্তবায়ন v2.0
  * ------------------------------------------------------------
- *  শুধু /read.html-এ চলে। read.html-এর ইনলাইন স্ক্রিপ্ট "পাঠক:" ব্যাজটি
- *  শিরোনামের উপরে এঁকে দেয় এবং অক্ষরের ভিত্তি-আকার পুরোনো ১৯px-এ রাখে।
- *  রেন্ডার হওয়ার সাথে সাথেই এই মডিউল:
- *    • #readerCount ব্যাজটি শিরোনাম ও তারিখ-লেখক লাইনের নিচে বসায়
- *      (না থাকলে তৈরি করে — fallback পাথ ঢাকা পড়ে না)
- *    • .reader-tools বারটি ১৪px-ভিত্তিক নিজের সংস্করণ দিয়ে বদলায়;
- *      স্ট্যাটিক প্রকাশনা পেইজের সঙ্গে একই localStorage কী শেয়ার করে,
- *      তাই অক্ষরের পছন্দ সব প্রকাশনা পেইজে একসঙ্গে মনে থাকে
- *  MutationObserver rAF-থ্রটল করা — পেইন্টের আগেই বসে যায়, ঝলক নেই।
+ *  আগে একই ফিচারের ৩টি প্রতিযোগী বাস্তবায়ন ছিল — read.html-এর ইনলাইন
+ *  স্ক্রিপ্ট (ভিত্তি ১৯px), theme.js-এর পুরোনো read-module (ভিত্তি ১৪px,
+ *  যেটি read.html-এর টুলবার বদলে নিজেরটি বসিয়ে লেখা ছোট করে দিত) এবং
+ *  reader-comments.js (ভিত্তি ১৪px)। এখন শুধু এই মডিউলই টুলবার আঁকে ও
+ *  মাপ প্রয়োগ করে:
+ *    • read.html (.a4-page) ও স্ট্যাটিক প্রকাশনা পেইজ (posts/*.html) দুটোতেই চলে
+ *    • ভিত্তি-আকার CSS-এর হিসাব করা মান থেকে নেয় (হার্ডকোড নেই)
+ *    • লেখা পুনরায় রেন্ডার হলে (ক্যাশ→নেটওয়ার্ক, ভাষা বদল) মাপ আবার বসে যায়
+ *    • পছন্দ localStorage-এ থাকে — সব প্রকাশনা পেইজে একসঙ্গে মনে থাকে
  * ============================================================ */
 (function () {
   "use strict";
-  if (!/\/read\.html$/.test(location.pathname)) return;
 
-  var SVG_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var MIN = 0.85, MAX = 1.8, STEP = 0.1;
+  var BASE_EN = 19, BASE_BN = 20; /* CSS-এর নতুন আরামদায়ক ভিত্তির সঙ্গে মিল */
 
-  function placeBadge(header) {
-    if (!header) return;
-    var badge = document.getElementById("readerCount");
-    if (!badge) {
-      badge = document.createElement("div");
-      badge.className = "reader-count";
-      badge.id = "readerCount";
-      badge.setAttribute("aria-live", "polite");
-      badge.innerHTML = SVG_EYE + '<span>পাঠক:</span><strong class="reader-count-value">—</strong>';
-    } else {
-      badge.classList.remove("reader-count-top");
-    }
-    if (!header.contains(badge)) {
-      var d0 = header.querySelector(".a4-divider");
-      if (d0) d0.parentNode.insertBefore(badge, d0);
-      else header.appendChild(badge);
-      return;
-    }
-    var divider = header.querySelector(".a4-divider");
-    if (divider && badge.nextElementSibling === divider) return; /* ঠিক জায়গাতেই আছে */
-    if (divider) divider.parentNode.insertBefore(badge, divider);
-    else header.appendChild(badge);
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
   }
 
-  function isEnglishPage() {
-    return (document.documentElement.lang || "bn") === "en";
+  function readingBody() {
+    return document.getElementById("articleBody") ||
+           document.querySelector(".article .body") ||
+           document.querySelector(".article-body") ||
+           null;
   }
+  function isEn() { return (document.documentElement.lang || "bn") === "en"; }
+  function storageKey() { return "auvi-reader-font-scale-" + (isEn() ? "en" : "bn"); }
 
-  function ensureTools() {
-    var page = document.querySelector(".a4-page");
-    var body = document.getElementById("articleBody");
-    if (!page || !body) return;
-    var old = page.querySelector(".reader-tools");
-    if (old && old.getAttribute("data-auvi-tools") === "1") return; /* আমাদের বারই আছে */
-
-    var isEn = isEnglishPage();
-    var bar = document.createElement("div");
-    bar.className = "reader-tools";
-    bar.setAttribute("data-auvi-tools", "1");
-    bar.setAttribute("aria-label", isEn ? "Reading controls" : "পাঠের নিয়ন্ত্রণ");
-    bar.innerHTML =
-      '<span class="reader-tools-label">' + (isEn ? "Text size" : "অক্ষরের আকার") + '</span>' +
-      '<button type="button" class="reader-tool-btn" data-reader-action="smaller" aria-label="' + (isEn ? "Decrease text size" : "অক্ষর ছোট করুন") + '">A−</button>' +
-      '<button type="button" class="reader-tool-btn" data-reader-action="larger" aria-label="' + (isEn ? "Increase text size" : "অক্ষর বড় করুন") + '">A+</button>' +
-      '<button type="button" class="reader-tool-btn" data-reader-action="reset">' + (isEn ? "Reset" : "স্বাভাবিক") + '</button>' +
-      '<button type="button" class="reader-tool-btn" data-reader-action="focus" aria-pressed="false">' + (isEn ? "Focus mode" : "মনোযোগ দিয়ে পড়ুন") + '</button>';
-
-    if (old) old.parentNode.replaceChild(bar, old);
-    else {
-      var header = page.querySelector(".a4-header");
-      if (header) header.insertAdjacentElement("afterend", bar);
-      else page.insertBefore(bar, body);
-    }
-
-    var min = .9, max = 1.7, step = .1, base = 14;
-    var storageKey = "auvi-reader-font-scale-" + (isEn ? "en" : "bn");
-    var scale = 1;
+  function readScale() {
     try {
-      var s = parseFloat(localStorage.getItem(storageKey) || "");
-      if (Number.isFinite(s)) scale = Math.min(max, Math.max(min, s));
+      var s = parseFloat(localStorage.getItem(storageKey()) || "");
+      if (Number.isFinite(s)) return Math.min(MAX, Math.max(MIN, s));
     } catch (e) {}
+    return 1;
+  }
+  function writeScale(scale) {
+    try { localStorage.setItem(storageKey(), scale.toFixed(2)); } catch (e) {}
+  }
 
-    function apply() {
-      body.style.fontSize = (base * scale).toFixed(1) + "px";
-      bar.querySelector('[data-reader-action="smaller"]').disabled = scale <= min;
-      bar.querySelector('[data-reader-action="larger"]').disabled = scale >= max;
-      try { localStorage.setItem(storageKey, scale.toFixed(2)); } catch (e) {}
+  function applyTextScale(el, scale) {
+    if (!el) return;
+    /* ভিত্তি-আকার প্রতিবার CSS থেকে নতুন করে নেওয়া হয় — পুরোনো read.html
+       স্ক্রিপ্ট inline মাপ বসিয়ে রাখলে সেটি আগে মুছে CSS-এর প্রকৃত মান নেওয়া হয়
+       (সিঙ্ক্রোনাস — ঝলক নেই); readability.css দেরিতে এলেও পরের প্রয়োগে ঠিক হয়। */
+    if (el.style.fontSize) el.style.fontSize = "";
+    var fromCss = parseFloat(getComputedStyle(el).fontSize);
+    var base = (Number.isFinite(fromCss) && fromCss > 8) ? fromCss : (isEn() ? BASE_EN : BASE_BN);
+    el.style.fontSize = (base * scale).toFixed(1) + "px";
+    el.dataset.auviApplied = String(scale);
+  }
+
+  var bar = null, barScale = 1, barBody = null;
+
+  function focusLabel(active) {
+    return (isEn() ? (active ? "Exit focus mode" : "Focus mode")
+                   : (active ? "স্বাভাবিক ভিউ" : "মনোযোগ দিয়ে পড়ুন"));
+  }
+
+  function buildBar() {
+    var en = isEn();
+    var el = document.createElement("div");
+    el.className = "reader-tools";
+    el.setAttribute("data-auvi-text-tools", "1");
+    el.setAttribute("aria-label", en ? "Reading controls" : "পাঠের নিয়ন্ত্রণ");
+    var html =
+      '<span class="reader-tools-label">' + (en ? "Text size" : "অক্ষরের আকার") + "</span>" +
+      '<button type="button" class="reader-tool-btn" data-reader-action="smaller" aria-label="' + (en ? "Decrease text size" : "অক্ষর ছোট করুন") + '">A−</button>' +
+      '<button type="button" class="reader-tool-btn" data-reader-action="larger" aria-label="' + (en ? "Increase text size" : "অক্ষর বড় করুন") + '">A+</button>' +
+      '<button type="button" class="reader-tool-btn" data-reader-action="reset">' + (en ? "Reset" : "স্বাভাবিক") + "</button>";
+    /* মনোযোগ মোড শুধু read.html-এর A4 পাঠে */
+    if (document.querySelector(".a4-page")) {
+      html += '<button type="button" class="reader-tool-btn" data-reader-action="focus" aria-pressed="false">' + focusLabel(false) + "</button>";
     }
-
-    bar.addEventListener("click", function (ev) {
+    el.innerHTML = html;
+    el.addEventListener("click", function (ev) {
       var b = ev.target.closest("button[data-reader-action]");
       if (!b) return;
-      var a = b.getAttribute("data-reader-action");
-      if (a === "smaller") scale = Math.max(min, +(scale - step).toFixed(2));
-      else if (a === "larger") scale = Math.min(max, +(scale + step).toFixed(2));
-      else if (a === "reset") scale = 1;
-      else if (a === "focus") {
+      var action = b.getAttribute("data-reader-action");
+      if (action === "smaller") barScale = Math.max(MIN, +(barScale - STEP).toFixed(2));
+      else if (action === "larger") barScale = Math.min(MAX, +(barScale + STEP).toFixed(2));
+      else if (action === "reset") barScale = 1;
+      else if (action === "focus") {
         var active = document.body.classList.toggle("reader-focus-mode");
         b.setAttribute("aria-pressed", String(active));
-        b.textContent = active ? (isEn ? "Exit focus mode" : "স্বাভাবিক ভিউ") : (isEn ? "Focus mode" : "মনোযোগ দিয়ে পড়ুন");
+        b.textContent = focusLabel(active);
         return;
-      }
-      apply();
+      } else return;
+      writeScale(barScale);
+      applyTextScale(barBody, barScale);
+      syncBarButtons();
     });
-    apply();
+    return el;
+  }
+
+  function syncBarButtons() {
+    if (!bar) return;
+    var sm = bar.querySelector('[data-reader-action="smaller"]');
+    var lg = bar.querySelector('[data-reader-action="larger"]');
+    if (sm) sm.disabled = barScale <= MIN;
+    if (lg) lg.disabled = barScale >= MAX;
+  }
+
+  function mountBar(bodyEl) {
+    if (bar && document.body.contains(bar)) { applyTextScale(bodyEl, barScale); return; }
+    var anchor = document.querySelector(".a4-page .a4-header") ||
+                 document.getElementById("readerStats") ||
+                 null;
+    var fresh = buildBar();
+    if (anchor && anchor.parentNode) anchor.insertAdjacentElement("afterend", fresh);
+    else bodyEl.parentNode.insertBefore(fresh, bodyEl);
+    bar = fresh;
+    barBody = bodyEl;
+    barScale = readScale();
+    applyTextScale(bodyEl, barScale);
+    syncBarButtons();
   }
 
   function sync() {
-    placeBadge(document.querySelector(".a4-page .a4-header"));
-    ensureTools();
+    var bodyEl = readingBody();
+    if (!bodyEl) return;
+    /* পুরোনো সংস্করণের পরজা টুলবার (read.html-এর ইনলাইন টুলবার) সরিয়ে ফেলি —
+       পাঠের পাতায় একটি মাত্র টুলবারই থাকবে, দুটি বাস্তবায়ন আর পরস্পরের
+       মাপ লুকিয়ে বদলে দিতে পারবে না। */
+    document.querySelectorAll('.reader-tools:not([data-auvi-text-tools="1"])').forEach(function (foreign) { foreign.remove(); });
+    /* পুরোনো সংস্করণ পুনরায় রেন্ডারে ডুপ্লিকেট অগ্রগতি-বার বানালে তা-ও পরিষ্কার */
+    var prog = document.querySelectorAll('.reader-progress');
+    for (var i = 1; i < prog.length; i++) prog[i].remove();
+    if (!bar || !document.body.contains(bar) || barBody !== bodyEl) { mountBar(bodyEl); return; }
+    if (!bodyEl.style.fontSize || bodyEl.dataset.auviApplied !== String(barScale)) applyTextScale(bodyEl, barScale);
   }
 
   var frame = null;
@@ -339,21 +397,87 @@
     frame = requestAnimationFrame(function () { frame = null; sync(); });
   }
 
-  function start() {
-    var target = document.getElementById("article") || document.body;
-    if ("MutationObserver" in window) {
-      new MutationObserver(queue).observe(target, { childList: true, subtree: true });
-    }
+  onReady(function () {
+    window.__auviSyncText = function () { queue(); };
     sync();
+    if ("MutationObserver" in window) {
+      new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    }
     /* দেরিতে রেন্ডার (Supabase ফেচ)-এর জন্য একটি নিরাপদ পোল পর্যন্ত চেক */
     var tries = 0;
     var poll = setInterval(function () {
       tries += 1;
       sync();
-      if (tries >= 20 || document.querySelector('.reader-tools[data-auvi-tools="1"]')) clearInterval(poll);
+      if (tries >= 24 || (bar && document.body.contains(bar))) clearInterval(poll);
     }, 500);
+  });
+})();
+
+/* ============================================================
+ *  পুরো পেজের মাপ (page zoom) — হেডারের − / + নিয়ন্ত্রণ
+ * ------------------------------------------------------------
+ *  সাইটের যেকোনো পেজে পুরো পাতা জুম ইন/আউট (ব্রাউজার জুমের মতো)।
+ *  ডেস্কটপে হেডারে দেখা যায়; মোবাইলে নেটিভ পিঞ্চ-জুম আছে, তাই CSS-এ লুকানো।
+ * ============================================================ */
+(function () {
+  "use strict";
+  var KEY = "auvi-page-zoom";
+  var MIN = 0.9, MAX = 1.6, STEP = 0.1;
+
+  function onReady(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
+  function readZoom() {
+    try {
+      var z = parseFloat(localStorage.getItem(KEY) || "");
+      if (Number.isFinite(z)) return Math.min(MAX, Math.max(MIN, z));
+    } catch (e) {}
+    return 1;
+  }
+
+  var outBtn = null, inBtn = null;
+  function applyZoom(z) {
+    document.body.style.zoom = (z === 1) ? "" : String(z);
+    if (outBtn) outBtn.disabled = z <= MIN;
+    if (inBtn) inBtn.disabled = z >= MAX;
+    try { localStorage.setItem(KEY, z.toFixed(2)); } catch (e) {}
+  }
+
+  function mount() {
+    if (document.getElementById("auviZoom")) return;
+    var slot = document.querySelector(".auvi-hd-tools .theme-toggle-slot") ||
+               document.querySelector(".hdr .tools") ||
+               null;
+    if (!slot) return;
+    var wrap = document.createElement("span");
+    wrap.className = "auvi-zoom";
+    wrap.id = "auviZoom";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "পুরো পেজ ছোট/বড় করুন");
+    outBtn = document.createElement("button");
+    outBtn.type = "button";
+    outBtn.className = "auvi-zoom-btn";
+    outBtn.textContent = "−";
+    outBtn.setAttribute("aria-label", "পুরো পেজ ছোট করুন");
+    outBtn.setAttribute("title", "পুরো পেজ ছোট করুন (জুম আউট)");
+    inBtn = document.createElement("button");
+    inBtn.type = "button";
+    inBtn.className = "auvi-zoom-btn";
+    inBtn.textContent = "+";
+    inBtn.setAttribute("aria-label", "পুরো পেজ বড় করুন");
+    inBtn.setAttribute("title", "পুরো পেজ বড় করুন (জুম ইন)");
+    wrap.appendChild(outBtn);
+    wrap.appendChild(inBtn);
+    if (slot.classList.contains("theme-toggle-slot")) slot.parentNode.insertBefore(wrap, slot);
+    else slot.appendChild(wrap);
+    outBtn.addEventListener("click", function () { applyZoom(Math.max(MIN, +(readZoom() - STEP).toFixed(2))); });
+    inBtn.addEventListener("click", function () { applyZoom(Math.min(MAX, +(readZoom() + STEP).toFixed(2))); });
+    var z = readZoom();
+    if (z !== 1) applyZoom(z);
+    else { outBtn.disabled = false; inBtn.disabled = false; }
+  }
+
+  onReady(mount);
 })();

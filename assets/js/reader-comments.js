@@ -3,7 +3,7 @@
   if(!slug)return;
   const url=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_URL)||"https://voswrndbxrsaqfzwffhh.supabase.co";
   const key=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_ANON_KEY)||"sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
-  const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   let section=document.getElementById("readerComments");
   if(!section){
@@ -25,41 +25,7 @@
     else article.insertAdjacentElement("afterend",stats);
   }
 
-  // অক্ষর বড়/ছোট করার বাটন — read.html-এর setupReadingTools-এর মতোই;
-  // একই localStorage কী, তাই পছন্দ দুই ধরনের পেইজেই মনে থাকে
-  (function(){
-    const bodyEl=document.querySelector(".article .body,.article-body");
-    const barHost=document.getElementById("readerStats")||article;
-    if(!bodyEl||!barHost)return;
-    const isEn=(document.documentElement.lang||"bn")==="en";
-    const bar=document.createElement("div");
-    bar.className="reader-tools";
-    bar.setAttribute("aria-label",isEn?"Text size controls":"অক্ষরের আকার");
-    bar.innerHTML='<span class="reader-tools-label">'+(isEn?'Text size':'অক্ষরের আকার')+'</span>'
-      +'<button type="button" class="reader-tool-btn" data-reader-action="smaller" aria-label="'+(isEn?'Decrease text size':'অক্ষর ছোট করুন')+'">A−</button>'
-      +'<button type="button" class="reader-tool-btn" data-reader-action="larger" aria-label="'+(isEn?'Increase text size':'অক্ষর বড় করুন')+'">A+</button>'
-      +'<button type="button" class="reader-tool-btn" data-reader-action="reset">'+(isEn?'Reset':'স্বাভাবিক')+'</button>';
-    barHost.insertAdjacentElement("afterend",bar);
-    const min=.9,max=1.7,step=.1,base=14,storageKey='auvi-reader-font-scale-'+(isEn?'en':'bn');
-    let scale=1;
-    try{const s=parseFloat(localStorage.getItem(storageKey)||'');if(Number.isFinite(s))scale=Math.min(max,Math.max(min,s));}catch(e){}
-    const apply=()=>{
-      bodyEl.style.fontSize=(base*scale).toFixed(1)+'px';
-      bar.querySelector('[data-reader-action="smaller"]').disabled=scale<=min;
-      bar.querySelector('[data-reader-action="larger"]').disabled=scale>=max;
-      try{localStorage.setItem(storageKey,scale.toFixed(2));}catch(e){}
-    };
-    bar.addEventListener('click',ev=>{
-      const b=ev.target.closest('button[data-reader-action]');
-      if(!b)return;
-      const a=b.dataset.readerAction;
-      if(a==='smaller')scale=Math.max(min,+(scale-step).toFixed(2));
-      if(a==='larger')scale=Math.min(max,+(scale+step).toFixed(2));
-      if(a==='reset')scale=1;
-      apply();
-    });
-    apply();
-  })();
+  /* অক্ষর বড়/ছোট করার বাটন এখন theme.js-এর একীভূত text-size মডিউল আঁকে ও পরিচালনা করে। */
   const form=document.getElementById("commentForm"), list=document.getElementById("commentsList");
   const status=document.getElementById("commentStatus"), submit=document.getElementById("commentSubmit");
   const name=document.getElementById("commentName"), input=document.getElementById("commentText");
