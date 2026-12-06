@@ -3,60 +3,66 @@ import vm from "node:vm";
 const SITE="https://gmauvibbl-star.github.io/mostafa-auvi-website";
 const source=await fs.readFile("read.html","utf8");
 const m=source.match(/const STATIC_CHANDRADWIP = (\{[\s\S]*?\n\});/);
-const me=source.match(/const STATIC_CHANDRADWIP_EN = (\{[\s\S]*?\n\});/);
 if(!m) throw new Error("STATIC_CHANDRADWIP not found");
-if(!me) throw new Error("STATIC_CHANDRADWIP_EN not found");
 const data=vm.runInNewContext("("+m[1]+")");
-const dataEn=vm.runInNewContext("("+me[1]+")");
 const slugs=["chandradwip-writing","chandradwip-characters","chandradwip-settlement"];
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const SIDE=[
- ["chandradwip-writing","চন্দ্রদ্বীপ লেখার অভিজ্ঞতা"],
- ["chandradwip-characters","চন্দ্রদ্বীপের মানুষ: নদী, মাটি ও মানুষের স্বপ্ন"],
- ["chandradwip-settlement","জনপদের কথা"],
- ["murakami-samsa-in-love-kafka-metamorphosis","মুরাকামি, সামসা ও প্রেম"],
- ["one-hundred-years-of-solitude-review","একশ বছর একাকীত্বের পাঠ"],
- ["abdullah-upannyas-akter-juger-atmojagoron","আবদুল্লাহ: একটি যুগের আত্মজাগরণ"],
- ["moshari-prashanta-mridha","মশারি"],
- ["ai-in-world-literature-authorship-ownership-and-literatures-new-crisis","বিশ্বসাহিত্যে এআই, লেখকত্ব ও মালিকানা"]
-];
-const CSS=String.raw`
-html,body{margin:0;background:#7f875f;color:#222;font-family:'Noto Serif Bengali','Noto Serif',serif}
-*{box-sizing:border-box}a{color:inherit}.page-wrap{max-width:1200px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-.site-header{padding:20px 28px 14px;text-align:center;background:#fff}.brand{display:inline-block;text-decoration:none}
-.brand-name{font-family:'Noto Serif Bengali',serif;font-size:58px;line-height:1;font-weight:800;color:#a91920;letter-spacing:-.035em}.brand-tag{margin-top:5px;font-size:11px;color:#777}
-.nav{height:42px;background:#98938d;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px}.nav-links{display:flex;height:100%;gap:0}.nav-links a{padding:11px 12px;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}.nav-links a:hover{background:#858078}.search{font-size:20px;padding:0 8px}
-.reader-shell{background:#f3f1e9;padding:0 0 35px}.crumb{padding:6px 18px;color:#999;font-size:10px}.reader-grid{max-width:1140px;margin:auto;display:grid;grid-template-columns:minmax(0,810px) 300px;gap:28px;align-items:start;padding:0 12px}
-.article{background:#fff;padding:18px 34px 52px}.title{text-align:center;font-size:29px;line-height:1.45;font-weight:700;margin:0 0 8px;color:#171717}.meta{text-align:center;color:#888;font-size:10px;padding-bottom:8px;border-bottom:1px solid #dedbd4}
-.cover{display:block;max-width:68%;max-height:430px;margin:22px auto 30px}.body{max-width:760px;margin:auto;font-size:17px;line-height:1.92;color:#27231f;text-align:justify;text-justify:inter-word;hyphens:none}.body p{margin:0 0 1.15em;text-align:justify}.body img{max-width:100%;height:auto}.body h2,.body h3{font-size:20px;border-bottom:1px solid #ddd;padding-bottom:5px}
-.sidebar{padding:0 10px;background:#f3f1e9}.side-head{font-size:15px;font-weight:700;border-bottom:2px solid #b51d25;padding:0 0 6px;margin-bottom:10px}.side-head span{background:#eee9df;padding:2px 8px;border-left:3px solid #b51d25}
-.side-list{display:flex;flex-direction:column;gap:8px}.side-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:9px;padding:7px;background:#fff;border:1px solid #dcd7cf;border-radius:4px;text-decoration:none}.side-card img,.side-placeholder{width:72px;height:58px;object-fit:cover;background:#eee}.side-cat{font-size:9px;color:#b51d25}.side-title{font-size:11.5px;line-height:1.45;font-weight:700}.side-date{font-size:9px;color:#888;margin-top:2px}
-.comments{background:#fff;border-top:1px solid #ddd;padding:26px 0 38px}.comments-inner{max-width:1140px;margin:auto}.comments-heading{max-width:810px;border-bottom:2px solid #b51d25;padding-bottom:7px;margin-bottom:15px}.comments-heading h2{display:inline-block;margin:0;padding:3px 9px;background:#eee9df;font-size:17px}.comments-heading p{font-size:11px;color:#777}.comment-form{max-width:810px;padding:15px;background:#faf9f6;border:1px solid #ddd7cd;border-radius:4px}.comment-form label{display:block;font-size:12px;margin:0 0 4px}.comment-form input,.comment-form textarea{width:100%;padding:9px;border:1px solid #d7d1c7;border-radius:3px;margin:0 0 12px;font:inherit}.comment-form button{background:#b51d25;color:#fff;border:0;padding:8px 14px;border-radius:3px;font:inherit}
-.footer{background:#98938d;color:#fff;padding:16px 22px;font-size:11px;display:flex;justify-content:space-between}.footer a{text-decoration:none}
-@media(max-width:1000px){body{background:#fff}.reader-grid{grid-template-columns:1fr}.sidebar{padding:22px 18px}.side-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.comments-inner{padding:0 18px}}
-@media(max-width:600px){body{background:#fff}.brand-name{font-size:44px}.nav{overflow:auto}.nav-links{min-width:max-content}.nav-links a{font-size:12px;padding:10px 9px}.article{padding:18px 14px 42px}.title{font-size:22px}.cover{max-width:100%}.body{font-size:16px;line-height:1.9}.side-list{grid-template-columns:1fr}.footer{flex-direction:column;gap:8px}}`;
-const sideHtml=(current)=>SIDE.filter(x=>x[0]!==current).slice(0,7).map(([s,t])=>{
- const q=data[s]; const img=q?.cover_image_url?String(q.cover_image_url).replace(/^assets\\//,"../assets/"):"";
- return `<a class="side-card" href="./\${encodeURIComponent(s)}.html">\${img?`<img src="\${esc(img)}" alt="">`:`<div class="side-placeholder">গ</div>`}<div><div class="side-cat">${s.startsWith("chandradwip-") ? "চন্দ্রদ্বীপ" : "আরও লেখা"}</div><div class="side-title">\${esc(t)}</div><div class="side-date">\${esc(q?.published_at||"")}</div></div></a>`;
-}).join("");
+const dateOnly=v=>{if(!v)return"";const d=new Date(v);return Number.isNaN(d.getTime())?"":d.toISOString().slice(0,10);};
+// Live page design (matches the hand-authored Chandradwip pages) as a template.
+const TPL="<!doctype html><html lang=\"bn\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>@@TITLE@@ | Mostafa Auvi</title><meta name=\"description\" content=\"@@DESC@@\"><meta name=\"author\" content=\"Mostafa Auvi\"><meta name=\"robots\" content=\"index,follow,max-image-preview:large\">\n<link rel=\"canonical\" href=\"@@URL@@\">@@EXTRA_META@@\n\n\n\n\n\n\n\n<script>(function(){try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Anek+Bangla:wght@500;600;700&family=Oswald:wght@300;400;500&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"../assets/css/theme-pro.css?v=1.0\">\n\n<link rel=\"stylesheet\" href=\"../assets/css/site-unified.css?v=20261205\">\n</head><body class=\"auvi-unified\">\n<header class=\"auvi-hd\">\n<div class=\"auvi-hd-top\">\n<a class=\"auvi-hd-brand\" href=\"../index.html\"><span class=\"auvi-hd-name\">Mostafa Auvi</span><span class=\"auvi-hd-tag\">কথাসাহিত্যিক ◆ সাহিত্যসমালোচক</span></a>\n<div class=\"auvi-hd-tools\">\n<div class=\"auvi-hd-lang\"><span>ভাষা:</span><a href=\"../index.html\" class=\"on\" lang=\"bn\">বাংলা</a><i>·</i><a href=\"../index-en.html\" lang=\"en\">English</a></div>\n<a class=\"auvi-hd-sub\" href=\"../subscribe.html\">সাবস্ক্রাইব</a>\n<span class=\"theme-toggle-slot\"></span>\n</div></div>\n<nav class=\"auvi-hd-nav\" aria-label=\"প্রধান নেভিগেশন\"><ul>\n<li><a href=\"../index.html\">প্রচ্ছদ</a></li>\n<li><a href=\"../posts.html?lang=bn\">নির্বাচিত লেখা ▾</a><ul class=\"sub\"><li><a href=\"../posts.html?category=kothasahitya&amp;lang=bn\">কথাসাহিত্য</a></li><li><a href=\"../posts.html?category=probandho-sahityasamalochona&amp;lang=bn\">প্রবন্ধ ও সাহিত্যসমালোচনা</a></li><li><a href=\"../posts.html?category=ain-oadalot&amp;lang=bn\">আইন, ভূমি ও আদালত</a></li><li><a href=\"../posts.html?category=bhromonkahini&amp;lang=bn\">ভ্রমণ ও অনুবাদ</a></li><li><a href=\"../posts.html?category=banking-o-orthoniti&amp;lang=bn\">ব্যাংকিং ও অর্থনীতি</a></li></ul></li>\n<li><a href=\"../posts.html?category=chandradwip&amp;lang=bn\" class=\"cur\">চলমান উপন্যাস ▾</a><ul class=\"sub\"><li><a href=\"../posts.html?category=chandradwip&amp;lang=bn\">চন্দ্রদ্বীপ — সব লেখা</a></li><li><a href=\"../posts/chandradwip-writing.html\">চন্দ্রদ্বীপ লেখার অভিজ্ঞতা</a></li><li><a href=\"../posts/chandradwip-characters.html\">চন্দ্রদ্বীপের চরিত্রেরা</a></li><li><a href=\"../posts/chandradwip-settlement.html\">হারিয়ে যাওয়া জনপদ</a></li></ul></li>\n<li><a href=\"../posts.html?category=prokashona-o-pdf&amp;lang=bn\">প্রকাশনা</a></li>\n<li><a href=\"../about.html\">লেখক পরিচিতি</a></li>\n<li><a href=\"../subscribe.html\">সাবস্ক্রাইব</a></li>\n</ul></nav>\n</header>\n<div class=\"page-wrap\">\n<header class=\"site-header\"><a class=\"brand\" href=\"../index.html\"><div class=\"brand-name\">Mostafa Auvi</div><div class=\"brand-tag\">কথাসাহিত্যিক ◆ সাহিত্যসমালোচক</div></a></header>\n<nav class=\"nav\"><div class=\"nav-links\"><a href=\"../index.html\">Home</a><a href=\"../posts.html?category=kothasahitya\">কথাসাহিত্য</a><a href=\"../posts.html?category=probandho-sahityasamalochona\">প্রবন্ধ ও সাহিত্যসমালোচনা</a><a href=\"../posts.html?category=ain-oadalot\">আইন ও আদালত</a><a href=\"../about.html\">লেখক পরিচিতি</a><a href=\"../posts.html\">সব লেখা</a></div><span class=\"search\">⌕</span></nav>\n<div class=\"auvi-reader-layout\"><main class=\"reader-shell\"><div class=\"crumb\">Mostafa Auvi · প্রকাশিত লেখা</div><section class=\"chandradwip-page-banner\" aria-label=\"চন্দ্রদ্বীপ বিষয়ক পৃষ্ঠা\">\n  @@BANNER_IMG@@\n  @@PAGE_NAV@@\n </section><div class=\"reader-grid\">\n<article class=\"article\"><h1 class=\"title\">@@TITLE2@@</h1><div class=\"meta\">মোস্তফা অভি · @@DATE@@</div><div class=\"body\">@@BODY@@</div></article>\n@@SIDEBAR@@\n</div></main></div>\n\n<footer class=\"footer\"><span>Mostafa Auvi · মোস্তফা অভি</span><span><a href=\"../posts.html\">সব লেখা</a> · <a href=\"../about.html\">লেখক পরিচিতি</a></span></footer>\n</div><script src=\"../assets/js/reader-sidebar.js?v=20261201\"></script>\n<script src=\"../assets/js/reader-comments.js?v=20261201-2\"></script>\n<script src=\"../assets/js/theme.js?v=1.0\" defer></script>\n</body></html>";
+const BANNER_IMG={"chandradwip-writing": "src=\"../assets/img/chandradwip-banner-writing.jpg\" alt=\"কাল্পনিক চন্দ্রদ্বীপের জল-জঙ্গল ও নৌকা — চন্দ্রদ্বীপ লেখার অভিজ্ঞতা\" loading=\"eager\" decoding=\"async\" width=\"2250\" height=\"1500\"", "chandradwip-characters": "src=\"../assets/img/chandradwip-banner-characters.jpg\" alt=\"কাল্পনিক চন্দ্রদ্বীপ: খালের ধারে কুড়েঘর ও নৌকা — চন্দ্রদ্বীপের চরিত্রেরা\" loading=\"eager\" decoding=\"async\" width=\"2250\" height=\"1500\"", "chandradwip-settlement": "src=\"../assets/img/chandradwip-banner-settlement.jpg\" alt=\"কাল্পনিক চন্দ্রদ্বীপের অরণ্য ও জলপথ — হারিয়ে যাওয়া জনপদ\" loading=\"eager\" decoding=\"async\" width=\"2250\" height=\"1500\""};
+const PAGE_NAV={"chandradwip-writing": "<nav class=\"chandradwip-page-nav\" aria-label=\"চন্দ্রদ্বীপের অন্যান্য পৃষ্ঠা\"><a href=\"chandradwip-writing.html\" aria-current=\"page\">লেখার অভিজ্ঞতা</a><a href=\"chandradwip-characters.html\">চন্দ্রদ্বীপের চরিত্রেরা</a><a href=\"chandradwip-settlement.html\">হারিয়ে যাওয়া জনপদ</a></nav>", "chandradwip-characters": "<nav class=\"chandradwip-page-nav\" aria-label=\"চন্দ্রদ্বীপের অন্যান্য পৃষ্ঠা\"><a href=\"chandradwip-writing.html\">লেখার অভিজ্ঞতা</a><a href=\"chandradwip-characters.html\" aria-current=\"page\">চন্দ্রদ্বীপের চরিত্রেরা</a><a href=\"chandradwip-settlement.html\">হারিয়ে যাওয়া জনপদ</a></nav>", "chandradwip-settlement": "<nav class=\"chandradwip-page-nav\" aria-label=\"চন্দ্রদ্বীপের অন্যান্য পৃষ্ঠা\"><a href=\"chandradwip-writing.html\">লেখার অভিজ্ঞতা</a><a href=\"chandradwip-characters.html\">চন্দ্রদ্বীপের চরিত্রেরা</a><a href=\"chandradwip-settlement.html\" aria-current=\"page\">হারিয়ে যাওয়া জনপদ</a></nav>"};
+const LIVE_TITLES={"chandradwip-writing": "চন্দ্রদ্বীপ লেখার অভিজ্ঞতা", "chandradwip-characters": "চন্দ্রদ্বীপের মানুষ: নদী, মাটি ও মানুষের স্বপ্ন", "chandradwip-settlement": "জনপদের কথা"}; // preserve the live hand-authored page titles
+const NAV_LINKS=[["chandradwip-writing","লেখার অভিজ্ঞতা"],["chandradwip-characters","চন্দ্রদ্বীপের চরিত্রেরা"],["chandradwip-settlement","হারিয়ে যাওয়া জনপদ"]];
+const pageNavHtml=(current)=>NAV_LINKS.map(([s,label])=>`<a href="${s}.html"${s===current?' aria-current="page"':''}>${label}</a>`).join("");
+const sideHtml=(current)=>{
+  const other=["chandradwip-characters","chandradwip-settlement","chandradwip-writing"].filter(s=>s!==current);
+  return other.map(s=>{
+    const q=data[s];
+    const title=esc(q?.title||s);
+    const date=esc(dateOnly(q?.published_at));
+    return `<a class="side-card" href="./${s}.html"><div class="side-placeholder">গ</div><div><div class="side-cat">চন্দ্রদ্বীপ</div><div class="side-title">${title}</div><div class="side-date">${date}</div></div></a>`;
+  }).join("");
+};
 for(const slug of slugs){
  const p=data[slug]; if(!p?.title||!p?.body||p.body.length<1000) throw new Error("Missing article content: "+slug);
- const plain=String(p.excerpt||p.body).replace(/<[^>]*>/g," ").replace(/\\s+/g," ").trim();
- const desc=plain.slice(0,155); const url=SITE+"/posts/"+slug+".html";
- const body=String(p.body).replace(/\\bsrc=(["'])assets\\//g,'src=$1../assets/').replace(/\\bhref=(["'])assets\\//g,'href=$1../assets/');
- const schema={"@context":"https://schema.org","@type":"Article","headline":p.title,"description":desc,"url":url,"mainEntityOfPage":{"@type":"WebPage","@id":url},"author":{"@type":"Person","name":"Mostafa Auvi"},"datePublished":p.published_at,"inLanguage":"bn"};
- const img=p.cover_image_url?String(p.cover_image_url).replace(/^assets\\//,"../assets/"):"";
- const html=`<!-- GENERATED-CHANDRADWIP-ARTICLE: source is read.html -->
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>\${esc(p.title)} | Mostafa Auvi</title><meta name="description" content="\${esc(desc)}"><meta name="author" content="Mostafa Auvi"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="\${url}"><meta property="og:type" content="article"><meta property="og:title" content="\${esc(p.title)}"><meta property="og:description" content="\${esc(desc)}"><meta property="og:url" content="\${url}">
-<script type="application/ld+json">\${JSON.stringify(schema)}</script><link rel="stylesheet" href="../assets/css/site-wide-theme.css"><style>\${CSS}</style></head><body><div class="page-wrap">
-<header class="site-header"><a class="brand" href="../index.html"><div class="brand-name">Mostafa Auvi</div><div class="brand-tag">কথাসাহিত্যিক ◆ সাহিত্যসমালোচক</div></a></header>
-<nav class="nav"><div class="nav-links"><a href="../index.html">Home</a><a href="../posts.html?category=kothasahitya">কথাসাহিত্য</a><a href="../posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সাহিত্যসমালোচনা</a><a href="../posts.html?category=ain-oadalot">আইন ও আদালত</a><a href="../about.html">লেখক পরিচিতি</a><a href="../posts.html">সব লেখা</a></div><span class="search">⌕</span></nav>
-<main class="reader-shell"><div class="crumb">Mostafa Auvi · প্রকাশিত লেখা</div><div class="reader-grid"><article class="article"><h1 class="title">\${esc(p.title)}</h1><div class="meta">মোস্তফা অভি · \${esc(p.published_at||"")}</div>\${img?`<img class="cover" src="\${esc(img)}" alt="\${esc(p.title)}">`:""}<div class="body">\${body}</div></article>
-<aside class="sidebar"><div class="side-head"><span>আরও পড়ুন</span></div><div class="side-list">\${sideHtml(slug)}</div></aside></div></main>
-<section class="comments"><div class="comments-inner"><div class="comments-heading"><h2>পাঠকের কথা</h2><p>লেখাটি নিয়ে আপনার ভাবনা জানাতে পারেন।</p></div><form class="comment-form" onsubmit="return false"><label>আপনার নাম</label><input type="text" placeholder="নাম লিখুন"><label>আপনার মন্তব্য</label><textarea rows="4" placeholder="লেখাটি পড়ে আপনার মতামত লিখুন…"></textarea><button type="submit">মন্তব্য প্রকাশ করুন</button></form></div></section>
-<footer class="footer"><span>Mostafa Auvi · মোস্তফা অভি</span><span><a href="../posts.html">সব লেখা</a> · <a href="../about.html">লেখক পরিচিতি</a></span></footer></div></body></html>`;
+ const title=String(p.title);
+ const pageTitle=LIVE_TITLES[slug]||String(p.title);
+ const plain=String(p.excerpt||p.body).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+ const desc=plain.slice(0,155);
+ const url=`${SITE}/posts/${slug}.html`;
+ const date=dateOnly(p.published_at);
+ const ogimg=`${SITE}/assets/img/chandradwip-banner-${slug.split("chandradwip-")[1]||"writing"}.jpg`;
+ const schema={"@context":"https://schema.org","@type":"Article","headline":pageTitle,"description":desc,"url":url,"mainEntityOfPage":{"@type":"WebPage","@id":url},"author":{"@type":"Person","name":"Mostafa Auvi","alternateName":"মোস্তফা অভি"},"datePublished":date,"inLanguage":"bn","image":ogimg};
+ const extraMeta=[
+  `<link rel="alternate" hreflang="bn" href="${url}">`,
+  `<link rel="alternate" hreflang="x-default" href="${url}">`,
+  `<meta property="og:type" content="article">`,
+  `<meta property="og:site_name" content="Mostafa Auvi">`,
+  `<meta property="og:title" content="${esc(pageTitle)}">`,
+  `<meta property="og:description" content="${esc(desc)}">`,
+  `<meta property="og:url" content="${url}">`,
+  `<meta property="og:locale" content="bn_BD">`,
+  `<meta property="og:image" content="${ogimg}">`,
+  `<meta property="og:image:alt" content="${esc(pageTitle)}">`,
+  `<meta name="twitter:card" content="summary_large_image">`,
+  `<meta name="twitter:title" content="${esc(pageTitle)}">`,
+  `<meta name="twitter:description" content="${esc(desc)}">`,
+  `<meta name="twitter:image" content="${ogimg}">`,
+  `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
+ ].join("\n");
+ const bodyRewritten=String(p.body).replace(/\bsrc=("|')assets\//g,'src=$1../assets/').replace(/\bhref=("|')assets\//g,'href=$1../assets/');
+ const html=TPL
+  .replaceAll("@@TITLE@@",esc(pageTitle))
+  .replaceAll("@@TITLE2@@",esc(pageTitle))
+  .replaceAll("@@DESC@@",esc(desc))
+  .replaceAll("@@URL@@",url)
+  .replaceAll("@@EXTRA_META@@",extraMeta)
+  .replaceAll("@@BANNER_IMG@@",BANNER_IMG[slug])
+  .replaceAll("@@PAGE_NAV@@",PAGE_NAV[slug]||pageNavHtml(slug))
+  .replaceAll("@@DATE@@",esc(date))
+  .replaceAll("@@BODY@@",bodyRewritten)
+  .replaceAll("@@SIDEBAR@@",sideHtml(slug));
  await fs.writeFile("posts/"+slug+".html",html,"utf8");
 }
-console.log("Generated 3 crawlable Chandradwip pages.");
+console.log("Generated 3 crawlable Chandradwip pages (live design preserved).");
