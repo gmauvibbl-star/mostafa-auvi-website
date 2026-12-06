@@ -227,3 +227,26 @@ body.auvi-unified header.auvi-hd .zai-nav{position:relative!important;top:auto!i
   .cd-card{padding:14px 44px 14px 16px}
   .cd-scene img{aspect-ratio:3/2}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   v1.2 (২০২৬-১২-০৬) — চন্দ্রদ্বীপ প্যানেল এখন সেকশনের পুরো প্রস্থ জুড়ে
+   ══════════════════════════════════════════════════════════════════
+   প্যানেলটি .zai-wrap-এর ১১৬০px সীমা ভেদ করে সেকশন/হিরোর দুই ধার পর্যন্ত
+   টানানো হলো — ছবি, লেখা ও তিনটি কার্ড এখন একই ধারে; উপরে-নিচের অমিল নেই।
+   সাথে লম্বালম্বি অযথা ফাঁক কমানো হলো: ছবির অনুপাত কমানো, লাইন-স্পেসিং
+   ও প্যাডিং টাইট, সেকশনের উপর-নিচের ফাঁক কমানো। */
+
+.zai-books{overflow-x:clip;padding:clamp(40px,4vw,56px) 0}
+.zai-book-rail .zai-upcoming-book.cd-panel{
+  margin-left:calc((min(1160px,100vw - 40px) - 2*clamp(16px,4vw,44px) - min(1560px,100vw - 40px))/2);
+  margin-right:calc((min(1160px,100vw - 40px) - 2*clamp(16px,4vw,44px) - min(1560px,100vw - 40px))/2);
+}
+body.auvi-unified .zai-upcoming-book.cd-panel .cd-note{padding:clamp(18px,2.4vw,30px) clamp(14px,1.8vw,24px) 0!important}
+body.auvi-unified .zai-upcoming-book.cd-panel .cd-note p{line-height:1.88;margin:0 0 .95em}
+body.auvi-unified .zai-upcoming-book.cd-panel .cd-note-eyebrow{margin-bottom:10px}
+body.auvi-unified .zai-upcoming-book.cd-panel .cd-links{padding:clamp(16px,2.2vw,26px) clamp(14px,1.8vw,24px) clamp(20px,2.6vw,30px)!important}
+.cd-scene img{aspect-ratio:1440/540}
+.cd-scene-caption{left:clamp(14px,1.8vw,24px)}
+@media (max-width:720px){
+  .cd-scene img{aspect-ratio:3/2}
+}
