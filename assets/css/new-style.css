@@ -1,21 +1,45 @@
-/* নতুন স্টাইল: টিকার + গ্রন্থাবলি (বইয়ের তাক). বিদ্যমান সাইটের কিছুই বদলায় না। */
-.nb-ticker{background:#0F3D3E;color:#F6F1E7;overflow-x:auto;white-space:nowrap;padding:.85rem 0;font-size:.98rem;scrollbar-width:none}
-.nb-ticker::-webkit-scrollbar{display:none}
-.nb-ticker span{padding:0 1.3rem}.nb-ticker b{color:#E7A08A;font-weight:400}
-.nb-books{background:#12201F;color:#F6F1E7;padding:clamp(3rem,7vw,5.5rem) 0}
-.nb-wrap{width:min(1120px,92%);margin-inline:auto}
-.nb-head{margin-bottom:2rem}
-.nb-eyebrow{font:italic 1rem Georgia,serif;color:#E7A08A;letter-spacing:.08em}
-.nb-head h2{font-family:'Noto Serif Bengali','Playfair Display',serif;font-weight:800;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.4;margin:.2rem 0 0;color:#F6F1E7}
-.nb-rule{height:1px;background:rgba(246,241,231,.2);margin-top:1.1rem}
-.nb-lead{color:rgba(246,241,231,.75);max-width:620px;margin:0 0 2rem;line-height:1.9}
-.nb-shelf{display:flex;gap:clamp(16px,3vw,32px);align-items:flex-end;overflow-x:auto;padding:1rem .4rem 0;scrollbar-width:thin}
-.nb-book{flex:0 0 auto;width:188px;display:flex;flex-direction:column;gap:.35rem;color:inherit;text-decoration:none}
-.nb-book img{width:100%;aspect-ratio:260/372;object-fit:cover;display:block;border-radius:2px 5px 5px 2px;box-shadow:.3em 1.8em 2.6em -1.6em #000;transition:transform .4s}
-.nb-book:hover img{transform:translateY(-10px)}
-.nb-book h3{font-family:'Noto Serif Bengali','Playfair Display',serif;font-size:1rem;line-height:1.5;margin:.5rem 0 0;color:#F6F1E7;font-weight:700}
-.nb-book small{font-size:.8rem;opacity:.7}
-.nb-rk{font-size:.85rem;color:#E7A08A}
-.nb-bar{height:10px;background:#070C0B;box-shadow:0 22px 34px -16px #000;margin-top:-1px}
-.nb-note{margin:1.2rem 0 0;font-size:.85rem;color:rgba(246,241,231,.6)}
-@media (max-width:600px){.nb-book{width:160px}}
+<!-- টিকার -->
+<div class="nb-ticker">
+  <span>নতুন উপন্যাস <b>চন্দ্রদ্বীপ</b> · শীঘ্রই আসছে</span>
+  <span>১৮৮০–১৯৪৭ · বিঘাই বসতি</span>
+  <span>গল্প · উপন্যাস · প্রবন্ধ · আইন ও ভূমি</span>
+  <span>নতুন উপন্যাস <b>চন্দ্রদ্বীপ</b> · শীঘ্রই আসছে</span>
+</div>
+
+<!-- বইয়ের তাক -->
+<section class="nb-books">
+  <div class="nb-wrap">
+    <header class="nb-head">
+      <div class="nb-eyebrow">গ্রন্থাবলি</div>
+      <h2>প্রকাশিত বই</h2>
+      <div class="nb-rule"></div>
+    </header>
+
+    <p class="nb-lead">
+      এখন পর্যন্ত প্রকাশিত তিনটি বই। গল্প সংকলন, আইন ও ভূমি বিষয়ক গ্রন্থ এবং গল্প সংকলন।
+    </p>
+
+    <div class="nb-shelf">
+      <a class="nb-book" href="#">
+        <img src="https://gmauvibbl-star.github.io/mostafa-auvi-website/assets/img/books/bajpakhir-punorjonmo.jpg" alt="বাজপাখির পুনর্জন্ম বইয়ের প্রচ্ছদ">
+        <h3>বাজপাখির পুনর্জন্ম</h3>
+        <small>গল্প সংকলন · ২০১৭</small>
+      </a>
+
+      <a class="nb-book" href="#">
+        <img src="https://gmauvibbl-star.github.io/mostafa-auvi-website/assets/img/books/cs-khotiyan.jpg" alt="সি.এস. খতিয়ান ও একটি মামলার ইতিবৃত্ত বইয়ের প্রচ্ছদ">
+        <h3>সি.এস. খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3>
+        <small>আইন ও ভূমি রেকর্ড · ২০১৯</small>
+      </a>
+
+      <a class="nb-book" href="#">
+        <img src="https://gmauvibbl-star.github.io/mostafa-auvi-website/assets/img/books/beraler-quarantine.jpg" alt="বেরালের কোয়ারেন্টিন বইয়ের প্রচ্ছদ">
+        <h3>বেরালের কোয়ারেন্টিন</h3>
+        <small>গল্প সংকলন · ২০২২</small>
+      </a>
+    </div>
+
+    <div class="nb-bar"></div>
+    <p class="nb-note">প্রতিটি বইয়ের বিস্তারিত দেখতে প্রচ্ছদে ক্লিক করুন।</p>
+  </div>
+</section>
