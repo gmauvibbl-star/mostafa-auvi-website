@@ -164,9 +164,11 @@
 
   /* ====================================================================
    *  8. LATEST WRITINGS — auto-display latest published articles
-   *     Fetches the 3 most recent published posts (Bengali) from the same
-   *     Supabase project used by auth.js / posts.html. Reveals the
-   *     <section class="latest-writings"> only when cards render.
+   *     Language-aware: detects whether the current page is the English
+   *     or Bengali edition (via <html lang> or body.lang-en) and fetches
+   *     the matching posts (language=eq.en or language=eq.bn) from the
+   *     same Supabase project used by auth.js / posts.html.
+   *     Reveals the <section class="latest-writings"> only when cards render.
    *     Never shows empty/unpublished content. If Supabase is unreachable,
    *     the section stays hidden (graceful — no broken block on the homepage).
    * ==================================================================== */
@@ -175,6 +177,15 @@
     var grid = document.getElementById("latestGrid");
     if (!section || !grid) return;
 
+    // ---- Language detection (Bengali / English edition) ----
+    var LANG = "bn";
+    var htmlLang = (document.documentElement.getAttribute("lang") || "").trim().toLowerCase();
+    if (htmlLang === "en" ||
+        (document.body && document.body.classList.contains("lang-en")) ||
+        /(?:^|\/)index-en\.html(?:[?#]|$)/.test(window.location.pathname)) {
+      LANG = "en";
+    }
+
     var SUPABASE_URL = (window.SITE_CONFIG && window.SITE_CONFIG.SUPABASE_URL) || "https://voswrndbxrsaqfzwffhh.supabase.co";
     var SUPABASE_ANON_KEY = (window.SITE_CONFIG && window.SITE_CONFIG.SUPABASE_ANON_KEY) || "sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
     if (!SUPABASE_URL.startsWith("https://")) return;
@@ -182,7 +193,16 @@
     var LIMIT = 3;
     var FETCH_LIMIT = 12;
     var SERIES_KEYS = ["chandradwip", "চন্দ্রদ্বীপ"];
-    var CATEGORY_LABELS = {
+
+    // Bilingual category labels
+    var CATEGORY_LABELS = (LANG === "en") ? {
+      kothasahitya:"Fiction",
+      "probandho-sahityasamalochona":"Essays & Criticism",
+      "ain-oadalot":"Law & Justice",
+      "banking-o-orthoniti":"Banking & Economics",
+      "prokashona-o-pdf":"Publications",
+      bhromonkahini:"Travel & Translated Literature"
+    } : {
       kothasahitya:"কথাসাহিত্য",
       "probandho-sahityasamalochona":"প্রবন্ধ ও সাহিত্যসমালোচনা",
       "ain-oadalot":"আইন ও আদালত",
@@ -191,12 +211,30 @@
       bhromonkahini:"ভ্রমণ ও অনুবাদ সাহিত্য"
     };
 
+    // Bilingual UI strings
+    var STR = (LANG === "en") ? {
+      empty:    "No recent writings found.",
+      error:    "Recent writings could not be loaded right now. Please try again.",
+      untitled: "(Untitled)"
+    } : {
+      empty:    "কোনো সাম্প্রতিক লেখা পাওয়া যায়নি।",
+      error:    "সাম্প্রতিক লেখা এখন লোড করা যাচ্ছে না। আবার চেষ্টা করুন।",
+      untitled: "(শিরোনামহীন)"
+    };
+
     function esc(s) {
       return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     }
     function fmtDate(iso) {
       if (!iso) return "";
-      try { return new Date(iso).toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}); }
+      try {
+        if (LANG === "en") {
+          var d = new Date(iso);
+          var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+          return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+        }
+        return new Date(iso).toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"});
+      }
       catch(e){ return ""; }
     }
     function isSeries(category) {
@@ -218,7 +256,7 @@
     function render(rows) {
       var list = prepare(rows);
       if (!list.length) {
-        grid.innerHTML = '<div class="latest-loading">কোনো সাম্প্রতিক লেখা পাওয়া যায়নি।</div>';
+        grid.innerHTML = '<div class="latest-loading">' + esc(STR.empty) + '</div>';
         section.hidden = false;
         return;
       }
@@ -233,7 +271,7 @@
         return '<a class="lw-card" href="./posts/'+encodeURIComponent(p.slug)+'.html">'+
           cover+
           '<span class="lw-cat">'+esc(cat)+'</span>'+
-          '<h3>'+esc(p.title || "(শিরোনামহীন)")+'</h3>'+
+          '<h3>'+esc(p.title || STR.untitled)+'</h3>'+
           (excerpt ? '<p class="lw-excerpt">'+esc(excerpt)+'</p>' : '')+
           (p.published_at ? '<span class="lw-date">'+esc(fmtDate(p.published_at))+'</span>' : '')+
           '</a>';
@@ -241,11 +279,11 @@
       section.hidden = false;
     }
     function showLoadError() {
-      grid.innerHTML = '<div class="latest-loading">সাম্প্রতিক লেখা এখন লোড করা যাচ্ছে না। আবার চেষ্টা করুন।</div>';
+      grid.innerHTML = '<div class="latest-loading">' + esc(STR.error) + '</div>';
       section.hidden = false;
     }
     function restFallback() {
-      var url = SUPABASE_URL + "/rest/v1/posts?select=slug,title,excerpt,cover_image,cover_image_url,category,published_at,language&published=eq.true&language=eq.bn&order=published_at.desc.nullslast&limit=" + FETCH_LIMIT;
+      var url = SUPABASE_URL + "/rest/v1/posts?select=slug,title,excerpt,cover_image,cover_image_url,category,published_at,language&published=eq.true&language=eq." + encodeURIComponent(LANG) + "&order=published_at.desc.nullslast&limit=" + FETCH_LIMIT;
       return fetch(url,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY},cache:"no-store"})
         .then(function(res){ if(!res.ok) throw new Error("REST "+res.status); return res.json(); });
     }
@@ -253,7 +291,7 @@
       var sb = window.supabase && window.supabase.createClient ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
       if (sb) {
         sb.from("posts").select("slug,title,excerpt,cover_image,cover_image_url,category,published_at,language")
-          .eq("published",true).eq("language","bn")
+          .eq("published",true).eq("language",LANG)
           .order("published_at",{ascending:false,nullsFirst:false}).limit(FETCH_LIMIT)
           .then(function(res){ if(res && !res.error) render(res.data); else restFallback().then(render).catch(showLoadError); })
           .catch(function(){ restFallback().then(render).catch(showLoadError); });
@@ -300,81 +338,15 @@
   }
 
   /* ====================================================================
-   *  8. LATEST ENGLISH WRITINGS — fetch from Supabase
-   *     Same as initLatestWritings() but fetches English-language posts
-   *     for the English homepage (index-en.html).
-   *     Reveals <section class="latest-writings"> only when cards render.
+   *  8b. LATEST ENGLISH WRITINGS — legacy no-op.
+   *     initLatestWritings() above is now language-aware and handles both
+   *     the Bengali and English editions automatically, so this stub exists
+   *     only for backward compatibility with older init() callers.
    * ==================================================================== */
   function initLatestWritingsEn() {
-    var section = document.querySelector(".latest-writings");
-    var grid = document.getElementById("latestGridEn");
-    if (!section || !grid) return;
-    var SUPABASE_URL = (window.SITE_CONFIG && window.SITE_CONFIG.SUPABASE_URL) || "https://voswrndbxrsaqfzwffhh.supabase.co";
-    var SUPABASE_ANON_KEY = (window.SITE_CONFIG && window.SITE_CONFIG.SUPABASE_ANON_KEY) || "sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
-    if (!window.supabase || !SUPABASE_URL.startsWith("https://")) return;
-
-    function esc(s) {
-      return String(s == null ? "" : s)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
-    function fmtDate(iso) {
-      if (!iso) return "";
-      try {
-        var d = new Date(iso);
-        var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-        return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
-      } catch (e) { return ""; }
-    }
-    function catLabelEn(c) {
-      var map = {
-        kothasahitya: "Fiction",
-        "probandho-sahityasamalochona": "Essays & Criticism",
-        "ain-oadalot": "Law & Justice",
-        "banking-o-orthoniti": "Banking & Economics",
-        "prokashona-o-pdf": "Publications",
-        bhromonkahini: "Travel & Translated Literature",
-        chandradwip: "Chandradwip",
-      };
-      return map[c] || c || "";
-    }
-
-    try {
-      var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      sb.from("posts")
-        .select("slug,title,excerpt,cover_image,cover_image_url,category,published_at,language")
-        .eq("published", true)
-        .eq("language", "en")
-        .order("published_at", { ascending: false, nullsFirst: false })
-        .limit(3)
-        .then(function (res) {
-          var rows = (res && res.data) || [];
-          if (!rows.length) {
-            grid.innerHTML = '<div class="latest-loading">No recent writings found.</div>';
-            section.hidden = false;
-            return;
-          }
-          grid.innerHTML = '<div class="lw-grid">' + rows.map(function (p) {
-            var coverUrl = p.cover_image || p.cover_image_url || "";
-            var cover = coverUrl
-              ? '<img src="' + esc(coverUrl) + '" alt="' + esc(p.title || "") + '" loading="lazy" width="400" height="225">'
-              : '<div class="lw-fallback" aria-hidden="true">❦</div>';
-            var excerpt = String(p.excerpt || "").replace(/\s+/g, " ").trim();
-            if (excerpt.length > 140) excerpt = excerpt.slice(0, 140) + "…";
-            return '<a class="lw-card" href="./posts/' + encodeURIComponent(p.slug) + '.html">' +
-              cover +
-              '<span class="lw-cat">' + esc(catLabelEn(p.category)) + '</span>' +
-              '<h3>' + esc(p.title || "") + '</h3>' +
-              '<span class="lw-date">' + esc(fmtDate(p.published_at)) + '</span>' +
-            '</a>';
-          }).join("") + '</div>';
-          section.hidden = false;
-        })
-        .catch(function () {
-          grid.innerHTML = '<div class="latest-loading">Recent writings could not be loaded right now. Please try again.</div>';
-          section.hidden = false;
-        });
-    } catch (e) { /* leave section hidden */ }
+    // Intentionally empty. The unified initLatestWritings() now detects
+    // the page language and fetches the correct posts.
+    return;
   }
 
   /* ====================================================================
