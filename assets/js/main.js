@@ -283,7 +283,8 @@
         var excerpt = String(p.excerpt || "").replace(/\s+/g," ").trim();
         if (excerpt.length > 140) excerpt = excerpt.slice(0,140) + "…";
         var cat = CATEGORY_LABELS[String(p.category||"").trim().toLowerCase()] || p.category || "";
-        return '<a class="lw-card" href="./posts/'+encodeURIComponent(p.slug)+'.html">'+
+        var cardHref = 'read.html?slug='+encodeURIComponent(p.slug)+'&lang='+LANG;
+        return '<a class="lw-card" href="'+cardHref+'">'+
           cover+
           '<span class="lw-cat">'+esc(cat)+'</span>'+
           '<h3>'+esc(p.title || STR.untitled)+'</h3>'+
