@@ -194,15 +194,29 @@
     var FETCH_LIMIT = 12;
     var SERIES_KEYS = ["chandradwip", "চন্দ্রদ্বীপ"];
 
-    // Bilingual category labels
-    var CATEGORY_LABELS = (LANG === "en") ? {
+    // Bilingual category labels.
+    // Supabase stores the category as either the slug key (e.g.
+    // "probandho-sahityasamalochona") or the Bengali display text
+    // (e.g. "প্রবন্ধ ও সাহিত্যসমালোচনা"). We map BOTH forms so the
+    // English page gets English labels even when the DB row was
+    // created with the Bengali category text.
+    var CATEGORY_LABELS_EN = {
+      // slug keys
       kothasahitya:"Fiction",
       "probandho-sahityasamalochona":"Essays & Criticism",
       "ain-oadalot":"Law & Justice",
       "banking-o-orthoniti":"Banking & Economics",
       "prokashona-o-pdf":"Publications",
-      bhromonkahini:"Travel & Translated Literature"
-    } : {
+      bhromonkahini:"Travel & Translated Literature",
+      // Bengali display text (reverse-mapped to English)
+      "কথাসাহিত্য":"Fiction",
+      "প্রবন্ধ ও সাহিত্যসমালোচনা":"Essays & Criticism",
+      "আইন ও আদালত":"Law & Justice",
+      "ব্যাংকিং ও অর্থনীতি":"Banking & Economics",
+      "প্রকাশনা":"Publications",
+      "ভ্রমণ ও অনুবাদ সাহিত্য":"Travel & Translated Literature"
+    };
+    var CATEGORY_LABELS_BN = {
       kothasahitya:"কথাসাহিত্য",
       "probandho-sahityasamalochona":"প্রবন্ধ ও সাহিত্যসমালোচনা",
       "ain-oadalot":"আইন ও আদালত",
@@ -210,6 +224,7 @@
       "prokashona-o-pdf":"প্রকাশনা",
       bhromonkahini:"ভ্রমণ ও অনুবাদ সাহিত্য"
     };
+    var CATEGORY_LABELS = (LANG === "en") ? CATEGORY_LABELS_EN : CATEGORY_LABELS_BN;
 
     // Bilingual UI strings
     var STR = (LANG === "en") ? {
