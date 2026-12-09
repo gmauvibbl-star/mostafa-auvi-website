@@ -208,3 +208,44 @@ html.dark .zai-books .zai-book-title{color:#713b35!important}
 @media(max-width:420px){.lb-book-shelf{grid-template-columns:1fr}.lb-shelf-book{max-width:240px}}
 html.dark .zai-books{background:#f3f0e8!important;color:#292820!important}
 html.dark .lb-coming-section{background:#e8e4d9!important}
+
+/* Leigh Bardugo reference: charcoal cement texture behind the book sections */
+.zai-books,
+.lb-coming-section{
+  background-color:#171717!important;
+  background-image:
+    linear-gradient(rgba(13,15,15,.78),rgba(13,15,15,.84)),
+    url("https://www.leighbardugo.com/wp-content/uploads/2025/04/black-cement-rough-surface-scaled.jpg")!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  color:#f0ece3!important;
+}
+.zai-books .lb-section-header h2,
+.lb-coming-section .lb-section-header h2{
+  color:#f0ece3!important;
+  background:transparent!important;
+}
+.zai-books .lb-section-header h2::before,
+.zai-books .lb-section-header h2::after,
+.lb-coming-section .lb-section-header h2::before,
+.lb-coming-section .lb-section-header h2::after{background:#b7a47c!important}
+.lb-featured-book{
+  background:rgba(18,22,22,.58)!important;
+  border:1px solid rgba(220,207,177,.24)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.32)!important;
+}
+.lb-subheading{color:#e8ddc7!important}
+.lb-subheading:before,.lb-subheading:after{background:rgba(211,194,158,.55)!important}
+.lb-shelf-book h3,.lb-shelf-book h3 a{color:#e7d6b2!important}
+.lb-shelf-book p{color:#c6c0b5!important}
+.lb-coming-section .cd-note,
+.lb-coming-section .cd-links{color:#f0ece3!important}
+.lb-coming-section .cd-note p{color:#e7e0d4!important}
+.lb-coming-section .cd-card{background:rgba(16,20,19,.72)!important;border-color:rgba(220,207,177,.24)!important}
+.lb-coming-section .cd-card b{color:#e7d6b2!important}
+.lb-coming-section .cd-card span{color:#d4cec2!important}
+html.dark .zai-books,html.dark .lb-coming-section{
+  background-color:#171717!important;
+  background-image:linear-gradient(rgba(13,15,15,.78),rgba(13,15,15,.84)),url("https://www.leighbardugo.com/wp-content/uploads/2025/04/black-cement-rough-surface-scaled.jpg")!important;
+}
