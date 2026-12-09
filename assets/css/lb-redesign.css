@@ -463,3 +463,87 @@ html.dark .lb-writing-card h3{
     background:rgba(10,16,13,.28)!important;
   }
 }
+
+
+/* AUVI HERO: one continuous river landscape, with the transparent author portrait layered over it */
+#single-english-hero{
+  position:relative!important;
+  display:block!important;
+  height:46vh!important;
+  min-height:360px!important;
+  max-height:560px!important;
+  overflow:hidden!important;
+  background:#173b3e url("../img/hero-landscape.svg") center 54%/cover no-repeat!important;
+}
+#single-english-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  display:block!important;
+  background:linear-gradient(90deg,rgba(8,28,31,.12),rgba(8,28,31,.38) 52%,rgba(8,28,31,.54));
+  z-index:0;
+}
+#single-english-hero .lb-hero-bg{
+  position:absolute!important;
+  left:2.5%!important;
+  bottom:0!important;
+  width:46%!important;
+  height:100%!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  background:transparent!important;
+  z-index:1!important;
+  overflow:visible!important;
+}
+#single-english-hero .lb-hero-bg img{
+  display:block!important;
+  width:auto!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 7px 16px rgba(0,0,0,.32))!important;
+}
+#single-english-hero .lb-hero-overlay{display:none!important}
+#single-english-hero .lb-hero-content{
+  position:absolute!important;
+  right:3%!important;
+  top:0!important;
+  bottom:0!important;
+  width:49%!important;
+  max-width:none!important;
+  height:100%!important;
+  padding:24px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  z-index:2!important;
+  text-align:center!important;
+}
+#single-english-hero .lb-hero-name,
+#single-english-hero .lb-hero-eyebrow,
+#single-english-hero .lb-hero-subtitle,
+#single-english-hero .lb-hero-bn{ text-shadow:0 2px 12px rgba(0,0,0,.65)!important; }
+@media(max-width:768px){
+  #single-english-hero{
+    height:430px!important;min-height:430px!important;max-height:430px!important;
+    background-position:52% center!important;
+  }
+  #single-english-hero .lb-hero-bg{left:0!important;width:52%!important;height:72%!important}
+  #single-english-hero .lb-hero-content{
+    right:1%!important;top:0!important;bottom:auto!important;
+    width:53%!important;height:100%!important;padding:12px 8px!important;
+  }
+  #single-english-hero .lb-hero-name{font-size:clamp(1.15rem,5vw,1.8rem)!important}
+  #single-english-hero .lb-hero-subtitle{font-size:.75rem!important}
+  #single-english-hero .lb-hero-bn{font-size:.85rem!important}
+}
