@@ -1,0 +1,67 @@
+/* Author home: ivory paper, fine rules and a quiet botanical watermark.
+   Loaded after books-lb-gallery.css so these rules take precedence. */
+.zai-books,.lb-coming-section,html.dark .zai-books,html.dark .lb-coming-section{
+ position:relative!important;isolation:isolate;overflow:hidden!important;
+ background:#f7f3ec!important;background-image:none!important;color:#2b2823!important;
+ padding:clamp(44px,6vw,84px) clamp(18px,4vw,52px)!important;
+}
+.zai-books::before,.zai-books::after,.lb-coming-section::before,.lb-coming-section::after{content:none!important;display:none!important}
+.zai-books::before,.lb-coming-section::before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ pointer-events:none;background:url("../img/botanical-water.svg") no-repeat left bottom/contain;
+ opacity:.34;left:-2%;bottom:0;top:auto;width:min(46vw,560px);height:min(40vw,480px);
+ border:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important;
+}
+.lb-coming-section::before{transform:scaleX(-1)!important;left:auto;right:-2%}
+.zai-books .zai-wrap,.lb-coming-section .zai-wrap{position:relative!important;z-index:1!important;max-width:1040px;margin:0 auto}
+.zai-books .lb-section-header,.lb-coming-section .lb-section-header{max-width:none!important;margin:0 auto clamp(28px,4vw,48px)!important;text-align:center}
+.zai-books .lb-section-header h2,.lb-coming-section .lb-section-header h2{
+ display:flex!important;align-items:center;justify-content:center;gap:20px;background:transparent!important;
+ color:#2f2b36!important;text-shadow:none!important;font-family:'Tiro Bangla','Cormorant Garamond','Noto Serif Bengali',Georgia,serif!important;
+ font-size:clamp(1.25rem,2.2vw,1.75rem)!important;font-weight:400!important;letter-spacing:.04em!important;
+ padding:0!important;margin:0 auto!important;max-width:760px;
+}
+.zai-books .lb-section-header h2::before,.zai-books .lb-section-header h2::after,.lb-coming-section .lb-section-header h2::before,.lb-coming-section .lb-section-header h2::after{
+ content:""!important;display:block!important;position:static!important;flex:1 1 auto;width:auto!important;height:1px!important;background:#3a3544!important;opacity:.85!important;
+}
+.lb-featured-book{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,340px)!important;grid-template-areas:"copy cover"!important;
+ gap:clamp(26px,5vw,70px)!important;align-items:center!important;max-width:900px!important;margin:0 auto 70px!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;color:#2b2823!important}
+.lb-featured-copy{grid-area:copy;max-width:none!important}
+.lb-featured-cover{grid-area:cover;max-width:300px!important;margin:0 auto!important;perspective:1200px}
+.lb-featured-cover img{box-shadow:14px 18px 30px rgba(40,34,48,.32),3px 4px 8px rgba(40,34,48,.18)!important;transform:perspective(1000px) rotateY(-6deg)!important;border-radius:1px 3px 3px 1px}
+.lb-featured-cover:hover img{transform:perspective(1000px) rotateY(0) translateY(-4px)!important}
+.lb-book-eyebrow{font-family:'EB Garamond','Noto Serif Bengali',serif!important;font-size:.82rem!important;letter-spacing:.14em!important;text-transform:uppercase;color:#8a5c6b!important;margin:0 0 6px!important}
+.lb-featured-copy h3{font-family:'Tiro Bangla','Cormorant Garamond',Georgia,serif!important;color:#2f2b36!important;font-size:clamp(1.7rem,3.2vw,2.5rem)!important;font-weight:400!important;line-height:1.2!important;margin:0 0 6px!important}
+.lb-book-type{font-family:'EB Garamond','Noto Serif Bengali',serif!important;font-style:italic;color:#3b4f7a!important;font-size:1.05rem!important;margin:0 0 18px!important}
+.lb-featured-copy p:not(.lb-book-eyebrow):not(.lb-book-type),.lb-coming-section .cd-note p{font-family:'Noto Serif Bengali','EB Garamond',serif!important;font-size:.98rem!important;line-height:1.85!important;color:#2b2823!important;margin:0 0 14px!important}
+.lb-book-more{display:inline-block!important;margin-top:8px!important;padding:9px 20px!important;border:0!important;background:#3a3040!important;color:#fff!important;text-decoration:none;font-family:'EB Garamond','Noto Serif Bengali',serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:background .2s ease}
+.lb-book-more:hover{background:#5a3f58!important;color:#fff!important}
+.lb-more-books{max-width:760px!important}
+.lb-subheading,.lb-subheading span{color:#2f2b36!important}.lb-subheading{font-size:1.25rem!important}
+.lb-subheading:before,.lb-subheading:after{background:#3a3544!important;opacity:.7}
+.lb-book-shelf{display:flex!important;flex-wrap:wrap;justify-content:center;gap:clamp(30px,7vw,100px)!important}
+.lb-shelf-book{flex:0 1 230px;max-width:230px!important}
+.lb-shelf-book img{box-shadow:10px 14px 24px rgba(40,34,48,.28),2px 3px 6px rgba(40,34,48,.15)!important}
+.lb-shelf-book h3,.lb-shelf-book h3 a{color:#7a3b3b!important;font-size:1rem!important}.lb-shelf-book p{color:#5d5764!important}
+.lb-coming-section .cd-panel{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,420px)!important;grid-template-areas:"note scene" "links links"!important;
+ gap:clamp(24px,4vw,56px)!important;align-items:start!important;max-width:960px!important;margin:0 auto!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.lb-coming-section .cd-note{grid-area:note;max-width:none!important;margin:0!important;color:#2b2823!important;text-align:left}
+.lb-coming-section .cd-note-eyebrow{display:block;font-family:'EB Garamond','Noto Serif Bengali',serif;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:#8a5c6b!important;margin-bottom:10px}
+.lb-coming-section .cd-scene{grid-area:scene;margin:0!important;position:sticky;top:130px;align-self:start;box-shadow:12px 16px 28px rgba(40,34,48,.28),2px 3px 6px rgba(40,34,48,.15);transform:perspective(1000px) rotateY(-3deg);transition:transform .3s ease;background:#fff}
+.lb-coming-section .cd-scene:hover{transform:perspective(1000px) rotateY(0)}
+.lb-coming-section .cd-scene img{display:block;width:100%;height:auto}
+.lb-coming-section .cd-scene-veil{background:linear-gradient(180deg,rgba(20,18,26,0) 45%,rgba(20,18,26,.72))!important}
+.lb-coming-section .cd-scene-caption{color:#fff!important}.lb-coming-section .cd-scene-caption .cd-title{color:#f6ead2!important}
+.lb-coming-section .cd-links{grid-area:links;max-width:none!important;margin:12px 0 0!important;display:flex!important;flex-wrap:wrap;gap:16px;justify-content:center}
+.lb-coming-section .cd-card{flex:1 1 240px;max-width:300px;background:rgba(255,255,255,.72)!important;border:1px solid rgba(58,53,68,.35)!important;box-shadow:none!important;color:#2b2823!important}
+.lb-coming-section .cd-card b{color:#3a3040!important}.lb-coming-section .cd-card span{color:#5d5764!important}
+.lb-coming-section .cd-card:hover{background:#3a3040!important}
+.lb-coming-section .cd-card:hover b,.lb-coming-section .cd-card:hover span,.lb-coming-section .cd-card:hover i{color:#fff!important}
+@media(max-width:760px){
+ .lb-featured-book{grid-template-columns:1fr!important;grid-template-areas:"cover" "copy"!important;margin-bottom:48px!important}
+ .lb-featured-cover{max-width:220px!important}.lb-featured-copy h3,.lb-book-eyebrow,.lb-book-type{text-align:left!important}
+ .lb-book-more{display:inline-block!important;width:auto!important;margin:8px 0 0!important}
+ .lb-coming-section .cd-panel{grid-template-columns:1fr!important;grid-template-areas:"scene" "note" "links"!important}
+ .zai-books::before,.lb-coming-section::before{opacity:.22;width:80vw;height:70vw}
+}
