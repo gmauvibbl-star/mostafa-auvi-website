@@ -3,7 +3,7 @@
   position:relative!important;
   isolation:isolate;
   overflow:hidden;
-  background:#fbfaf8!important;
+  background:#f1eee6!important;
   color:#292721!important;
   padding:clamp(34px,5vw,62px) clamp(18px,4vw,48px) clamp(30px,4vw,48px)!important;
 }
@@ -13,19 +13,19 @@
   position:absolute;
   z-index:-1;
   pointer-events:none;
-  border:2px solid rgba(150,145,151,.14);
+  border:2px solid rgba(112,105,94,.30);
   border-radius:48% 52% 45% 55%;
   transform:rotate(-22deg);
 }
 .zai-books::before{
   width:min(66vw,900px);height:min(27vw,360px);
   left:50%;top:42px;translate:-50% 0;
-  box-shadow:0 0 0 13px rgba(150,145,151,.035),0 0 0 28px rgba(150,145,151,.025);
+  box-shadow:0 0 0 13px rgba(112,105,94,.10),0 0 0 28px rgba(112,105,94,.075);
 }
 .zai-books::after{
   width:min(34vw,460px);height:min(22vw,290px);
   right:-7%;top:100px;transform:rotate(24deg);
-  box-shadow:0 0 0 12px rgba(150,145,151,.03);
+  box-shadow:0 0 0 12px rgba(112,105,94,.09);
 }
 .zai-books .zai-wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
 .zai-books .lb-section-header{
@@ -33,8 +33,8 @@
   margin:0 auto clamp(26px,4vw,46px)!important;
 }
 .zai-books .lb-section-header h2{
-  background:#fbfaf8!important;
-  color:#26231f!important;
+  background:#f1eee6!important;
+  color:#344438!important;
   font-family:'Cormorant Garamond','EB Garamond',Georgia,serif!important;
   font-size:clamp(1.35rem,2.35vw,2rem)!important;
   font-weight:500!important;
@@ -44,8 +44,8 @@
 .zai-books .lb-section-header h2::before,
 .zai-books .lb-section-header h2::after{
   width:clamp(70px,18vw,250px)!important;
-  background:#77736e!important;
-  opacity:.7!important;
+  background:#6e665a!important;
+  opacity:1!important;
 }
 .zai-books .zai-books-intro,
 .zai-books .zai-filters,
@@ -126,12 +126,12 @@
   font-size:clamp(.9rem,1.2vw,1.05rem)!important;
   line-height:1.5!important;
   font-weight:600!important;
-  color:#752b2a!important;
+  color:#713b35!important;
 }
 .zai-books .zai-book-title a{color:inherit!important;text-decoration:none!important}
 .zai-books .zai-book-kind,
 .zai-books .zai-book-meta{
-  color:#777168!important;
+  color:#655f54!important;
   font-family:'EB Garamond',Georgia,serif!important;
   font-size:.82rem!important;
   line-height:1.5!important;
@@ -143,9 +143,9 @@
   margin-top:clamp(24px,4vw,42px)!important;
   text-align:left!important;
 }
-html.dark .zai-books{background:#fbfaf8!important;color:#292721!important}
-html.dark .zai-books .lb-section-header h2{background:#fbfaf8!important;color:#26231f!important}
-html.dark .zai-books .zai-book-title{color:#752b2a!important}
+html.dark .zai-books{background:#f1eee6!important;color:#292721!important}
+html.dark .zai-books .lb-section-header h2{background:#f1eee6!important;color:#344438!important}
+html.dark .zai-books .zai-book-title{color:#713b35!important}
 @media(max-width:680px){
   .zai-books{padding:30px 14px!important}
   .zai-books::before{width:90vw;height:52vw;top:60px}
@@ -161,3 +161,14 @@ html.dark .zai-books .zai-book-title{color:#752b2a!important}
   .zai-books .zai-book:nth-child(3){grid-column:1/-1!important;max-width:170px!important}
   .zai-books .cd-panel{grid-column:1/-1!important}
 }
+
+/* Stronger visible palette and ornament contrast */
+.zai-books{
+  background-color:#f1eee6!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.58),rgba(231,225,213,.18))!important;
+}
+.zai-books::before,.zai-books::after{border-color:rgba(112,105,94,.30)!important}
+.zai-books .lb-section-header h2{color:#344438!important;background:#f1eee6!important}
+.zai-books .lb-section-header h2::before,.zai-books .lb-section-header h2::after{background:#81786a!important}
+.zai-books .zai-book-title,.zai-books .zai-book-title a{color:#713b35!important}
+.zai-books .zai-book-kind,.zai-books .zai-book-meta{color:#655f54!important}
