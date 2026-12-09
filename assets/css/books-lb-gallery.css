@@ -172,3 +172,39 @@ html.dark .zai-books .zai-book-title{color:#713b35!important}
 .zai-books .lb-section-header h2::before,.zai-books .lb-section-header h2::after{background:#81786a!important}
 .zai-books .zai-book-title,.zai-books .zai-book-title a{color:#713b35!important}
 .zai-books .zai-book-kind,.zai-books .zai-book-meta{color:#655f54!important}
+
+/* Featured release and separate forthcoming title */
+.zai-books{background:#f3f0e8!important;color:#292820!important;padding:clamp(38px,5vw,72px) clamp(18px,4vw,52px) 58px!important}
+.zai-books .zai-wrap,.lb-coming-section .zai-wrap{max-width:1120px;margin:0 auto}
+.zai-books .lb-section-header h2,.lb-coming-section .lb-section-header h2{font-family:'Cormorant Garamond','Tiro Bangla',Georgia,serif!important;color:#33443b!important;font-size:clamp(1.65rem,3vw,2.35rem)!important;letter-spacing:.045em!important}
+.lb-featured-book{display:grid;grid-template-columns:minmax(230px,390px) minmax(0,1fr);gap:clamp(30px,6vw,82px);align-items:center;max-width:1000px;margin:0 auto 64px;padding:clamp(24px,4vw,48px);background:#202b2a;color:#f5f0e5;box-shadow:0 18px 42px rgba(25,28,25,.13)}
+.lb-featured-cover{display:block;max-width:340px;margin:0 auto;perspective:1200px}
+.lb-featured-cover img{display:block;width:100%;height:auto;aspect-ratio: .75;object-fit:cover;box-shadow:16px 20px 30px rgba(0,0,0,.38);transform:perspective(1000px) rotateY(-5deg);transition:transform .3s ease}
+.lb-featured-cover:hover img{transform:perspective(1000px) rotateY(0) translateY(-4px)}
+.lb-featured-copy{max-width:590px}
+.lb-book-eyebrow{font-family:'EB Garamond',serif;font-size:.88rem;letter-spacing:.16em;text-transform:uppercase;color:#d7c18d;margin:0 0 13px}
+.lb-featured-copy h3{font-family:'Cormorant Garamond','Tiro Bangla',Georgia,serif;font-size:clamp(2rem,4vw,3.35rem);line-height:1.08;font-weight:500;color:#fff8e9;margin:0 0 10px}
+.lb-book-type{font-family:'EB Garamond','Noto Serif Bengali',serif;color:#d8d0bf;font-size:1.08rem;margin:0 0 24px}
+.lb-featured-copy p:not(.lb-book-eyebrow):not(.lb-book-type){font-family:'EB Garamond','Noto Serif Bengali',serif;font-size:1.08rem;line-height:1.75;color:#e9e4d9;margin:0 0 14px}
+.lb-book-more{display:inline-flex;gap:14px;align-items:center;margin-top:12px;padding-bottom:5px;border-bottom:1px solid #c9b27e;color:#e6cf9c;text-decoration:none;font-family:'EB Garamond',serif;font-size:1.08rem;letter-spacing:.04em}
+.lb-book-more:hover{color:#fff}
+.lb-more-books{max-width:900px;margin:0 auto}
+.lb-subheading{display:flex;align-items:center;gap:22px;justify-content:center;margin:0 auto 30px;color:#35453b;font-family:'Cormorant Garamond','Tiro Bangla',serif;font-size:1.5rem;letter-spacing:.06em}
+.lb-subheading:before,.lb-subheading:after{content:"";height:1px;background:#9a907e;flex:1;max-width:220px}
+.lb-book-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,90px);justify-items:center}
+.lb-shelf-book{width:100%;max-width:260px;text-align:center}
+.lb-shelf-book>a{display:block;perspective:1000px}
+.lb-shelf-book img{display:block;width:100%;max-width:220px;margin:0 auto;height:auto;aspect-ratio:.69;object-fit:cover;box-shadow:9px 13px 22px rgba(35,31,26,.2);transform:perspective(900px) rotateY(-3deg);transition:transform .3s ease}
+.lb-shelf-book a:hover img{transform:perspective(900px) rotateY(0) translateY(-5px)}
+.lb-shelf-book h3{font-family:'Noto Serif Bengali','EB Garamond',serif;font-size:1.05rem;line-height:1.5;margin:18px 0 4px;color:#713b35}
+.lb-shelf-book h3 a{color:inherit;text-decoration:none}
+.lb-shelf-book p{font-family:'EB Garamond','Noto Serif Bengali',serif;color:#655f54;margin:0;font-size:.95rem}
+.lb-coming-section{position:relative;background:#e8e4d9;padding:clamp(38px,5vw,68px) clamp(18px,4vw,52px);overflow:hidden}
+.lb-coming-section .cd-panel{display:block!important;width:100%!important;max-width:1000px!important;margin:0 auto!important;background:transparent!important}
+.lb-coming-section .cd-scene{margin:0 auto 26px}
+.lb-coming-section .cd-note{max-width:900px;margin:0 auto}
+.lb-coming-section .cd-links{max-width:1000px;margin:28px auto 0}
+@media(max-width:700px){.lb-featured-book{grid-template-columns:1fr;padding:24px 20px;gap:28px}.lb-featured-cover{max-width:250px}.lb-featured-copy h3{text-align:center}.lb-book-eyebrow,.lb-book-type{text-align:center}.lb-book-more{display:flex;width:max-content;margin:18px auto 0}.lb-book-shelf{gap:24px 18px}.lb-shelf-book img{max-width:170px}.lb-shelf-book h3{font-size:.9rem}}
+@media(max-width:420px){.lb-book-shelf{grid-template-columns:1fr}.lb-shelf-book{max-width:240px}}
+html.dark .zai-books{background:#f3f0e8!important;color:#292820!important}
+html.dark .lb-coming-section{background:#e8e4d9!important}
