@@ -1,0 +1,133 @@
+/* ════════════════════════════════════════════════════════════════
+   Simple Hero Banner — Young International Writers Style
+   Clean split-layout: portrait + bilingual name (Bangla + English)
+   ════════════════════════════════════════════════════════════════ */
+
+/* Override the old hero styles — remove decorative borders and seal */
+#single-english-hero{
+  position:relative;
+  padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) clamp(24px,4vw,40px);
+  background:var(--paper);
+}
+#single-english-hero::after,
+#single-english-hero::before{
+  display:none!important;
+  content:none!important;
+}
+#single-english-hero .auvi-hero-seal{
+  display:none!important;
+}
+
+/* Main split-layout container */
+.auvi-hero-simple{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(28px,5vw,64px);
+  max-width:920px;
+  margin:0 auto;
+  flex-wrap:wrap;
+}
+
+/* Portrait — clean, simple, no heavy decoration */
+.auvi-hero-portrait{
+  flex:0 0 auto;
+  width:clamp(160px,22vw,220px);
+}
+.auvi-hero-portrait img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:6px;
+  box-shadow:0 2px 16px rgba(15,61,62,.12);
+}
+html.dark .auvi-hero-portrait img{
+  box-shadow:0 2px 16px rgba(0,0,0,.4);
+}
+
+/* Text block — elegant, editorial typography */
+.auvi-hero-text{
+  flex:1 1 280px;
+  text-align:left;
+  max-width:480px;
+}
+
+/* Bangla name — large, warm, serif */
+.auvi-hero-text .auvi-hero-bn-name{
+  font-family:var(--font-bn-display),'Tiro Bangla',serif;
+  font-weight:700;
+  font-size:clamp(1.7rem,3.5vw,2.4rem);
+  line-height:1.25;
+  color:var(--text);
+  margin:0 0 2px;
+  letter-spacing:.01em;
+}
+
+/* Bangla title — smaller, muted, letter-spaced */
+.auvi-hero-text .auvi-hero-bn-title{
+  font-family:var(--font-bn),'Noto Serif Bengali',serif;
+  font-weight:500;
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+  color:var(--gold-dim);
+  letter-spacing:.06em;
+  margin:0 0 clamp(14px,2vw,20px);
+}
+
+/* Thin gold divider */
+.auvi-hero-divider{
+  width:48px;
+  height:1px;
+  background:var(--gold);
+  margin:0 0 clamp(14px,2vw,20px);
+  opacity:.6;
+}
+
+/* English name — elegant caps */
+.auvi-hero-text .auvi-hero-en-name{
+  font-family:var(--font-display),'Cormorant Garamond',serif;
+  font-weight:600;
+  font-size:clamp(1.3rem,2.5vw,1.7rem);
+  letter-spacing:.12em;
+  color:var(--text);
+  margin:0 0 4px;
+  line-height:1.2;
+}
+html.dark .auvi-hero-text .auvi-hero-en-name{
+  color:var(--gold-bright);
+}
+
+/* English title — small caps, muted */
+.auvi-hero-text .auvi-hero-en-title{
+  font-family:var(--font-en),'EB Garamond',serif;
+  font-weight:500;
+  font-size:clamp(.75rem,1.2vw,.88rem);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin:0;
+}
+
+/* ── Mobile: stack vertically, center text ── */
+@media(max-width:640px){
+  .auvi-hero-simple{
+    flex-direction:column;
+    text-align:center;
+    gap:20px;
+  }
+  .auvi-hero-text{
+    text-align:center;
+    max-width:100%;
+  }
+  .auvi-hero-divider{
+    margin-left:auto;
+    margin-right:auto;
+  }
+}
+
+/* Hide the old hero text block (replaced by new structure) */
+#single-english-hero .auvi-hero-bn{
+  display:none!important;
+}
+#single-english-hero > img{
+  display:none!important;
+}
