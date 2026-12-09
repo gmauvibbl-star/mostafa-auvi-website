@@ -249,3 +249,44 @@ html.dark .zai-books,html.dark .lb-coming-section{
   background-color:#171717!important;
   background-image:linear-gradient(rgba(13,15,15,.78),rgba(13,15,15,.84)),url("https://www.leighbardugo.com/wp-content/uploads/2023/07/lbardugo_woods_edit_crop_gradient_darker.jpg")!important;
 }
+
+
+/* Readable forest background: let the artwork and decorative alpana remain visible */
+.zai-books,
+.lb-coming-section{
+  background-color:#24302a!important;
+  background-image:
+    linear-gradient(rgba(13,18,16,.24),rgba(13,18,16,.34)),
+    url("https://www.leighbardugo.com/wp-content/uploads/2023/07/lbardugo_woods_edit_crop_gradient_darker.jpg")!important;
+  background-size:cover!important;
+  background-position:center 46%!important;
+  background-repeat:no-repeat!important;
+}
+.zai-books::before,
+.zai-books::after,
+.lb-coming-section::before,
+.lb-coming-section::after{
+  z-index:0!important;
+  border:2px solid rgba(224,207,166,.62)!important;
+  box-shadow:0 0 0 12px rgba(224,207,166,.12),0 0 0 25px rgba(224,207,166,.07)!important;
+  pointer-events:none!important;
+}
+.zai-books .zai-wrap,
+.lb-coming-section .zai-wrap{
+  position:relative!important;
+  z-index:1!important;
+}
+.zai-books .lb-section-header h2,
+.lb-coming-section .lb-section-header h2{
+  color:#f6eddb!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+.lb-featured-book{
+  background:rgba(18,25,22,.48)!important;
+  border-color:rgba(224,207,166,.36)!important;
+}
+html.dark .zai-books,
+html.dark .lb-coming-section{
+  background-color:#24302a!important;
+  background-image:linear-gradient(rgba(13,18,16,.24),rgba(13,18,16,.34)),url("https://www.leighbardugo.com/wp-content/uploads/2023/07/lbardugo_woods_edit_crop_gradient_darker.jpg")!important;
+}
