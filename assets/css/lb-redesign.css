@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
    Leigh Bardugo-inspired Design — Full Redesign
    Dark teal hero, gold accents, small-caps serif (Cinzel)
-   For Mostafa Auvi's English homepage
+   For Mostafa Auvi's website (English + Bangla)
    ════════════════════════════════════════════════════════════════ */
 
 /* ═══ Import Cinzel font for fantasy/literary headings ═══ */
@@ -26,10 +26,10 @@
   --lb-font-body:'EB Garamond','Georgia',serif;
 }
 
-/* ═══ Override old hero styles ═══ */
+/* ═══ Override old hero styles — height reduced to HALF (50vh) ═══ */
 #single-english-hero{
   position:relative;
-  min-height:100vh;
+  min-height:50vh;
   padding:0;
   background:var(--lb-dark-teal);
   overflow:hidden;
@@ -80,30 +80,30 @@
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  padding:clamp(40px,8vw,80px) clamp(30px,5vw,60px);
+  padding:clamp(20px,4vw,40px) clamp(20px,4vw,40px);
   max-width:600px;
 }
 
 /* Small-caps eyebrow text */
 .lb-hero-eyebrow{
   font-family:var(--lb-font-display);
-  font-size:clamp(.7rem,1.2vw,.85rem);
+  font-size:clamp(.65rem,1vw,.8rem);
   font-weight:500;
   letter-spacing:.35em;
   text-transform:uppercase;
   color:var(--lb-gold-bright);
-  margin:0 0 clamp(20px,3vw,32px);
+  margin:0 0 clamp(12px,2vw,20px);
   opacity:.9;
 }
 
 /* Large name — metallic gold/silver treatment */
 .lb-hero-name{
   font-family:var(--lb-font-display);
-  font-size:clamp(2.5rem,7vw,5rem);
+  font-size:clamp(1.8rem,4.5vw,3.5rem);
   font-weight:700;
   letter-spacing:.08em;
   line-height:1.1;
-  margin:0 0 clamp(8px,1.5vw,14px);
+  margin:0 0 clamp(6px,1vw,10px);
   background:linear-gradient(180deg,var(--lb-gold-bright) 0%,var(--lb-gold) 50%,var(--lb-gold-dim) 100%);
   -webkit-background-clip:text;
   background-clip:text;
@@ -114,22 +114,22 @@
 /* Subtitle / tagline */
 .lb-hero-subtitle{
   font-family:var(--lb-font-serif);
-  font-size:clamp(1.1rem,2vw,1.5rem);
+  font-size:clamp(.9rem,1.5vw,1.2rem);
   font-weight:500;
   letter-spacing:.15em;
   text-transform:uppercase;
   color:var(--lb-cream);
-  margin:0 0 clamp(12px,2vw,20px);
+  margin:0 0 clamp(8px,1.5vw,14px);
   opacity:.85;
 }
 
 /* Bangla name */
 .lb-hero-bn{
   font-family:var(--font-bn-display,'Tiro Bangla',serif);
-  font-size:clamp(1.3rem,2.5vw,1.8rem);
+  font-size:clamp(1.1rem,2vw,1.5rem);
   font-weight:600;
   color:var(--lb-gold-bright);
-  margin:0 0 clamp(30px,5vw,48px);
+  margin:0 0 clamp(16px,3vw,28px);
   opacity:.8;
   letter-spacing:.02em;
 }
@@ -138,17 +138,17 @@
 .lb-hero-btn{
   display:inline-block;
   font-family:var(--lb-font-display);
-  font-size:clamp(.8rem,1.2vw,.95rem);
+  font-size:clamp(.7rem,1vw,.85rem);
   font-weight:600;
   letter-spacing:.25em;
   text-transform:uppercase;
   color:var(--lb-gold-bright);
   text-decoration:none;
-  padding:clamp(14px,1.5vw,18px) clamp(32px,4vw,48px);
+  padding:clamp(10px,1.2vw,14px) clamp(24px,3vw,36px);
   border:1.5px solid var(--lb-gold);
   background:transparent;
   transition:all .3s ease;
-  margin-top:clamp(10px,2vw,16px);
+  margin-top:clamp(6px,1.5vw,12px);
 }
 .lb-hero-btn:hover{
   background:var(--lb-gold);
@@ -476,14 +476,15 @@
 @media(max-width:768px){
   #single-english-hero{
     flex-direction:column;
+    min-height:auto;
   }
   .lb-hero-bg{
-    flex:0 0 40vh;
+    flex:0 0 35vh;
     width:100%;
   }
   .lb-hero-content{
     flex:1 1 auto;
-    padding:40px 20px;
+    padding:30px 20px;
   }
   .lb-footer-inner{
     grid-template-columns:1fr;
