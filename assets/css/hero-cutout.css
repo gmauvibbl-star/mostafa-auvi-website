@@ -1,0 +1,14 @@
+/* Transparent portrait on the single, full-bleed woodland background. */
+#single-english-hero .lb-hero-bg{padding:0!important;background:transparent!important;align-items:flex-end!important;justify-content:center!important}
+#single-english-hero .lb-hero-bg img{
+ height:100%!important;max-height:100%!important;width:auto!important;max-width:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45));
+ -webkit-mask-image:linear-gradient(to right,#000 0,#000 74%,transparent 100%);
+ mask-image:linear-gradient(to right,#000 0,#000 74%,transparent 100%);
+}
+#single-english-hero .lb-hero-name{font-family:'Tiro Bangla','Noto Serif Bengali','Cormorant Garamond',Georgia,serif!important;font-size:clamp(2rem,5.2vw,4rem)!important;font-weight:400!important;letter-spacing:.01em!important;text-transform:none!important;line-height:1.2!important;margin:0 0 clamp(8px,1.2vw,14px)!important}
+#single-english-hero .lb-hero-subtitle{font-family:'Tiro Bangla','Noto Serif Bengali','EB Garamond',Georgia,serif!important;font-size:clamp(1.05rem,2vw,1.55rem)!important;letter-spacing:.06em!important;text-transform:none!important;color:#f3e7c8!important;opacity:.95!important;margin:0!important;position:relative;padding-top:clamp(10px,1.4vw,16px)}
+#single-english-hero .lb-hero-subtitle::before{content:"";display:block;width:clamp(56px,8vw,110px);height:1px;background:linear-gradient(90deg,transparent,#d9bf86,transparent);margin:0 auto clamp(10px,1.4vw,16px)}
+html[lang="en"] #single-english-hero .lb-hero-name,body:not(.lang-bn) #single-english-hero .lb-hero-name:lang(en){font-family:'Cormorant Garamond','Playfair Display',Georgia,serif!important}
+@media(max-width:768px){#single-english-hero .lb-hero-bg img{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 78%,transparent 100%)}}
