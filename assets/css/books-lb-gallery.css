@@ -1,0 +1,163 @@
+/* Books gallery — Leigh Bardugo reference: ivory-white field, pale ornament, floating covers */
+.zai-books{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  background:#fbfaf8!important;
+  color:#292721!important;
+  padding:clamp(34px,5vw,62px) clamp(18px,4vw,48px) clamp(30px,4vw,48px)!important;
+}
+.zai-books::before,
+.zai-books::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border:2px solid rgba(150,145,151,.14);
+  border-radius:48% 52% 45% 55%;
+  transform:rotate(-22deg);
+}
+.zai-books::before{
+  width:min(66vw,900px);height:min(27vw,360px);
+  left:50%;top:42px;translate:-50% 0;
+  box-shadow:0 0 0 13px rgba(150,145,151,.035),0 0 0 28px rgba(150,145,151,.025);
+}
+.zai-books::after{
+  width:min(34vw,460px);height:min(22vw,290px);
+  right:-7%;top:100px;transform:rotate(24deg);
+  box-shadow:0 0 0 12px rgba(150,145,151,.03);
+}
+.zai-books .zai-wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+.zai-books .lb-section-header{
+  max-width:none!important;
+  margin:0 auto clamp(26px,4vw,46px)!important;
+}
+.zai-books .lb-section-header h2{
+  background:#fbfaf8!important;
+  color:#26231f!important;
+  font-family:'Cormorant Garamond','EB Garamond',Georgia,serif!important;
+  font-size:clamp(1.35rem,2.35vw,2rem)!important;
+  font-weight:500!important;
+  letter-spacing:.055em!important;
+  padding:0 22px!important;
+}
+.zai-books .lb-section-header h2::before,
+.zai-books .lb-section-header h2::after{
+  width:clamp(70px,18vw,250px)!important;
+  background:#77736e!important;
+  opacity:.7!important;
+}
+.zai-books .zai-books-intro,
+.zai-books .zai-filters,
+.zai-books .zai-book-foot{display:none!important}
+.zai-books .zai-book-rail{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;
+  justify-items:center!important;
+  gap:clamp(22px,5vw,76px)!important;
+  max-width:900px!important;
+  margin:0 auto!important;
+  padding:0 12px!important;
+  overflow:visible!important;
+}
+.zai-books .zai-book{
+  width:100%!important;
+  max-width:238px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+  overflow:visible!important;
+}
+.zai-books .zai-book-cover-link{
+  display:block!important;
+  width:100%!important;
+  margin:0 auto 17px!important;
+  perspective:1000px;
+  border:0!important;
+  background:transparent!important;
+}
+.zai-books .zai-book-cover{
+  position:relative!important;
+  width:min(100%,210px)!important;
+  aspect-ratio: .69!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+  background:#eee!important;
+  border:0!important;
+  border-radius:1px 3px 3px 1px!important;
+  box-shadow:8px 12px 19px rgba(35,31,26,.2),2px 3px 5px rgba(35,31,26,.12)!important;
+  transform:perspective(900px) rotateY(-4deg)!important;
+  transform-origin:left center!important;
+  transition:transform .3s ease,box-shadow .3s ease!important;
+}
+.zai-books .zai-book:nth-child(2) .zai-book-cover{transform:perspective(900px) rotateY(2deg)!important}
+.zai-books .zai-book:nth-child(3) .zai-book-cover{transform:perspective(900px) rotateY(-2deg)!important}
+.zai-books .zai-book-cover::after{
+  content:"";
+  position:absolute;
+  top:2px;right:-5px;bottom:2px;width:5px;
+  background:linear-gradient(90deg,#d8d5ce,#fff 45%,#c9c5bd);
+  transform:skewY(1deg);
+  box-shadow:2px 2px 3px rgba(0,0,0,.12);
+}
+.zai-books .zai-book-cover img{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  aspect-ratio:.69!important;
+  object-fit:cover!important;
+  border-radius:1px 2px 2px 1px!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.zai-books .zai-book:hover .zai-book-cover{
+  transform:perspective(900px) rotateY(0) translateY(-5px)!important;
+  box-shadow:12px 18px 24px rgba(35,31,26,.24)!important;
+}
+.zai-books .zai-book-title{
+  margin:0 auto 4px!important;
+  max-width:230px;
+  font-family:'Noto Serif Bengali','EB Garamond',serif!important;
+  font-size:clamp(.9rem,1.2vw,1.05rem)!important;
+  line-height:1.5!important;
+  font-weight:600!important;
+  color:#752b2a!important;
+}
+.zai-books .zai-book-title a{color:inherit!important;text-decoration:none!important}
+.zai-books .zai-book-kind,
+.zai-books .zai-book-meta{
+  color:#777168!important;
+  font-family:'EB Garamond',Georgia,serif!important;
+  font-size:.82rem!important;
+  line-height:1.5!important;
+}
+.zai-books .zai-book-meta{margin-top:2px!important}
+.zai-books .cd-panel{
+  grid-column:1/-1!important;
+  width:100%!important;max-width:none!important;
+  margin-top:clamp(24px,4vw,42px)!important;
+  text-align:left!important;
+}
+html.dark .zai-books{background:#fbfaf8!important;color:#292721!important}
+html.dark .zai-books .lb-section-header h2{background:#fbfaf8!important;color:#26231f!important}
+html.dark .zai-books .zai-book-title{color:#752b2a!important}
+@media(max-width:680px){
+  .zai-books{padding:30px 14px!important}
+  .zai-books::before{width:90vw;height:52vw;top:60px}
+  .zai-books::after{width:55vw;height:42vw;top:120px}
+  .zai-books .zai-book-rail{gap:18px 12px!important;padding:0!important}
+  .zai-books .zai-book{max-width:100%!important}
+  .zai-books .zai-book-cover{width:min(100%,165px)!important}
+  .zai-books .zai-book-title{font-size:.78rem!important}
+  .zai-books .zai-book-kind,.zai-books .zai-book-meta{font-size:.72rem!important}
+}
+@media(max-width:420px){
+  .zai-books .zai-book-rail{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:360px!important}
+  .zai-books .zai-book:nth-child(3){grid-column:1/-1!important;max-width:170px!important}
+  .zai-books .cd-panel{grid-column:1/-1!important}
+}
