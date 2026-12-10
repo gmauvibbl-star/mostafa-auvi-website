@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>মোস্তফা অভি (Mostafa Auvi) — কথাসাহিত্যিক | বাংলা গল্প ও উপন্যাস</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#0F3D3E">
 <meta name="author" content="মোস্তফা অভি (Mostafa Auvi)">
 <meta name="description" content="কথাসাহিত্যিক মোস্তফা অভির আনুষ্ঠানিক ওয়েবসাইট — প্রকাশিত বই, গল্প, উপন্যাস, প্রবন্ধ ও সাহিত্যসমালোচনা।">
 <meta name="keywords" content="মোস্তফা অভি, Mostafa Auvi, কথাসাহিত্যিক, বাংলা সাহিত্য, গল্প, উপন্যাস, প্রবন্ধ, সাহিত্যসমালোচনা, চন্দ্রদ্বীপ">
@@ -80,12 +80,10 @@
 <link rel="stylesheet" href="assets/css/author-sections.css?v=20261210a">
 <link rel="stylesheet" href="assets/css/hero-cutout.css?v=20261210a">
 
-<!-- নতুন সাহিত্যিক হিরো ব্যানার স্টাইল -->
+<!-- নতুন ন্যাভিগেশন বার স্টাইল (লেই বার্ডুগো স্টাইল) -->
 <style>
-/* ==================== নতুন হিরো ব্যানার — লেই বার্ডুগো স্টাইল ==================== */
 :root {
     --hero-bg-dark: #0a0a0f;
-    --hero-bg-darker: #050508;
     --hero-text-primary: #f5f0e8;
     --hero-text-secondary: #c5a059;
     --hero-text-muted: #8a7d6b;
@@ -103,7 +101,7 @@
     align-items: center;
     padding: 1.2rem 2.5rem;
     z-index: 200;
-    background: linear-gradient(to bottom, rgba(10,10,15,0.85), transparent);
+    background: linear-gradient(to bottom, rgba(10,10,15,0.6), transparent);
     transition: background 0.4s ease, padding 0.4s ease;
 }
 
@@ -178,81 +176,41 @@
     cursor: pointer;
 }
 
-/* হিরো স্লাইডার */
-.lb-hero-slider {
+/* হিরো ব্যানার — মূল ছবি সহ (ডাল-লতা ব্যাকগ্রাউন্ড) */
+#single-english-hero {
     position: relative;
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
     background-color: var(--hero-bg-dark);
 }
 
-.lb-hero-slide {
+#single-english-hero .lb-hero-bg {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    opacity: 0;
-    transition: opacity 1.5s ease-in-out;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+    z-index: 0;
 }
 
-.lb-hero-slide.active { opacity: 1; }
-
-.lb-hero-slide::before {
-    content: "";
+#single-english-hero .lb-hero-overlay {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: linear-gradient(to bottom, rgba(10,10,15,0.5) 0%, rgba(10,10,15,0.65) 50%, rgba(10,10,15,0.75) 100%);
+    background: linear-gradient(to right, rgba(10,10,15,0.75) 0%, rgba(10,10,15,0.45) 40%, rgba(10,10,15,0.2) 100%);
     z-index: 1;
 }
 
-.lb-hero-slide-1 {
-    background-image: url('assets/img/hero-banner-fallback.jpg');
-    background-size: cover;
-    background-position: center center;
-}
-
-.lb-hero-slide-2 {
-    background: linear-gradient(135deg, #1a1510, #0a0a0f);
-    background-size: cover;
-    background-position: center center;
-}
-
-.lb-hero-slide-2::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: radial-gradient(ellipse at center, rgba(114,47,55,0.15) 0%, transparent 70%);
-    z-index: 0;
-}
-
-.lb-hero-slide-3 {
-    background: linear-gradient(135deg, #0f0a08, #1a1208);
-    background-size: cover;
-    background-position: center center;
-}
-
-.lb-hero-slide-3::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%);
-    z-index: 0;
-}
-
-.lb-hero-content {
+#single-english-hero .lb-hero-content {
     position: relative;
     z-index: 2;
     max-width: 800px;
     padding: 0 2rem;
+    text-align: center;
 }
 
-.lb-hero-overline {
+.lb-hero-eyebrow {
     font-size: 0.95rem;
     letter-spacing: 0.3em;
     color: var(--hero-text-secondary);
@@ -261,25 +219,39 @@
     text-transform: uppercase;
 }
 
-.lb-hero-title {
-    font-size: clamp(2.8rem, 8vw, 5.5rem);
-    font-weight: 400;
-    line-height: 1.1;
-    margin-bottom: 1rem;
+.lb-hero-name {
+    font-family: 'Tiro Bangla','Noto Serif Bengali','Cormorant Garamond',Georgia,serif!important;
+    font-size: clamp(2rem,5.2vw,4rem)!important;
+    font-weight: 400!important;
+    letter-spacing: .01em!important;
+    line-height: 1.2!important;
+    margin: 0 0 clamp(8px,1.2vw,14px)!important;
     color: var(--hero-text-primary);
     text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
-    font-family: 'Tiro Bangla', serif;
 }
 
 .lb-hero-subtitle {
-    font-size: 1.2rem;
-    color: var(--hero-text-secondary);
-    margin-bottom: 2rem;
+    font-family: 'Tiro Bangla','Noto Serif Bengali','EB Garamond',Georgia,serif!important;
+    font-size: clamp(1.05rem,2vw,1.55rem)!important;
+    letter-spacing: .06em!important;
+    color: #f3e7c8!important;
+    opacity: .95!important;
+    margin: 0!important;
+    position: relative;
+    padding-top: clamp(10px,1.4vw,16px);
     font-style: italic;
-    font-family: 'Tiro Bangla', serif;
 }
 
-.lb-hero-bn-name {
+.lb-hero-subtitle::before {
+    content: "";
+    display: block;
+    width: clamp(56px,8vw,110px);
+    height: 1px;
+    background: linear-gradient(90deg,transparent,#d9bf86,transparent);
+    margin: 0 auto clamp(10px,1.4vw,16px);
+}
+
+.lb-hero-bn {
     font-size: 1.1rem;
     color: var(--hero-text-muted);
     margin-bottom: 2.5rem;
@@ -305,109 +277,23 @@
     border-color: var(--hero-text-primary);
 }
 
-/* ক্যারোসেল অ্যারো */
-.lb-hero-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 2rem;
-    color: var(--hero-text-primary);
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    width: 48px; height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: all 0.3s ease;
-    border-radius: 50%;
-    user-select: none;
-}
-
-.lb-hero-arrow:hover {
-    background: var(--hero-accent);
-    border-color: var(--hero-accent);
-}
-
-.lb-hero-arrow-left { left: 2rem; }
-.lb-hero-arrow-right { right: 2rem; }
-
-/* হিরো ইন্ডিকেটর */
-.lb-hero-indicators {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 0.6rem;
-    z-index: 10;
-}
-
-.lb-indicator {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.3);
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.lb-indicator.active {
-    background: var(--hero-accent-gold);
-    transform: scale(1.3);
-}
-
-.lb-indicator:hover {
-    background: rgba(255,255,255,0.6);
-}
-
-/* হিরো স্ক্রল ডাউন ইন্ডিকেটর */
-.lb-scroll-down {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--hero-text-muted);
-    font-size: 0.8rem;
-    text-align: center;
-    z-index: 5;
-    animation: scrollBounce 2s ease-in-out infinite;
-}
-
-.lb-scroll-down span {
-    display: block;
-    font-family: 'Tiro Bangla', serif;
-    margin-bottom: 0.3rem;
-}
-
-@keyframes scrollBounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(8px); }
-}
-
 /* রেসপন্সিভ */
 @media (max-width: 768px) {
     .lb-navbar { padding: 1rem 1.5rem; }
     .lb-nav-menu { display: none; }
     .lb-nav-toggle { display: block; }
-    .lb-hero-arrow { width: 36px; height: 36px; font-size: 1.3rem; }
-    .lb-hero-arrow-left { left: 0.5rem; }
-    .lb-hero-arrow-right { right: 0.5rem; }
-    .lb-hero-content { padding: 0 1.5rem; }
-}
-
-/* মোবাইল মেনু ওপেন */
-.lb-nav-menu.open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    background: rgba(10,10,15,0.98);
-    padding: 1.5rem 2rem;
-    gap: 1rem;
-    border-top: 1px solid rgba(212,175,55,0.1);
-    width: 250px;
+    .lb-nav-menu.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: rgba(10,10,15,0.98);
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(212,175,55,0.1);
+        width: 250px;
+    }
 }
 </style>
 </head>
@@ -433,58 +319,17 @@
 
 <main id="main">
 
-<!-- ==================== হিরো ব্যানার — লেই বার্ডুগো স্টাইল ==================== -->
-<section class="lb-hero-slider" id="home" aria-label="মোস্তফা অভি — কথাসাহিত্যিক">
-    
-    <!-- স্লাইড ১: মূল ছবি -->
-    <div class="lb-hero-slide lb-hero-slide-1 active">
-        <div class="lb-hero-content">
-            <p class="lb-hero-overline">Bengali Fiction Writer</p>
-            <h1 class="lb-hero-title">MOSTAFA AUVI</h1>
-            <p class="lb-hero-subtitle">Fiction Writer &amp; Literary Critic</p>
-            <p class="lb-hero-bn-name">মোস্তফা অভি · কথাসাহিত্যিক</p>
-            <a href="#about" class="lb-hero-btn">আরও জানুন →</a>
-        </div>
-    </div>
-
-    <!-- স্লাইড ২: চন্দ্রদ্বীপ থিম -->
-    <div class="lb-hero-slide lb-hero-slide-2">
-        <div class="lb-hero-content">
-            <p class="lb-hero-overline">আসন্ন উপন্যাস</p>
-            <h1 class="lb-hero-title">চন্দ্রদ্বীপ</h1>
-            <p class="lb-hero-subtitle">ইতিহাসে আছে জীবন, জীবনে আছে গল্প</p>
-            <p class="lb-hero-bn-name">ঐতিহাসিক উপন্যাস · ১৮৮০–১৯৪৭</p>
-            <a href="#coming-soon" class="lb-hero-btn">বিস্তারিত জানুন →</a>
-        </div>
-    </div>
-
-    <!-- স্লাইড ৩: সাহিত্যিক পরিচয় -->
-    <div class="lb-hero-slide lb-hero-slide-3">
-        <div class="lb-hero-content">
-            <p class="lb-hero-overline">লেখকের কথা</p>
-            <h1 class="lb-hero-title">শব্দের জাদুকর</h1>
-            <p class="lb-hero-subtitle">গল্পের স্থপতি ও কল্পনার মুক্তি</p>
-            <p class="lb-hero-bn-name">গল্প · উপন্যাস · প্রবন্ধ · সাহিত্যসমালোচনা</p>
-            <a href="#selected" class="lb-hero-btn">লেখাসমূহ পড়ুন →</a>
-        </div>
-    </div>
-
-    <!-- ক্যারোসেল অ্যারো -->
-    <div class="lb-hero-arrow lb-hero-arrow-left" onclick="lbChangeSlide(-1)">‹</div>
-    <div class="lb-hero-arrow lb-hero-arrow-right" onclick="lbChangeSlide(1)">›</div>
-
-    <!-- ইন্ডিকেটর -->
-    <div class="lb-hero-indicators">
-        <div class="lb-indicator active" onclick="lbGoToSlide(0)"></div>
-        <div class="lb-indicator" onclick="lbGoToSlide(1)"></div>
-        <div class="lb-indicator" onclick="lbGoToSlide(2)"></div>
-    </div>
-
-    <!-- স্ক্রল ডাউন ইন্ডিকেটর -->
-    <div class="lb-scroll-down">
-        <span>স্ক্রল করুন</span>
-        ↓
-    </div>
+<!-- ==================== হিরো ব্যানার — মূল ছবি (ডাল-লতা সহ, জলছাপা ছাড়া) ==================== -->
+<section id="single-english-hero" aria-label="মোস্তফা অভি — কথাসাহিত্যিক">
+<div class="lb-hero-bg"><img id="heroPortraitImg" src="assets/img/hero-banner-fallback.jpg" alt="মোস্তফা অভি — গাছপালা ও ডাল-লতার পটভূমিতে লেখকের ছবি" fetchpriority="high" decoding="async"></div>
+<div class="lb-hero-overlay"></div>
+<div class="lb-hero-content">
+<p class="lb-hero-eyebrow">Bengali Fiction Writer</p>
+<h1 class="lb-hero-name">MOSTAFA AUVI</h1>
+<p class="lb-hero-subtitle">Fiction Writer &amp; Literary Critic</p>
+<p class="lb-hero-bn" lang="bn">মোস্তফা অভি · কথাসাহিত্যিক</p>
+<a class="lb-hero-btn" href="#about">Learn More</a>
+</div>
 </section>
 
 <!-- লেখক পরিচিতি সেকশন -->
@@ -533,8 +378,8 @@
         </figure>
         <div class="cd-note">
           <span class="cd-note-eyebrow">উপন্যাসটি সম্পর্কে</span>
-          <p>চন্দ্রদ্বীপ একটি ঐতিহাসিক উপন্যাস। আখ্যানের সময়সীমা ১৮৮০ থেকে ১৯৪৭—দক্ষিণ বাংলার গ্রামজীবনের ছয়েষ্টি বছরের দীর্ঘ পথপর্ব। উপন্যাসের কেন্দ্রে বিঘাই নামের একটি জনপদ, যেখানে মানুষ আসে নদীপথ ধরে—কেউ নতুন বসতির খোঁজে, কেউ পুরোনো স্মৃতির টানে। কারও হাতে নৌকার হাল, কারও হাতে জাল, কারও কাঁধে সংসারের ভার। জেলে, কৃষক, কায়িক শ্রমিক, জমিদার ও পেশাদার মানুষ—সবার জীবিকা আর স্বপ্ন মিলেমিশে আছে এই জল-মাটির সঙ্গে। এই ভূখণ্ডের ভূগোল স্থির নয়: নদী ভাঙে, চর জাগে, বিল ভরাট হয়, খাল শুকিয়ে যায়; বর্ষায় যে জমি পানির নিচে হারিয়ে যায়, শুষ্ক মৌসুমে সেখানেই জেগে ওঠে কাদামাটির মাঠ আর ঘাসের চর।</p>
-          <p>উপন্যাসের উৎস লেখকের নিজের গ্রামের হারিয়ে যাওয়া বাদামতলা খাল। একসময় সেই খালে নৌকা চলত, ঘাটে মানুষ জড়ো হতো, জলপথে মাছ আর পণ্যের আদান-প্রদান চলত; আজ খালটি আর নেই—শুধু সিএস ও আরএস খতিয়ানের নকশায় তার রেখা বেঁচে আছে। খতিয়ানের সেই সরু রেখাকে কল্পনায় আবার জলপূর্ণ খালে ফিরিয়ে আনার চেষ্টা থেকেই চন্দ্রদ্বীপের জনপদ গড়ে উঠেছে। ভূমি তার পুরোনো রূপ মুছে দেয়, কিন্তু নকশা তা মুছতে দেয় না; সেই অতীতকে না-জানলে বর্তমানকেও পুরোপুরি বোঝা যায় না।</p>
+          <p>চন্দ্রদ্বীপ একটি ঐতিহাসিক উপন্যাস। আখ্যানের সময়সীমা ১৮৮০ থেকে ১৯৪৭—দক্ষিণ বাংলার গ্রামজীবনের ছয়েষ্টি বছরের দীর্ঘ পথপর্ব। উপন্যাসের কেন্দ্রে বিঘাই নামের একটি জনপদ, যেখানে মানুষ আসে নদীপথ ধরে—কেউ নতুন বসতির খোঁজে, কেউ পুরোনো স্মৃতির টানে। কারও হাতে নৌকার হাল, কারও হাতে জাল, কারও কাঁধে সংসারের ভার। জেলে, কৃষক, কায়িক শ্রমিক, জমিদার ও পেশাদার মানুষ—সবার জীবিকা আর স্বপ্ন মিলেমিশে আছে এই জল-মাটির সঙ্গে। এই ভূখণ্ডের ভূগোল স্থির নয়: নদী ভাঙে, চর জাগে, বিল ভরাট হয়, খাল শুকিয়ে যায়; বর্ষায় যে জমি পানির নিচে হারিয়ে যায়, শুষ্ক মৌসুনে সেখানেই জেগে ওঠে কাদামাটির মাঠ আর ঘাসের চর।</p>
+          <p>উপন্যাসের উৎস লেখকের নিজের গ্রামের হারিয়ে যাওয়া বাদামতলা খাল। একসময় সেই খালে নৌকা চলত, ঘাটে মানুষ জড়ো হতো, জলপথে মাছ আর পণ্যের আদন-প্রদান চলত; আজ খালটি আর নেই—শুধু সিএস ও আরএস খতিয়ানের নকশায় তার রেখা বেঁচে আছে। খতিয়ানের সেই সরু রেখাকে কল্পনায় আবার জলপূর্ণ খালে ফিরিয়ে আনার চেষ্টা থেকেই চন্দ্রদ্বীপের জনপদ গড়ে উঠেছে। ভূমি তার পুরোনো রূপ মুছে দেয়, কিন্তু নকশা তা মুছতে দেয় না; সেই অতীতকে না-জানলে বর্তমানকেও পুরোপুরি বোঝা যায় না।</p>
           <p>আখ্যানে তেরোটি পরিবারের হিজরত জনবসতি গঠনের দীর্ঘ ইতিহাসের এক কল্পিত রূপ পায়: তেরোটি নৌকা এসেছিল, একটি ডুবে যাওয়ায় থেকে যায় বারো নৌকা—তেরো ঘর, তেরো রকম মানুষ, তেরো ধরনের স্মৃতি, আর একটি হারিয়ে যাওয়া, যা আর ফিরে আসে না। সেই নৌবহরের নেতৃত্বে কেরামত মাঝি; তাঁর মেয়ে মানিকজান উপন্যাসের কেন্দ্রীয় চরিত্র—ষোলো-সতেরো বছরের এই মেয়ে বিঘাইয়ের বদলে যাওয়া জীবন, নদীর স্মৃতি আর মানুষের সম্পর্কের মধ্য দিয়ে ধীরে ধীরে বড় হয়ে ওঠে। হাচনদ্দি, মোন্তাজ, রুকিয়া বেগমের মতো মানুষেরা ঘুরে বেড়ায় তার চারপাশে।</p>
           <p>জমিদারি প্রথা, কৃষি, বাজার, নদীপথের বাণিজ্য আর রাজনৈতিক পরিবর্তনের পটভূমিতে মানিকজানের চোখে পাঠক দেখে বদলে যাওয়া উঠোন, নতুন নকশার জমি, হারানো মানুষ আর টিকে থাকা সম্পর্কের ছবি। আর পুরো আখ্যান জুড়ে চন্দ্রদ্বীপ বারবার ফিরে আসে একটি প্রশ্নে—ভূমি কি শুধু মাটি, নাকি তার ভেতরে ঘুমিয়ে আছে আরেক কাল? প্রতিটি গ্রামের নিচে যেমন আরেকটি গ্রাম, প্রতিটি ঘরের তলায় তেমনি জমে থাকে এক পুরোনো ঘরের স্মৃতি।</p>
         </div>
@@ -636,9 +481,8 @@ document.querySelectorAll('.zai-filter').forEach(function(button){
 <script src="assets/js/auth.js"></script>
 <script src="assets/js/main.js?v=20261207-1"></script>
 
-<!-- হিরো স্লাইডার জাভাস্ক্রিপ্ট -->
+<!-- ন্যাভিগেশন বার স্ক্রল ইফেক্ট ও মোবাইল মেনু -->
 <script>
-// ন্যাভিগেশন বার স্ক্রল ইফেক্ট
 window.addEventListener('scroll', function() {
     var navbar = document.getElementById('lbNavbar');
     if (!navbar) return;
@@ -649,50 +493,12 @@ window.addEventListener('scroll', function() {
     }
 });
 
-// হিরো স্লাইডার
-var lbCurrentSlide = 0;
-var lbSlides = document.querySelectorAll('.lb-hero-slide');
-var lbIndicators = document.querySelectorAll('.lb-indicator');
-var lbTotalSlides = lbSlides.length;
-
-function lbGoToSlide(index) {
-    if (lbSlides[lbCurrentSlide]) lbSlides[lbCurrentSlide].classList.remove('active');
-    if (lbIndicators[lbCurrentSlide]) lbIndicators[lbCurrentSlide].classList.remove('active');
-    lbCurrentSlide = index;
-    if (lbSlides[lbCurrentSlide]) lbSlides[lbCurrentSlide].classList.add('active');
-    if (lbIndicators[lbCurrentSlide]) lbIndicators[lbCurrentSlide].classList.add('active');
-}
-
-function lbChangeSlide(direction) {
-    var newIndex = lbCurrentSlide + direction;
-    if (newIndex >= lbTotalSlides) newIndex = 0;
-    if (newIndex < 0) newIndex = lbTotalSlides - 1;
-    lbGoToSlide(newIndex);
-}
-
-// অটো-স্লাইড প্রতি ৬ সেকেন্ডে
-var lbAutoSlide = setInterval(function() {
-    lbChangeSlide(1);
-}, 6000);
-
-// ম্যানুয়াল নেভিগেশনে অটো-স্লাইড রিসেট
-document.querySelectorAll('.lb-hero-arrow, .lb-indicator').forEach(function(el) {
-    el.addEventListener('click', function() {
-        clearInterval(lbAutoSlide);
-        lbAutoSlide = setInterval(function() {
-            lbChangeSlide(1);
-        }, 6000);
-    });
-});
-
-// মোবাইল মেনু টগল
 var lbNavToggle = document.getElementById('lbNavToggle');
 var lbNavMenu = document.getElementById('lbNavMenu');
 if (lbNavToggle && lbNavMenu) {
     lbNavToggle.addEventListener('click', function() {
         lbNavMenu.classList.toggle('open');
     });
-    // মেনুর বাইরে ক্লিক করলে বন্ধ
     document.addEventListener('click', function(e) {
         if (!lbNavToggle.contains(e.target) && !lbNavMenu.contains(e.target)) {
             lbNavMenu.classList.remove('open');
