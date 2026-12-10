@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mostafa-auvi-v44';
+const CACHE_NAME = 'mostafa-auvi-v45';
 
 self.addEventListener('install', e => {
   self.skipWaiting();
