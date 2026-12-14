@@ -122,12 +122,54 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Anek+Bangla:wght@500;600;700&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
-<link rel="stylesheet" href="assets/css/site-unified.css?v=20261205">
+<link rel="stylesheet" href="assets/css/site-unified.css?v=20261205-4">
 <link rel="stylesheet" href="assets/css/section-colors.css?v=1.2">
 <link rel="stylesheet" href="assets/css/lb-redesign.css?v=20261210h">
 <link rel="stylesheet" href="assets/css/books-lb-gallery.css?v=20261210f">
 <link rel="stylesheet" href="assets/css/author-sections.css?v=20261210a">
 <link rel="stylesheet" href="assets/css/hero-cutout.css?v=20261210a">
+<link rel="stylesheet" href="assets/css/hero-clean.css?v=20261214">
+<style>
+/* Hero banner — clean image; text = name & title only */
+#single-english-hero {
+    position: relative;
+    min-height: clamp(480px, 78vh, 820px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #0a0a0f;
+}
+#single-english-hero .lb-hero-bg img { object-position: 32% 30%!important; }
+#single-english-hero .lb-hero-overlay {
+    background: linear-gradient(to bottom, rgba(10,10,15,0.32) 0%, rgba(10,10,15,0.46) 55%, rgba(10,10,15,0.64) 100%)!important;
+}
+.lb-hero-name {
+    font-family: 'Playfair Display','Cormorant Garamond',Georgia,serif!important;
+    font-size: clamp(2.5rem,5.6vw,4.2rem)!important;
+    font-weight: 700!important;
+    letter-spacing: .04em!important;
+    line-height: 1.2!important;
+    margin: 0!important;
+    color: #FFFDF4!important;
+    text-shadow: 0 2px 18px rgba(0,0,0,.55);
+}
+.lb-hero-subtitle {
+    font-family: 'Cormorant Garamond','EB Garamond',Georgia,serif!important;
+    font-size: clamp(1rem,1.8vw,1.4rem)!important;
+    font-style: normal!important;
+    font-weight: 600!important;
+    letter-spacing: .34em!important;
+    text-indent: .34em!important;
+    text-transform: uppercase!important;
+    color: #E3C67A!important;
+    margin: clamp(12px,1.6vw,20px) 0 0!important;
+    padding-top: clamp(12px,1.6vw,18px)!important;
+}
+@media (max-width: 768px) {
+    #single-english-hero .lb-hero-bg img { object-position: 0% 30%!important; }
+}
+</style>
 </head>
 <body class="lang-en auvi-unified">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -170,16 +212,13 @@
 <details class="dropdown"><summary>Upcoming Books ▾</summary><div class="dropdown-panel"><a href="posts.html?category=chandradwip&amp;lang=en">Chandradwip</a></div></details>
 <a href="posts.html?category=prokashona-o-pdf&amp;lang=en">Publications</a><a href="about-en.html">About the Author</a></nav></header></div><main id="main">
 
-<!-- HERO BANNER — Leigh Bardugo Style: Portrait LEFT (visible), Text RIGHT -->
+<!-- HERO BANNER — clean image; text = name & title only -->
 <section id="single-english-hero" aria-label="Mostafa Auvi — Fiction Writer">
-<div class="lb-hero-bg"><img id="heroPortraitImg" src="assets/img/hero-banner-fallback.jpg" alt="Mostafa Auvi — Riverside Portrait" fetchpriority="high" decoding="async"></div>
+<div class="lb-hero-bg" role="img" aria-label="Mostafa Auvi — author portrait against a sunset sky and a lily pond"></div>
 <div class="lb-hero-overlay"></div>
 <div class="lb-hero-content">
-<p class="lb-hero-eyebrow">Bengali Fiction Writer</p>
-<h1 class="lb-hero-name">MOSTAFA AUVI</h1>
+<h1 class="lb-hero-name">Mostafa Auvi</h1>
 <p class="lb-hero-subtitle">Fiction Writer</p>
-<p class="lb-hero-bn" lang="bn">মোস্তফা অভি · কথাসাহিত্যিক</p>
-<a class="lb-hero-btn" href="#about">Learn More</a>
 </div>
 </section>
 
@@ -399,7 +438,6 @@ if ('serviceWorker' in navigator) {
   },{passive:true});
 })();
 </script>
-<script src="assets/js/hero-portrait-data.js" defer></script>
 <script src="assets/js/theme.js?v=1.0" defer></script>
 </body>
 </html>
