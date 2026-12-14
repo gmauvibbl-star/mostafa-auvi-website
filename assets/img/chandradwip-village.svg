@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" preserveAspectRatio="xMidYMid slice">
+  <!-- ====================================================================
+       চন্দ্রদ্বীপ — নতুন পত্তনের গ্রাম
+       Elements: খাল (canal), অরণ্য (forest), নৌকা (boat),
+       কুঁড়েঘর (huts), মানুষ (people), চর (sandbar),
+       খোলা জমিন (open land), নতুন গ্রাম (new settlement)
+       ==================================================================== -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8C788"/>
+      <stop offset="35%" stop-color="#D49B6B"/>
+      <stop offset="65%" stop-color="#B87060"/>
+      <stop offset="100%" stop-color="#7A4A52"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C89060"/>
+      <stop offset="50%" stop-color="#8B5E3C"/>
+      <stop offset="100%" stop-color="#4A3828"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A8845C"/>
+      <stop offset="50%" stop-color="#7A5E40"/>
+      <stop offset="100%" stop-color="#5A4430"/>
+    </linearGradient>
+    <linearGradient id="char" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4B888"/>
+      <stop offset="100%" stop-color="#B89868"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="240" fill="url(#sky)"/>
+  <circle cx="820" cy="180" r="45" fill="#F4D888" opacity="0.85"/>
+  <circle cx="820" cy="180" r="30" fill="#FBE4A0" opacity="0.6"/>
+
+  <path d="M0,210 Q80,170 160,185 Q240,160 320,180 Q400,155 480,175 Q560,165 640,180 Q720,160 800,178 Q880,170 960,185 Q1040,165 1120,180 L1200,185 L1200,240 L0,240 Z" fill="#5A3828" opacity="0.7"/>
+  <path d="M0,225 Q60,205 120,215 Q180,200 240,210 Q300,205 360,215 Q420,200 480,212 Q540,208 600,218 Q660,205 720,215 Q780,210 840,220 Q900,205 960,215 Q1020,212 1080,222 L1200,225 L1200,240 L0,240 Z" fill="#3D2818" opacity="0.8"/>
+
+  <g opacity="0.75">
+    <circle cx="30" cy="195" r="18" fill="#2D1B10"/>
+    <circle cx="55" cy="200" r="14" fill="#2D1B10"/>
+    <circle cx="80" cy="196" r="20" fill="#2D1B10"/>
+    <circle cx="110" cy="203" r="15" fill="#2D1B10"/>
+    <rect x="95" y="200" width="4" height="20" fill="#2D1B10"/>
+    <rect x="72" y="198" width="5" height="22" fill="#2D1B10"/>
+    <rect x="45" y="202" width="4" height="18" fill="#2D1B10"/>
+  </g>
+
+  <g opacity="0.7">
+    <circle cx="1080" cy="198" r="22" fill="#2D1B10"/>
+    <circle cx="1108" cy="202" r="16" fill="#2D1B10"/>
+    <circle cx="1135" cy="196" r="20" fill="#2D1B10"/>
+    <circle cx="1165" cy="203" r="14" fill="#2D1B10"/>
+    <rect x="1093" y="200" width="5" height="22" fill="#2D1B10"/>
+    <rect x="1123" y="198" width="5" height="24" fill="#2D1B10"/>
+    <rect x="1153" y="202" width="4" height="20" fill="#2D1B10"/>
+  </g>
+
+  <path d="M0,240 Q200,245 400,240 Q600,238 800,242 Q1000,240 1200,245 L1200,340 Q1000,345 800,340 Q600,343 400,338 Q200,342 0,340 Z" fill="url(#water)"/>
+
+  <g opacity="0.25" fill="#E8B070">
+    <ellipse cx="300" cy="280" rx="120" ry="3"/>
+    <ellipse cx="600" cy="290" rx="100" ry="2.5"/>
+    <ellipse cx="900" cy="275" rx="140" ry="3"/>
+  </g>
+
+  <ellipse cx="450" cy="310" rx="80" ry="12" fill="url(#char)" opacity="0.85"/>
+  <ellipse cx="780" cy="318" rx="100" ry="14" fill="url(#char)" opacity="0.8"/>
+
+  <g opacity="0.5" fill="#4A6028">
+    <circle cx="435" cy="305" r="4"/>
+    <circle cx="455" cy="307" r="5"/>
+    <circle cx="470" cy="304" r="3"/>
+    <circle cx="770" cy="312" r="5"/>
+    <circle cx="795" cy="314" r="4"/>
+    <circle cx="810" cy="310" r="6"/>
+  </g>
+
+  <g transform="translate(150,255)">
+    <path d="M-40,0 Q-35,12 0,12 Q35,12 40,0 L35,-3 L-35,-3 Z" fill="#3A2818"/>
+    <ellipse cx="0" cy="-3" rx="35" ry="3" fill="#5A3E28"/>
+    <g transform="translate(-5,-14)">
+      <rect x="-1" y="0" width="2" height="14" fill="#4A3020"/>
+      <circle cx="0" cy="-3" r="3" fill="#6B4A30"/>
+      <line x1="5" y1="2" x2="12" y2="-8" stroke="#3A2818" stroke-width="1.5"/>
+    </g>
+    <ellipse cx="0" cy="15" rx="38" ry="2" fill="#3A2818" opacity="0.3"/>
+  </g>
+
+  <g transform="translate(950,265)" opacity="0.6">
+    <path d="M-25,0 Q-22,8 0,8 Q22,8 25,0 L22,-2 L-22,-2 Z" fill="#3A2818"/>
+    <ellipse cx="0" cy="-2" rx="22" ry="2" fill="#5A3E28"/>
+    <g transform="translate(0,-10)">
+      <rect x="-1" y="0" width="2" height="10" fill="#4A3020"/>
+      <circle cx="0" cy="-2" r="2.5" fill="#6B4A30"/>
+    </g>
+  </g>
+
+  <path d="M0,340 Q300,335 600,340 Q900,345 1200,338 L1200,450 L0,450 Z" fill="url(#land)"/>
+
+  <g stroke="#6A5038" stroke-width="0.5" opacity="0.4" fill="none">
+    <path d="M0,360 Q300,358 600,362 Q900,365 1200,360"/>
+    <path d="M0,380 Q300,378 600,382 Q900,385 1200,380"/>
+    <path d="M0,400 Q300,398 600,402 Q900,405 1200,400"/>
+  </g>
+
+  <g transform="translate(180,330)">
+    <g>
+      <path d="M-20,0 L0,-18 L20,0 Z" fill="#8B5E2E"/>
+      <path d="M-22,0 L22,0 L20,8 L-20,8 Z" fill="#6B4420"/>
+      <rect x="-4" y="-6" width="8" height="14" fill="#3A2010"/>
+      <line x1="-18" y1="-8" x2="-2" y2="-16" stroke="#6B4420" stroke-width="0.8"/>
+      <line x1="18" y1="-8" x2="2" y2="-16" stroke="#6B4420" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(35,5)">
+      <path d="M-15,0 L0,-14 L15,0 Z" fill="#7A5224"/>
+      <path d="M-16,0 L16,0 L15,6 L-15,6 Z" fill="#5A3818"/>
+      <rect x="-3" y="-4" width="6" height="10" fill="#2A1808"/>
+    </g>
+  </g>
+
+  <g transform="translate(550,335)">
+    <g>
+      <path d="M-25,0 L0,-22 L25,0 Z" fill="#8B5E2E"/>
+      <path d="M-27,0 L27,0 L25,10 L-25,10 Z" fill="#6B4420"/>
+      <rect x="-5" y="-8" width="10" height="18" fill="#3A2010"/>
+      <line x1="-22" y1="-10" x2="-2" y2="-20" stroke="#6B4420" stroke-width="0.8"/>
+      <line x1="22" y1="-10" x2="2" y2="-20" stroke="#6B4420" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(42,8)">
+      <path d="M-12,0 L0,-11 L12,0 Z" fill="#7A5224"/>
+      <path d="M-13,0 L13,0 L12,5 L-12,5 Z" fill="#5A3818"/>
+      <rect x="-2.5" y="-3" width="5" height="8" fill="#2A1808"/>
+    </g>
+  </g>
+
+  <g transform="translate(950,332)">
+    <g>
+      <path d="M-22,0 L0,-20 L22,0 Z" fill="#8B5E2E"/>
+      <path d="M-24,0 L24,0 L22,9 L-22,9 Z" fill="#6B4420"/>
+      <rect x="-4" y="-7" width="8" height="16" fill="#3A2010"/>
+      <line x1="-20" y1="-9" x2="-2" y2="-18" stroke="#6B4420" stroke-width="0.8"/>
+      <line x1="20" y1="-9" x2="2" y2="-18" stroke="#6B4420" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(38,6)">
+      <path d="M-14,0 L0,-13 L14,0 Z" fill="#7A5224"/>
+      <path d="M-15,0 L15,0 L14,6 L-14,6 Z" fill="#5A3818"/>
+      <rect x="-3" y="-4" width="6" height="10" fill="#2A1808"/>
+    </g>
+  </g>
+
+  <g fill="#3A2818">
+    <g transform="translate(120,365)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+    <g transform="translate(140,367)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+      <line x1="0" y1="12" x2="3" y2="16" stroke="#3A2818" stroke-width="1.5"/>
+      <line x1="0" y1="12" x2="-2" y2="16" stroke="#3A2818" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(260,364)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+    <g transform="translate(280,370)">
+      <ellipse cx="0" cy="0" rx="2" ry="3"/>
+      <rect x="-1.5" y="3" width="3" height="6"/>
+    </g>
+    <g transform="translate(500,363)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+    <g transform="translate(520,366)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+    <g transform="translate(890,365)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+    <g transform="translate(1050,367)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+    <g transform="translate(970,360)">
+      <ellipse cx="0" cy="0" rx="3" ry="4"/>
+      <rect x="-2" y="4" width="4" height="8"/>
+    </g>
+  </g>
+
+  <g fill="#4A5028" opacity="0.6">
+    <ellipse cx="50" cy="430" rx="30" ry="4"/>
+    <ellipse cx="350" cy="435" rx="40" ry="4"/>
+    <ellipse cx="700" cy="430" rx="35" ry="4"/>
+    <ellipse cx="1050" cy="435" rx="38" ry="4"/>
+  </g>
+
+  <g stroke="#5A6028" stroke-width="1" opacity="0.5">
+    <line x1="30" y1="425" x2="32" y2="410"/>
+    <line x1="45" y1="428" x2="47" y2="412"/>
+    <line x1="60" y1="426" x2="62" y2="411"/>
+    <line x1="75" y1="427" x2="77" y2="413"/>
+    <line x1="340" y1="430" x2="342" y2="415"/>
+    <line x1="355" y1="432" x2="357" y2="417"/>
+    <line x1="370" y1="429" x2="372" y2="414"/>
+    <line x1="690" y1="425" x2="692" y2="410"/>
+    <line x1="705" y1="428" x2="707" y2="413"/>
+    <line x1="720" y1="426" x2="722" y2="411"/>
+    <line x1="1040" y1="430" x2="1042" y2="415"/>
+    <line x1="1055" y1="432" x2="1057" y2="417"/>
+    <line x1="1070" y1="429" x2="1072" y2="414"/>
+  </g>
+
+  <g fill="none" stroke="#3D2818" stroke-width="1.5" opacity="0.7">
+    <path d="M300,120 Q305,115 310,120 Q315,115 320,120"/>
+    <path d="M380,100 Q384,96 388,100 Q392,96 396,100"/>
+    <path d="M480,130 Q484,126 488,130 Q492,126 496,130"/>
+    <path d="M620,90 Q624,86 628,90 Q632,86 636,90"/>
+    <path d="M700,115 Q704,111 708,115 Q712,111 716,115"/>
+  </g>
+
+  <g fill="#D8C8B8" opacity="0.3">
+    <ellipse cx="180" cy="310" rx="8" ry="5"/>
+    <ellipse cx="185" cy="300" rx="10" ry="6"/>
+    <ellipse cx="190" cy="290" rx="12" ry="7"/>
+    <ellipse cx="550" cy="312" rx="9" ry="5"/>
+    <ellipse cx="555" cy="302" rx="11" ry="6"/>
+    <ellipse cx="560" cy="292" rx="13" ry="7"/>
+    <ellipse cx="950" cy="311" rx="8" ry="5"/>
+    <ellipse cx="955" cy="301" rx="10" ry="6"/>
+    <ellipse cx="960" cy="291" rx="12" ry="7"/>
+  </g>
+
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.8">
+    <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.25"/>
+  </radialGradient>
+  <rect width="1200" height="450" fill="url(#vignette)"/>
+</svg>
