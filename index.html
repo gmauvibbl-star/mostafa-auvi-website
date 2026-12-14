@@ -78,8 +78,7 @@
 <link rel="stylesheet" href="assets/css/lb-redesign.css?v=20261210h">
 <link rel="stylesheet" href="assets/css/books-lb-gallery.css?v=20261210f">
 <link rel="stylesheet" href="assets/css/author-sections.css?v=20261210a">
-<link rel="stylesheet" href="assets/css/hero-cutout.css?v=20261210a">
-<link rel="stylesheet" href="assets/css/hero-clean.css?v=20261214">
+<link rel="stylesheet" href="assets/css/hero-next.css?v=20261214a">
 
 <!-- নতুন ন্যাভিগেশন বার স্টাইল (লেই বার্ডুগো স্টাইল) -->
 <style>
@@ -176,85 +175,8 @@
     cursor: pointer;
 }
 
-/* হিরো ব্যানার — পরিষ্কার ছবি; লেখা শুধু নাম ও পরিচিতি */
-#single-english-hero {
-    position: relative;
-    min-height: clamp(480px, 78vh, 820px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background-color: #0a0a0f;
-}
-
-#single-english-hero .lb-hero-bg {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-}
-
-#single-english-hero .lb-hero-bg img {
-    width: 100%; height: 100%;
-    object-fit: cover!important;
-    object-position: 32% 30%!important;
-    display: block!important;
-}
-
-#single-english-hero .lb-hero-overlay {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: linear-gradient(to bottom, rgba(10,10,15,0.32) 0%, rgba(10,10,15,0.46) 55%, rgba(10,10,15,0.64) 100%);
-    z-index: 1;
-}
-
-#single-english-hero .lb-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 820px;
-    padding: 0 1.5rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.lb-hero-name {
-    font-family: 'Noto Serif Bengali','Tiro Bangla',serif!important;
-    font-size: clamp(2.6rem,6vw,4.3rem)!important;
-    font-weight: 800!important;
-    line-height: 1.25!important;
-    letter-spacing: .01em!important;
-    margin: 0!important;
-    color: #FFFDF4!important;
-    text-shadow: 0 2px 18px rgba(0,0,0,.55);
-}
-
-.lb-hero-subtitle {
-    font-family: 'Noto Serif Bengali','Tiro Bangla',serif!important;
-    font-size: clamp(1.05rem,1.9vw,1.5rem)!important;
-    font-weight: 600!important;
-    letter-spacing: .14em!important;
-    text-indent: .14em!important;
-    color: #E3C67A!important;
-    margin: clamp(12px,1.6vw,20px) 0 0!important;
-    padding-top: clamp(12px,1.6vw,18px)!important;
-    position: relative;
-}
-
-.lb-hero-subtitle::before {
-    content: "";
-    display: block;
-    width: clamp(64px,9vw,120px);
-    height: 1px;
-    background: linear-gradient(90deg,transparent,#E3C67A,transparent);
-    margin: 0 auto clamp(10px,1.4vw,16px);
-}
-
-@media (max-width: 768px) {
-    #single-english-hero .lb-hero-bg img { object-position: 0% 30%!important; }
-}
+/* হিরো ব্যানার v২-এর সব স্টাইল এখন assets/css/hero-next.css-এ;
+   সেঁকা লেখা দেখানোর কোনো হ্যাক নেই — লেখা সম্পূর্ণ HTML-এ। */
 /* রেসপন্সিভ */
 @media (max-width: 768px) {
     .lb-navbar { padding: 1rem 1.5rem; }
@@ -297,12 +219,13 @@
 
 <main id="main">
 
-<!-- ==================== হিরো ব্যানার — পরিষ্কার ছবি, লেখা শুধু নাম ও পরিচিতি ==================== -->
+<!-- ==================== হিরো ব্যানার v২ — পরিষ্কার ছবি + আল্পনা ডিভাইডার ==================== -->
 <section id="single-english-hero" aria-label="মোস্তফা অভি — কথাসাহিত্যিক">
-<div class="lb-hero-bg" role="img" aria-label="মোস্তফা অভি — সূর্যাস্ত ও শাপলা পুকুরের পটভূমিতে লেখকের ছবি"></div>
+<div class="lb-hero-photo" role="img" aria-label="মোস্তফা অভি — সূর্যাস্ত ও শাপলা পুকুরের পটভূমিতে লেখকের ছবি"></div>
 <div class="lb-hero-overlay"></div>
 <div class="lb-hero-content">
 <h1 class="lb-hero-name" lang="bn">মোস্তফা অভি</h1>
+<div class="lb-hero-alpona" aria-hidden="true"></div>
 <p class="lb-hero-subtitle" lang="bn">কথাসাহিত্যিক</p>
 </div>
 </section>
