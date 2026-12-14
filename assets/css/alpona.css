@@ -1,0 +1,131 @@
+/* ════════════════════════════════════════════════════════════════════
+   আল্পনা — ঐতিহ্যবাহী বাংলা অলংকরণ স্তর (শুধুমাত্র হোমপেইজ)
+   পদ্ম · পানপাতা · লতাপাতা · বিন্দু — অলিভ-কালি ও সোনালি রেখা
+   লোড হয় index.html ও index-en.html-এ; অন্য সব পৃষ্ঠা অপরিবর্তিত থাকে।
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ১ · হিরোর পরে কাগজ-বডির শুরুতে আল্পনা-পাড় (lace border) */
+#about{position:relative;padding-top:48px!important}
+#about::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:36px;
+  background:url("../img/alpona-border.svg") repeat-x 50% 0/auto 36px;
+  opacity:.55;pointer-events:none;
+}
+
+/* ২ · প্রতিটি সেকশন-শিরোনামের নিচে পদ্ম-লতা ফুলকি */
+.lb-section-header{position:relative}
+.lb-section-header::after{
+  content:"";display:block;width:min(340px,72vw);height:30px;margin:12px auto 0;
+  background:url("../img/alpona-divider.svg") no-repeat 50% 50%/contain;
+  opacity:.85;pointer-events:none;
+}
+
+/* ৩ · বই ও চন্দ্রদ্বীপ বন্দরের দুই কোণে আল্পনা পাখা (corner fan) */
+.zai-books .zai-wrap,.lb-coming-section .zai-wrap{position:relative!important;isolation:isolate}
+.zai-books .zai-wrap::before,.zai-books .zai-wrap::after,
+.lb-coming-section .zai-wrap::before,.lb-coming-section .zai-wrap::after{
+  content:"";position:absolute;width:min(210px,26vw);height:min(210px,26vw);
+  background:url("../img/alpona-corner.svg") no-repeat 50% 50%/contain;
+  opacity:.55;pointer-events:none;z-index:-1;
+}
+.zai-books .zai-wrap::before{left:-4px;top:2px;transform:scaleY(-1)}
+.zai-books .zai-wrap::after{right:-4px;top:2px;transform:scale(-1,-1)}
+.lb-coming-section .zai-wrap::before{left:-4px;top:2px;transform:scaleY(-1)}
+.lb-coming-section .zai-wrap::after{right:-4px;top:2px;transform:scale(-1,-1)}
+
+/* ৪ · প্রচ্ছদের নিচে আল্পনা-আসন (মাণ্ডলা) + সরু মেরুন পাড়-ফ্রেম */
+.lb-featured-cover,.lb-shelf-book>a{position:relative;isolation:isolate}
+.lb-featured-cover::before{
+  content:"";position:absolute;left:50%;top:50%;width:138%;aspect-ratio:1/1;
+  translate:-50% -50%;background:url("../img/alpona-mandala.svg") no-repeat 50% 50%/contain;
+  opacity:.5;z-index:-1;pointer-events:none;
+}
+.lb-shelf-book>a::before{
+  content:"";position:absolute;left:50%;top:50%;width:134%;aspect-ratio:1/1;
+  translate:-50% -50%;background:url("../img/alpona-mandala.svg") no-repeat 50% 50%/contain;
+  opacity:.5;z-index:-1;pointer-events:none;
+}
+.lb-featured-cover img,.lb-shelf-book img{
+  outline:1px solid rgba(122,59,59,.3);outline-offset:8px;
+}
+/* তাকের বইয়ের নামের উপরে ছোট আল্পনা */
+.lb-shelf-book h3::before{
+  content:"";display:block;width:132px;height:22px;margin:0 auto 2px;
+  background:url("../img/alpona-sprig.svg") no-repeat 50% 50%/contain;opacity:.55;
+}
+/* বিশেষভাবে উপস্থাপিত বইয়ের শিরোনামের উপরে আল্পনা */
+.lb-featured-copy h3::before{
+  content:"";display:block;width:170px;height:26px;margin:0 0 6px;
+  background:url("../img/alpona-sprig.svg") no-repeat 0 50%/contain;opacity:.6;
+}
+
+/* ৫ · নির্বাচিত লেখা ব্যান্ডের দুই কোণে আল্পনা পাখা */
+.auvi-selected .auvi-wrap{position:relative;isolation:isolate}
+.auvi-selected .auvi-wrap::before,.auvi-selected .auvi-wrap::after{
+  content:"";position:absolute;width:min(190px,24vw);height:min(190px,24vw);
+  background:url("../img/alpona-corner.svg") no-repeat 50% 50%/contain;
+  opacity:.5;pointer-events:none;z-index:-1;
+}
+.auvi-selected .auvi-wrap::before{left:0;top:6px;transform:scaleY(-1)}
+.auvi-selected .auvi-wrap::after{right:0;top:6px;transform:scale(-1,-1)}
+
+/* ৬ · সাম্প্রতিক লেখা বন্দরের নিচে ছোট আল্পনা */
+.recent-wrap::after{
+  content:"";position:absolute;left:50%;bottom:12px;translate:-50% 0;
+  width:min(250px,60vw);height:26px;
+  background:url("../img/alpona-sprig.svg") no-repeat 50% 50%/contain;
+  opacity:.55;pointer-events:none;
+}
+.recent-wrap{padding-bottom:clamp(54px,6vw,78px)!important}
+
+/* ৭ · ফুটারে ক্রিম-সোনালি আল্পনা-পাড় ও জল-ছাপ মাণ্ডলা */
+.lb-footer{position:relative!important;overflow:hidden;padding-top:clamp(58px,7vw,80px)!important}
+.lb-footer::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:44px;
+  transform:none!important;padding:0!important; /* theme-pro-এর ❦ অলংকরণের translateX(-50%) বাতিল */
+  background:url("../img/alpona-border-cream.svg") repeat-x 50% 0/auto 44px;
+  opacity:.75;pointer-events:none;
+}
+.lb-footer::after{
+  content:"";position:absolute;right:-70px;bottom:-70px;width:340px;height:340px;
+  background:url("../img/alpona-mandala-cream.svg") no-repeat 50% 50%/contain;
+  opacity:.14;pointer-events:none;
+}
+
+/* ৮ · ডার্ক মোড — গাঢ় ব্যান্ডে ক্রিম-সোনালি রঙের অলংকরণ */
+html.dark #about::before{background-image:url("../img/alpona-border-cream.svg")}
+html.dark .lb-section-header::after{background-image:url("../img/alpona-divider-cream.svg")}
+html.dark .zai-books .lb-section-header::after,
+html.dark .lb-coming-section .lb-section-header::after{
+  background-image:url("../img/alpona-divider.svg");
+}
+html.dark .auvi-selected .auvi-wrap::before,
+html.dark .auvi-selected .auvi-wrap::after{background-image:url("../img/alpona-corner-cream.svg")}
+html.dark .recent-wrap::after{background-image:url("../img/alpona-sprig-cream.svg")}
+/* বই-বন্দর দুই মোডেই হালকা কাগজ — সেখানে অলিভ অলংকরণই থাকবে */
+html.dark .zai-books .zai-wrap::before,html.dark .zai-books .zai-wrap::after,
+html.dark .lb-coming-section .zai-wrap::before,html.dark .lb-coming-section .zai-wrap::after{
+  background-image:url("../img/alpona-corner.svg");
+}
+html.dark .lb-featured-cover::before,html.dark .lb-shelf-book>a::before{
+  background-image:url("../img/alpona-mandala.svg");
+}
+html.dark .lb-shelf-book h3::before,html.dark .lb-featured-copy h3::before{
+  background-image:url("../img/alpona-sprig.svg");
+}
+html.dark .lb-featured-cover img,html.dark .lb-shelf-book img{
+  outline-color:rgba(212,180,104,.35);
+}
+
+/* ৯ · মোবাইল — অলংকরণ খাটো করে */
+@media(max-width:640px){
+  .zai-books .zai-wrap::before,.zai-books .zai-wrap::after,
+  .lb-coming-section .zai-wrap::before,.lb-coming-section .zai-wrap::after,
+  .auvi-selected .auvi-wrap::before,.auvi-selected .auvi-wrap::after{
+    width:110px;height:110px;opacity:.45;
+  }
+  .lb-featured-cover::before{width:152%}
+  .lb-shelf-book>a::before{width:150%}
+  #about{padding-top:44px!important}
+  .lb-footer::before{height:34px;background-size:auto 34px}
+}
