@@ -1,0 +1,25 @@
+/* ════════════════════════════════════════════════════════════════
+   hero-clean.css — হিরো ব্যানারের পরিষ্কার অংশ
+   মূল ব্যানার ছবিতে (hero-banner-fallback.jpg) "MOSTAFA AUVI /
+   Fiction Writer..." লেখা সেঁকা ছিল; HTML-এর নাম-লেখার সাথে দু'বার
+   দেখাচ্ছিল। তাই ছবিটির শুধু বাম দিকের লেখা-ছাড়া অংশ (প্রতিকৃতি ও
+   স্মৃতিসৌধ — প্রস্থের ~৫৮%) দেখানো হয়: .lb-hero-bg পাত্রকে ১৭২%
+   চওড়া করে বাম ধারে রাখা হয়েছে। লেখা ছবির ৬১% থেকে শুরু, তাই
+   দৃশ্যমান অংশ কখনোই সেখানে পৌঁছায় না।
+   মাপ (hero-banner-fallback.jpg, 1920×768):
+   • স্মৃতিসৌধের ডান ধারা ৫৭.৬% — কাটা হয় ৫৮.১%-এ (১/১৭২%)
+   • প্রতিকৃতি (মুখ) অঞ্চল x ২৬০-৬৬০ — মোবাইলে position-x ২০% উইন্ডোকে
+     ২৩৬-৬৯১-এ সরায়, মুখ সম্পূর্ণ দৃশ্যমান থাকে
+   • সেঁকা লেখা শুরু ৬১.২% — ৫৯px নিরাপদ মার্জিন
+   ════════════════════════════════════════════════════════════════ */
+#single-english-hero .lb-hero-bg{
+  width:172%!important;
+  background-image:url("../img/hero-banner-fallback.jpg")!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-position:20% 22%!important;
+}
+/* ছোট-উচ্চতার বড় পর্দায় মাথা যেন কাটা না পড়ে */
+@media(min-width:900px) and (max-height:700px){
+  #single-english-hero .lb-hero-bg{background-position:20% 12%!important}
+}
