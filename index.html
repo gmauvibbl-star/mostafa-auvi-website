@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="assets/css/header-new.css">
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/auth.css">
-<!-- ====== Layout overrides v4 ====== -->
+<!-- ====== Layout overrides v5 (stronger specificity) ====== -->
 <style>
 /* হিরো ব্যানার নিচে নামাও */
 .hero { margin-top: 1.5rem !important; }
@@ -84,30 +84,43 @@
   margin-bottom: 1rem !important;
 }
 
-/* সাম্প্রতিক লেখা — দুই কলাম */
+/* সাম্প্রতিক লেখা — দুই কলাম (ID সিলেক্টর দিয়ে শক্তিশালী ওভাররাইড) */
 .recent.latest-writings {
   display: block !important;
 }
-.recent .cards {
+#latestGrid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 1.5rem !important;
+  width: 100% !important;
+}
+#latestGrid > * {
+  width: 100% !important;
+  max-width: 100% !important;
 }
 @media (max-width: 768px) {
-  .recent .cards {
+  #latestGrid {
     grid-template-columns: 1fr !important;
   }
   .lower-grid { padding: 0 1rem !important; }
   .novel-card img { height: 220px !important; }
 }
 
-/* Explore টাইল — ৫টি, ৩+২ সারি */
+/* Explore টাইল — ৫টি, flexbox দিয়ে সেন্টার */
 .tiles {
-  grid-template-columns: repeat(3, 1fr) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 1.5rem !important;
+}
+.tiles .tile {
+  flex: 0 0 calc(33.333% - 1rem) !important;
+  min-width: 280px !important;
 }
 @media (max-width: 768px) {
-  .tiles {
-    grid-template-columns: repeat(2, 1fr) !important;
+  .tiles .tile {
+    flex: 0 0 calc(50% - 0.75rem) !important;
+    min-width: 200px !important;
   }
 }
 </style>
