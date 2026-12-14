@@ -55,6 +55,62 @@
 <link rel="stylesheet" href="assets/css/header-new.css">
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/auth.css">
+<!-- ====== Layout overrides v4 ====== -->
+<style>
+/* হিরো ব্যানার নিচে নামাও */
+.hero { margin-top: 1.5rem !important; }
+
+/* চন্দ্রদ্বীপ সেকশন ফুল-উইডথ */
+.lower-grid {
+  display: block !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 2rem !important;
+}
+.lower-grid > section {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.novel-card {
+  max-width: 100% !important;
+}
+.novel-card img {
+  height: 340px !important;
+  object-position: center 35% !important;
+}
+
+/* চন্দ্রদ্বীপ সাবসেকশন — নিচে কম প্যাডিং */
+.chandradwip-subs {
+  margin-bottom: 1rem !important;
+}
+
+/* সাম্প্রতিক লেখা — দুই কলাম */
+.recent.latest-writings {
+  display: block !important;
+}
+.recent .cards {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 1.5rem !important;
+}
+@media (max-width: 768px) {
+  .recent .cards {
+    grid-template-columns: 1fr !important;
+  }
+  .lower-grid { padding: 0 1rem !important; }
+  .novel-card img { height: 220px !important; }
+}
+
+/* Explore টাইল — ৫টি, ৩+২ সারি */
+.tiles {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+@media (max-width: 768px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -90,12 +146,8 @@
       <a href="posts.html?category=kothasahitya">কথাসাহিত্য</a>
       <a href="posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সাহিত্যসমালোচনা</a>
       <a href="posts.html?category=ain-oadalot">আইন-আদালত</a>
-      <a href="posts.html?category=bhromonkahini">ভ্রমণকাহিনি</a>
-      <a href="posts.html?category=banking-o-orthoniti">ব্যাংকিং ও অর্থনীতি</a>
       <a href="posts.html?category=chandradwip">চন্দ্রদ্বীপ</a>
       <a href="posts.html?category=prokashona-o-pdf">প্রকাশনা</a>
-      <a href="about.html">লেখক পরিচিতি</a>
-      <a href="posts.html">সব লেখা</a>
     </nav>
   </header>
 </div>
@@ -123,7 +175,7 @@
     </div>
   </div>
 </section>
-<!-- ====== চন্দ্রদ্বীপ — আসন্ন উপন্যাস ====== -->
+<!-- ====== চন্দ্রদ্বীপ — আসন্ন উপন্যাস (ফুল-উইডথ) ====== -->
 <div class="lower-grid">
   <section aria-labelledby="cw-title">
     <div class="section-head">
@@ -131,9 +183,9 @@
       <span class="section-no">02</span>
     </div>
     <article class="novel-card">
-    <img src="assets/img/chandradwip-landscape.svg"
-         alt="সূর্যাস্তের নদীতীরে নৌকা, জাল ও কুঁড়েঘরের জনপদ, বটগাছের ছায়ায়"
-         style="display:block;width:100%;height:210px;object-fit:cover;object-position:center 40%;">
+    <img src="assets/img/chandradwip-village.svg"
+         alt="নতুন পত্তনের গ্রাম — খাল, অরণ্য, নৌকা, কুঁড়েঘর, চর ও খোলা জমিন"
+         style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 35%;">
     <div class="novel-title">
       <h3>উপন্যাস : চন্দ্রদ্বীপ</h3>
     </div>
@@ -168,18 +220,16 @@
   <section class="explore" aria-labelledby="explore-title">
     <div class="eyebrow">Explore the work</div>
     <h2 id="explore-title">রচনার বিভিন্ন দিগন্ত</h2>
-    <p class="sub">Seven worlds of Mostafa Auvi's writing</p>
+    <p class="sub">Five worlds of Mostafa Auvi's writing</p>
     <nav class="tiles" aria-label="রচনার বিভাগ · Categories">
       <a class="tile t1" href="posts.html?category=kothasahitya"><span class="num">01</span><div><h3>কথাসাহিত্য</h3><span class="en">Fiction</span></div></a>
       <a class="tile t2" href="posts.html?category=probandho-sahityasamalochona"><span class="num">02</span><div><h3>প্রবন্ধ ও সাহিত্যসমালোচনা</h3><span class="en">Essays &amp; Criticism</span></div></a>
       <a class="tile t3" href="posts.html?category=ain-oadalot"><span class="num">03</span><div><h3>আইন-আদালত</h3><span class="en">Law &amp; Justice</span></div></a>
-      <a class="tile t4" href="posts.html?category=bhromonkahini"><span class="num">04</span><div><h3>ভ্রমণকাহিনি</h3><span class="en">Travel Writing</span></div></a>
-      <a class="tile t5" href="posts.html?category=banking-o-orthoniti"><span class="num">05</span><div><h3>ব্যাংকিং ও অর্থনীতি</h3><span class="en">Banking &amp; Economics</span></div></a>
-      <a class="tile t6" href="posts.html?category=chandradwip"><span class="num">06</span><div><h3>চন্দ্রদ্বীপ</h3><span class="en">Novel</span></div></a>
-      <a class="tile t7" href="posts.html?category=prokashona-o-pdf"><span class="num">07</span><div><h3>প্রকাশনা</h3><span class="en">Publications</span></div></a>
+      <a class="tile t4" href="posts.html?category=chandradwip"><span class="num">04</span><div><h3>চন্দ্রদ্বীপ</h3><span class="en">Novel</span></div></a>
+      <a class="tile t5" href="posts.html?category=prokashona-o-pdf"><span class="num">05</span><div><h3>প্রকাশনা</h3><span class="en">Publications</span></div></a>
     </nav>
   </section>
-  <section class="recent latest-writings" aria-labelledby="recent-title" hidden>
+  <section class="recent latest-writings" aria-labelledby="recent-title">
     <div class="head">
       <div>
         <div class="eyebrow">Recent writing</div>
