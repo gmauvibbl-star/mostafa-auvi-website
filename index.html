@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="assets/css/header-new.css">
 <link rel="stylesheet" href="assets/css/hero.css">
 <link rel="stylesheet" href="assets/css/auth.css">
-<!-- ====== Layout overrides v5 (stronger specificity) ====== -->
+<!-- ====== Layout overrides v6 (.lw-grid fix) ====== -->
 <style>
 /* হিরো ব্যানার নিচে নামাও */
 .hero { margin-top: 1.5rem !important; }
@@ -84,22 +84,28 @@
   margin-bottom: 1rem !important;
 }
 
-/* সাম্প্রতিক লেখা — দুই কলাম (ID সিলেক্টর দিয়ে শক্তিশালী ওভাররাইড) */
+/* সাম্প্রতিক লেখা — দুই কলাম */
 .recent.latest-writings {
   display: block !important;
 }
 #latestGrid {
+  display: block !important;
+  width: 100% !important;
+}
+/* main.js এর ইনজেক্ট করা inner container — এটিই আসল গ্রিড */
+.lw-grid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 1.5rem !important;
   width: 100% !important;
+  max-width: 100% !important;
 }
-#latestGrid > * {
+.lw-card {
   width: 100% !important;
   max-width: 100% !important;
 }
 @media (max-width: 768px) {
-  #latestGrid {
+  .lw-grid {
     grid-template-columns: 1fr !important;
   }
   .lower-grid { padding: 0 1rem !important; }
