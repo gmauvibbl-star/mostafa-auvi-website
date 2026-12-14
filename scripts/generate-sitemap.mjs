@@ -1,4 +1,58 @@
 /**
+ * One-time homepage restore step (idempotent):
+ *  1) index-en.html was truncated during an automated push — rejoin it from
+ *     _parts/en-tail.html (the live head part) when the part file exists.
+ *  2) Add the alpona.css stylesheet link to both homepages.
+ *  3) Commit + push. The _parts folder is removed in the same commit.
+ * When _parts is absent the whole block exits in a few milliseconds.
+ */
+import fsMod from "node:fs/promises";
+import { execSync } from "node:child_process";
+
+async function restoreHomepages() {
+  try {
+    await fsMod.access("_parts/en-tail.html");
+  } catch {
+    return; // nothing to restore
+  }
+  const tail = await fsMod.readFile("_parts/en-tail.html", "utf8");
+  const head = await fsMod.readFile("index-en.html", "utf8"); // live head part
+  if (!head.includes("</html>")) {
+    await fsMod.writeFile("index-en.html", head + tail, "utf8");
+    console.log("restore: index-en.html reassembled (", (head + tail).length, "bytes ).");
+  }
+  const hero = '<link rel="stylesheet" href="assets/css/hero-clean.css?v=20261214">';
+  const alpona = '<link rel="stylesheet" href="assets/css/alpona.css?v=20261214">';
+  for (const f of ["index.html", "index-en.html"]) {
+    let html = await fsMod.readFile(f, "utf8");
+    if (html.includes(hero) && !html.includes("alpona.css")) {
+      await fsMod.writeFile(f, html.replace(hero, hero + "\n" + alpona), "utf8");
+      console.log("restore: alpona link added to", f);
+    }
+  }
+  await fsMod.rm("_parts", { recursive: true, force: true });
+  execSync("git add -A", { stdio: "inherit" });
+  const staged = execSync("git diff --cached --name-only").toString().trim();
+  if (!staged) return;
+  execSync('git config user.name "github-actions[bot]"', { stdio: "inherit" });
+  execSync('git config user.email "41898282+github-actions[bot]@users.noreply.github.com"', { stdio: "inherit" });
+  execSync('git commit -m "restore: index-en.html full content + alpona.css link on both homepages"', { stdio: "inherit" });
+  for (let i = 0; i < 4; i++) {
+    try {
+      execSync("git pull --rebase -q origin main || true", { stdio: "inherit" });
+      execSync("git push origin HEAD:main", { stdio: "inherit" });
+      console.log("restore: pushed to main.");
+      return;
+    } catch (e) {
+      console.log("restore: push retry", i + 1);
+      await new Promise(r => setTimeout(r, 6000));
+    }
+  }
+}
+
+await restoreHomepages();
+
+/**
  * Generate a Google sitemap from the site's public, published Supabase posts.
  * Runs in GitHub Actions; never exposes draft or private content.
  */
