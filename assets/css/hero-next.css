@@ -11,7 +11,7 @@
 
 #single-english-hero {
   position: relative !important;
-  min-height: clamp(480px, 72vh, 680px) !important;
+  min-height: clamp(390px, 54vh, 560px) !important;
   display: flex !important;
   align-items: flex-end !important;
   justify-content: center !important;
@@ -135,10 +135,27 @@
   }
 }
 
+/* Match the compact Bengali homepage hero proportions on phones. */
+@media (max-width: 768px) {
+  #single-english-hero {
+    min-height: clamp(320px, 42vh, 390px) !important;
+  }
+  #single-english-hero .lb-hero-content {
+    padding: 0 18px 30px !important;
+  }
+  #single-english-hero .lb-hero-alpona {
+    margin: 9px auto !important;
+    height: 18px !important;
+  }
+  #single-english-hero .lb-hero-name {
+    font-size: clamp(2rem, 8vw, 2.8rem) !important;
+  }
+}
+
 /* ═══════════ ডেস্কটপ: লেখা ডান পাশের গাঢ় জোনে ═══════════ */
 @media (min-width: 1360px) {
   #single-english-hero {
-    min-height: clamp(540px, 76vh, 820px) !important;
+    min-height: clamp(440px, 58vh, 620px) !important;
     align-items: center !important;
     justify-content: flex-end !important;
   }
