@@ -132,31 +132,19 @@
     /* Hero Banner */
     .hero-banner {
       position: relative;
-      min-height: 400px;
-      background: linear-gradient(90deg, rgba(16, 36, 24, 0.82) 0%, rgba(16, 36, 24, 0.48) 55%, rgba(16, 36, 24, 0.14) 100%),
-                  url('assets/img/hero-banner-en.jpeg') right center / cover no-repeat var(--forest-dark);
+      min-height: 360px;
+      background: url('assets/img/hero-banner-en.jpeg') right bottom / cover no-repeat var(--forest-dark);
       color: #fff;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
     }
     .hero-inner {
       max-width: var(--max-w);
       width: 100%;
       margin: 0 auto;
-      padding: 64px 20px;
+      padding: 28px 20px;
     }
-    .hero-content { max-width: 540px; }
-    .hero-content h1 {
-      font-size: 2.65rem;
-      margin-bottom: 10px;
-      color: #fff;
-      letter-spacing: 0.5px;
-    }
-    .hero-content p {
-      font-size: 1.05rem;
-      color: #e8efe9;
-      margin-bottom: 22px;
-    }
+    .hero-content { max-width: 560px; }
     .btn {
       display: inline-block;
       padding: 10px 20px;
@@ -170,7 +158,8 @@
     .btn-forest {
       background: var(--forest);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
     .btn-forest:hover { background: #296644; }
     .btn-accent {
@@ -368,8 +357,7 @@
 
     @media (max-width: 900px) {
       .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
-      .hero-content h1 { font-size: 2.1rem; }
-      .hero-banner { background-position: center; }
+      .hero-banner { min-height: 280px; background-position: center bottom; }
     }
   </style>
 </head>
@@ -405,11 +393,9 @@
     </div>
   </header>
 
-  <section class="hero-banner" id="home">
+  <section class="hero-banner" id="home" aria-label="New Releases Banner">
     <div class="hero-inner">
       <div class="hero-content">
-        <h1>NEW RELEASES</h1>
-        <p>Latest Updates, Stories &amp; Essays — Riverine history, settlements, and human memory in southern Bengal.</p>
         <a href="#recent-writings" class="btn btn-forest">Read More →</a>
       </div>
     </div>
