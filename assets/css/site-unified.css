@@ -380,3 +380,15 @@ html.dark body.auvi-unified .read-layout .a4-cat-badge{background:rgba(227,198,1
 .book-info a{color:inherit;text-decoration:none}
 .book-info a:hover{text-decoration:underline}
 .book-cover-frame a{display:block}
+
+/* ── 1.5-inch olive side gutters; keep the full site centred ── */
+@media (min-width: 900px){
+  body.auvi-unified{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,calc(100% - 3in)) minmax(0,1fr);
+    background:var(--auvi-olive)!important;
+  }
+  html.dark body.auvi-unified{background:var(--auvi-olive-dark)!important}
+  body.auvi-unified>*{grid-column:2;min-width:0}
+}
+@media (max-width:899px){body.auvi-unified{display:block}}
