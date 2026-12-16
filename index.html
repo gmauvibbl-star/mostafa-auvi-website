@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>মোস্তফা অভি — কথাসাহিত্যিক ও প্রাবন্ধিক</title>
-  <meta name="description" content="মোস্তফা অভি — কথাসাহিত্যিক, প্রাবন্ধিক ও ব্যাংকার। গল্প, ঐতিহাসিক উপন্যাস চন্দ্রদ্বীপ, সাহিত্যসমালোচনা এবং আইন-ভূমি-অর্থনীতি বিষয়ক লেখালেখি।" />
+  <title>মোস্তফা অভি — কথাসাহিত্যিক</title>
+  <meta name="description" content="মোস্তফা অভি — কথাসাহিত্যিক। নতুন প্রকাশনা, প্রকাশিত গ্রন্থ, ঐতিহাসিক উপন্যাস চন্দ্রদ্বীপ ও সাম্প্রতিক লেখা।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f5;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --surface-alt: #f2ede4;
-      --text: #1f1d1a;
-      --muted: #5c564e;
-      --accent: #7a3e26;
-      --accent-hover: #5e2e1b;
-      --border: #e2dad0;
-      --max-w: 1080px;
+      --surface-warm: #efe9dc;
+      --forest: #1f4e34;
+      --forest-dark: #153624;
+      --accent: #7b3f22;
+      --accent-hover: #5e2e17;
+      --text: #1f1e1b;
+      --muted: #5b574f;
+      --border: #dfd7c8;
+      --max-w: 1120px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,557 +29,554 @@
       font-family: 'Hind Siliguri', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
-      font-size: 17px;
+      line-height: 1.7;
+      font-size: 16.5px;
     }
 
     h1, h2, h3, .serif {
       font-family: 'Noto Serif Bengali', serif;
-      line-height: 1.35;
+      line-height: 1.32;
     }
 
     a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      background: var(--accent);
-      color: #fff;
-      padding: 8px 14px;
-      z-index: 100;
+    /* Top utility & Header */
+    .top-bar {
+      background: var(--forest);
+      color: #eef5f0;
+      font-size: 0.85rem;
+      padding: 6px 20px;
     }
-    .skip-link:focus { left: 16px; top: 16px; }
+    .top-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      transition: background 0.2s;
+    }
+    .lang-pill:hover { background: rgba(255, 255, 255, 0.26); }
 
-    /* Header */
     header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(250, 248, 245, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      z-index: 50;
+      z-index: 40;
     }
-    .nav-container {
+    .nav-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    .brand {
+    .brand-block .brand-name {
       font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.55rem;
       font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.2px;
-      color: var(--text);
+      color: var(--forest);
+      display: block;
+    }
+    .brand-block .brand-role {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
     nav ul {
-      display: flex;
       list-style: none;
-      gap: 22px;
+      display: flex;
+      gap: 20px;
       align-items: center;
       flex-wrap: wrap;
     }
     nav a {
       font-size: 0.96rem;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--accent); }
-    .lang-switch {
-      font-size: 0.88rem;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--surface);
-      color: var(--text);
-    }
-    .lang-switch:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Layout & Sections */
-    main { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-
-    .eyebrow {
-      font-size: 0.86rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .section-title {
-      font-size: 1.95rem;
-      margin-bottom: 24px;
-      font-weight: 700;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 68px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-size: 2.8rem;
-      margin-bottom: 10px;
-    }
-    .hero-sub {
-      font-size: 1.15rem;
-      color: var(--muted);
-      margin-bottom: 20px;
       font-weight: 500;
-    }
-    .hero p {
       color: var(--text);
-      margin-bottom: 28px;
-      max-width: 60ch;
-    }
-    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 5px;
-      font-weight: 500;
-      font-size: 0.98rem;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
       transition: all 0.2s;
+    }
+    nav a:hover {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
+    }
+    .share-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .share-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
       cursor: pointer;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: 1px solid var(--accent);
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .share-btn:hover { border-color: var(--forest); color: var(--forest); }
 
-    .hero-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-      text-align: center;
-    }
-    .hero-avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #dfd6c9;
-      margin: 0 auto 16px;
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      min-height: 360px;
+      background: linear-gradient(90deg, rgba(16, 36, 24, 0.88) 0%, rgba(16, 36, 24, 0.58) 55%, rgba(16, 36, 24, 0.25) 100%),
+                  url('assets/hero-bn.jpg') center/cover no-repeat var(--forest-dark);
+      color: #fff;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-family: 'Noto Serif Bengali', serif;
-      font-size: 2rem;
-      color: var(--accent);
-      border: 2px solid var(--border);
     }
-    .hero-quote {
-      font-family: 'Noto Serif Bengali', serif;
-      font-style: italic;
-      color: var(--muted);
-      font-size: 1rem;
+    .hero-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 20px;
     }
-
-    /* Books Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card-meta {
-      font-size: 0.88rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .card h3 {
-      font-size: 1.3rem;
+    .hero-content { max-width: 560px; }
+    .hero-content h1 {
+      font-size: 2.5rem;
       margin-bottom: 10px;
+      color: #fff;
     }
-    .card p {
+    .hero-content p {
+      font-size: 1.08rem;
+      color: #e8efe9;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-forest {
+      background: var(--forest);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-forest:hover { background: #296644; }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    /* Main Sections */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-size: 1.75rem;
+      color: var(--forest);
+    }
+    .sec-head .sec-sub {
+      font-size: 0.95rem;
       color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 16px;
     }
-    .card-link {
+    .sec-link {
       font-size: 0.94rem;
       font-weight: 600;
       color: var(--accent);
     }
-    .card-link:hover { text-decoration: underline; }
+    .sec-link:hover { text-decoration: underline; }
 
-    /* Featured Novel */
-    .novel-box {
-      background: var(--surface-alt);
+    /* Bookshelf 3-Col */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .book-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-cover {
+      height: 180px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      overflow: hidden;
+    }
+    .book-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .book-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
+    .book-meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .book-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Chandradwip Featured Band */
+    .chandradwip-panel {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 36px;
     }
-    .novel-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-top: 18px;
+    .chandradwip-top {
+      text-align: center;
+      margin-bottom: 28px;
     }
-    .novel-box h3 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
+    .chandradwip-badge {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--accent);
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
     }
-    .novel-links {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+    .chandradwip-top h2 { font-size: 2rem; color: var(--text); }
+    .chandradwip-top p { color: var(--muted); font-size: 1rem; margin-top: 4px; }
 
-    /* Categories Grid */
-    .grid-4 {
+    .chandradwip-body {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 32px;
+      align-items: start;
     }
-
-    /* Recent Writings */
-    .recent-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 20px;
+    .chandradwip-copy p {
+      margin-bottom: 14px;
+      color: var(--text);
+      font-size: 0.98rem;
     }
-    .recent-list {
-      list-style: none;
-      border-top: 1px solid var(--border);
-    }
-    .recent-list li {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .recent-empty {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      padding: 24px;
-      border-radius: 8px;
-      color: var(--muted);
-    }
-
-    /* Subscribe */
-    .subscribe-box {
+    .chandradwip-aside {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 32px;
+      border-radius: 6px;
+      padding: 18px;
+      text-align: center;
+    }
+    .chandradwip-poster {
+      height: 250px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      color: var(--forest);
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .chandradwip-poster img { width: 100%; height: 100%; object-fit: cover; }
+    .sub-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .sub-links a {
+      padding: 7px 10px;
+      background: var(--bg);
+      border-radius: 4px;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .sub-links a:hover { background: var(--surface-warm); }
+
+    /* Recent Publications 3-Col Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      flex-wrap: wrap;
     }
-    .subscribe-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .subscribe-form input {
-      padding: 11px 14px;
+    .post-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      font-size: 0.96rem;
-      min-width: 250px;
-      font-family: inherit;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
+    .post-thumb {
+      height: 165px;
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .post-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .post-cat { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: block; }
+    .post-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .post-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .post-foot { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
 
     /* Footer */
     footer {
-      background: var(--surface-alt);
-      border-top: 1px solid var(--border);
-      padding: 40px 20px;
-      margin-top: 40px;
+      background: var(--forest-dark);
+      color: #e6efe9;
+      padding: 28px 20px;
+      margin-top: 24px;
     }
-    .footer-inner {
+    .footer-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .footer-tagline {
-      font-family: 'Noto Serif Bengali', serif;
-      font-style: italic;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .footer-links {
-      display: flex;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 0.9rem;
     }
-    .footer-links a:hover { color: var(--accent); }
+    .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-nav a:hover { text-decoration: underline; }
 
-    @media (max-width: 860px) {
-      .hero, .novel-grid { grid-template-columns: 1fr; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 520px) {
-      .grid-4 { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.2rem; }
+    @media (max-width: 900px) {
+      .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">মূল কনটেন্টে যান</a>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>মোস্তফা অভি · সাহিত্য ও গবেষণা পোর্টাল</span>
+      <a href="index-en.html" class="lang-pill" lang="en">English</a>
+    </div>
+  </div>
 
   <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">মোস্তফা অভি</a>
-      <nav aria-label="প্রধান নেভিগেশন">
+    <div class="nav-wrap">
+      <div class="brand-block">
+        <a href="index.html" class="brand-name">মোস্তফা অভি</a>
+        <span class="brand-role">কথাসাহিত্যিক</span>
+      </div>
+
+      <nav aria-label="মূল মেনু">
         <ul>
-          <li><a href="#books">প্রকাশিত গ্রন্থ</a></li>
+          <li><a href="#home">হোম</a></li>
+          <li><a href="#recent-writings">সব লেখা</a></li>
           <li><a href="#chandradwip">চন্দ্রদ্বীপ</a></li>
-          <li><a href="#writings">নির্বাচিত লেখা</a></li>
-          <li><a href="#recent">সাম্প্রতিক</a></li>
-          <li><a href="#subscribe">সাবস্ক্রাইব</a></li>
-          <li><a href="index-en.html" class="lang-switch" lang="en">English</a></li>
+          <li><a href="#bookshelf">বই ও প্রকাশনা</a></li>
+          <li><a href="#author-bio">লেখক পরিচিতি</a></li>
         </ul>
       </nav>
+
+      <div class="share-group">
+        <span>শেয়ার করুন</span>
+        <button type="button" class="share-btn" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href).then(()=>alert('লিংক কপি হয়েছে'))">লিংক</button>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero" id="about">
-      <div>
-        <span class="eyebrow">কথাসাহিত্যিক ও প্রাবন্ধিক</span>
-        <h1>মোস্তফা অভি</h1>
-        <p class="hero-sub">গল্পকার, ঔপন্যাসিক ও ব্যাংকার</p>
-        <p>
-          ২০১৬ সাল থেকে বাংলায় গল্প, উপন্যাস ও প্রবন্ধ লিখছেন। তাঁর লেখার প্রধান ক্ষেত্র কথাসাহিত্য,
-          সাহিত্যসমালোচনা, আইন-ভূমি-আদালত, এবং ব্যাংকিং ও অর্থনীতি।
-        </p>
-        <div class="btn-group">
-          <a href="#chandradwip" class="btn btn-primary">আসন্ন উপন্যাস: চন্দ্রদ্বীপ</a>
-          <a href="#writings" class="btn btn-outline">নির্বাচিত লেখা পড়ুন</a>
+  <section class="hero-banner" id="home">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>নতুন প্রকাশনা</h1>
+        <p>সর্বশেষ লেখা, গল্প ও আপডেট — দক্ষিণ বাংলার ইতিহাস, জনপদ ও জীবনের আখ্যান।</p>
+        <a href="#recent-writings" class="btn btn-forest">বিস্তারিত জানুন →</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Published Bookshelf -->
+    <section id="bookshelf">
+      <div class="sec-head">
+        <div>
+          <h2>প্রকাশিত গ্রন্থ · বইয়ের তাক</h2>
+          <p class="sec-sub">গল্পগ্রন্থ ও ভূমি-ইতিহাস বিষয়ক প্রকাশিত বইসমূহ</p>
         </div>
+        <a href="#recent-writings" class="sec-link">সব প্রকাশনা →</a>
       </div>
 
-      <aside class="hero-card" aria-label="লেখক পরিচিতি কার্ড">
-        <!-- আপনার ছবির সঠিক পাথ নিচে বসাতে পারেন -->
-        <div class="hero-avatar" role="img" aria-label="মোস্তফা অভির প্রতিকৃতি">মো. অ.</div>
-        <p class="hero-quote">“লেখা মানুষকে একটু বেশি মানুষ করে”</p>
-      </aside>
-    </section>
-
-    <!-- Published Books -->
-    <section id="books">
-      <span class="eyebrow">গ্রন্থতালিকা</span>
-      <h2 class="section-title">প্রকাশিত গ্রন্থ</h2>
-      <div class="grid-3">
-        <article class="card">
+      <div class="books-grid">
+        <article class="book-card">
           <div>
-            <div class="card-meta">গল্পগ্রন্থ · ২০২২</div>
-            <h3>বেড়ালের কোয়ারেন্টাইন</h3>
-            <p>
-              মহামারিকালীন ঘরবন্দি জীবন, দৈনন্দিন সংসারের সূক্ষ্ম টানাপোড়েন এবং সংকটকালে মানুষের
-              পারস্পরিক সম্পর্কের গল্পসংকলন।
-            </p>
-          </div>
-          <a href="#writings" class="card-link">বিস্তারিত জানুন →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">আইন ও ভূমি-রেকর্ড · ২০১৯</div>
-            <h3>সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3>
-            <p>
-              ব্রিটিশ আমলের ভূমি জরিপ নথি (সিএস খতিয়ান), জমির মালিকানা বিরোধ এবং দীর্ঘমেয়াদি
-              মামলার মানবিক ও ঐতিহাসিক আখ্যান।
-            </p>
-          </div>
-          <a href="#writings" class="card-link">বিস্তারিত জানুন →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">গল্পগ্রন্থ · ২০১৭</div>
+            <div class="book-cover">বাজপাখির পুনর্জন্ম (২০১৭)</div>
+            <div class="book-meta">গল্পগ্রন্থ · ২০১৭</div>
             <h3>বাজপাখির পুনর্জন্ম</h3>
-            <p>
-              মনস্তাত্ত্বিক গভীরতা, স্মৃতি এবং সমকালীন জীবনের নীরব মোড়বদল নিয়ে রচিত প্রথম প্রকাশিত
-              ছোটগল্পের বই।
-            </p>
+            <p>মনস্তাত্ত্বিক গভীরতা ও স্মৃতির টানাপোড়েনে গড়া প্রথম প্রকাশিত ছোটগল্পের সংকলন।</p>
           </div>
-          <a href="#writings" class="card-link">বিস্তারিত জানুন →</a>
+          <a href="#recent-writings" class="sec-link">পড়ুন →</a>
+        </article>
+
+        <article class="book-card">
+          <div>
+            <div class="book-cover">সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত (২০১৯)</div>
+            <div class="book-meta">আইন ও ভূমি-রেকর্ড · ২০১৯</div>
+            <h3>সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3>
+            <p>ভূমি জরিপ নথি, মালিকানা বিরোধ ও দীর্ঘ মামলার ঐতিহাসিক ও সামাজিক বয়ান।</p>
+          </div>
+          <a href="#recent-writings" class="sec-link">বিস্তারিত →</a>
+        </article>
+
+        <article class="book-card">
+          <div>
+            <div class="book-cover">বেড়ালের কোয়ারেন্টাইন (২০২২)</div>
+            <div class="book-meta">গল্পগ্রন্থ · ২০২২</div>
+            <h3>বেড়ালের কোয়ারেন্টাইন</h3>
+            <p>মহামারিকালীন ঘরবন্দি জীবন, সংসারের ছোট ঘটনা ও মানুষের সম্পর্কের গল্পগ্রন্থ।</p>
+          </div>
+          <a href="#recent-writings" class="sec-link">পড়ুন →</a>
         </article>
       </div>
     </section>
 
-    <!-- Upcoming Novel: Chandradwip -->
+    <!-- Chandradwip Upcoming Novel -->
     <section id="chandradwip">
-      <div class="novel-box">
-        <span class="eyebrow">আসন্ন ঐতিহাসিক উপন্যাস · ১৮৮০–১৯৪৭</span>
-        <h2 class="section-title">চন্দ্রদ্বীপ — বিঘাই জনপদের আখ্যান</h2>
-        <p>
-          দক্ষিণ বাংলার বরিশাল ও চন্দ্রদ্বীপ অঞ্চলের নদীমাতৃক জনপদ বিঘাইকে কেন্দ্র করে রচিত ঐতিহাসিক
-          উপন্যাস। আখ্যানের সময়সীমা ১৮৮০ থেকে ১৯৪৭—সাতষট্টি বছরের ভাঙাগড়া, চর জাগা, জমিদারি প্রথা ও
-          মানুষের টিকে থাকার দীর্ঘ ইতিহাস।
-        </p>
+      <div class="chandradwip-panel">
+        <div class="chandradwip-top">
+          <span class="chandradwip-badge">আসন্ন প্রকাশনা · ১৮৮০–১৯৪৭</span>
+          <h2>চন্দ্রদ্বীপ</h2>
+          <p>একটি ঐতিহাসিক উপন্যাস · বিঘাই জনপদ</p>
+        </div>
 
-        <div class="novel-grid">
-          <div>
-            <h3>উৎস ও পটভূমি</h3>
+        <div class="chandradwip-body">
+          <div class="chandradwip-copy">
             <p>
-              উপন্যাসের প্রেরণা লেখকের নিজের গ্রামের হারিয়ে যাওয়া বাদামতলা খাল—যার অস্তিত্ব আজ কেবল
-              সিএস ও আরএস খতিয়ানের নকশায় টিকে আছে। নকশার সেই সরু রেখা ধরেই জেগে উঠেছে বিঘাই জনপদের
-              জল-মাটির ইতিহাস।
+              চন্দ্রদ্বীপ দক্ষিণ বাংলার বরিশাল ও নদীমাতৃক জনপদ বিঘাইকে কেন্দ্র করে রচিত ঐতিহাসিক
+              উপন্যাস। আখ্যানের সময়সীমা ১৮৮০ থেকে ১৯৪৭—নদীভাঙন, চর জাগা, জমিদারি বাস্তবতা ও
+              মানুষের টিকে থাকার দীর্ঘ পথপর্ব।
             </p>
-          </div>
-          <div>
-            <h3>চরিত্র ও আখ্যান</h3>
             <p>
-              নতুন বসতির সন্ধানে বের হওয়া তেরোটি নৌকা ও পরিবার, নৌবহরের কান্ডারি কেরামত মাঝি, কেন্দ্রীয়
-              চরিত্র মানিকজান এবং বিঘাইয়ের সাধারণ মানুষের সংগ্রাম ও লোকস্মৃতি এই উপন্যাসের প্রাণ।
+              উপন্যাসের উৎস গ্রামের হারিয়ে যাওয়া বাদামতলা খাল ও সিএস-আরএস খতিয়ানের নকশার রেখা।
+              তেরোটি নৌকা ও পরিবার, মাঝি কেরামত এবং কেন্দ্রীয় চরিত্র মানিকজানের চোখে বদলে যাওয়া
+              জনজীবনের ছবি এখানে উঠে এসেছে।
             </p>
+            <p>
+              লোকস্মৃতি, খালের ঘাট, হাটের কোলাহল ও পরিবর্তিত সময়ের ভেতর দিয়ে এই উপন্যাস তুলে ধরে
+              হারানো জনপদ ও মানুষের অদম্য কণ্ঠস্বর।
+            </p>
+            <a href="#recent-writings" class="btn btn-accent">বিস্তারিত জানুন →</a>
           </div>
-        </div>
 
-        <div class="novel-links">
-          <a href="#writings" class="card-link">লেখার অভিজ্ঞতা ও গবেষণা →</a>
-          <a href="#writings" class="card-link">প্রধান চরিত্র পরিচিতি →</a>
-          <a href="#writings" class="card-link">বাদামতলা খাল ও খতিয়ানের নকশা →</a>
+          <aside class="chandradwip-aside" aria-label="চন্দ্রদ্বীপ প্রচ্ছদ ও প্রাসঙ্গিক অধ্যায়">
+            <div class="chandradwip-poster">চন্দ্রদ্বীপ<br /><span style="font-size:0.9rem; font-weight:400; color:var(--muted);">ঐতিহাসিক উপন্যাস</span></div>
+            <div class="sub-links">
+              <a href="#recent-writings">লেখার অভিজ্ঞতা ও গবেষণা</a>
+              <a href="#recent-writings">চরিত্র পরিচিতি</a>
+              <a href="#recent-writings">জনপদের কথা</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Selected Writings Categories -->
-    <section id="writings">
-      <span class="eyebrow">বিষয়ভিত্তিক বিভাগ</span>
-      <h2 class="section-title">নির্বাচিত লেখা</h2>
-      <div class="grid-4">
-        <article class="card">
-          <div>
-            <div class="card-meta">গল্প ও উপন্যাস</div>
-            <h3>কথাসাহিত্য</h3>
-            <p>প্রকাশিত ছোটগল্প, ধারাবাহিক আখ্যান এবং উপন্যাসের নির্বাচিত অংশ।</p>
-          </div>
-          <a href="#recent" class="card-link">পড়ুন ↗</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">সাহিত্যপাঠ</div>
-            <h3>প্রবন্ধ ও সমালোচনা</h3>
-            <p>দেশি-বিদেশি সাহিত্য, লেখক ও বই নিয়ে বিশ্লেষণধর্মী গদ্য।</p>
-          </div>
-          <a href="#recent" class="card-link">পড়ুন ↗</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">ভূমি ও আদালত</div>
-            <h3>আইন ও সমাজ</h3>
-            <p>ভূমি-রেকর্ড, দেওয়ানি মামলা ও বিচারব্যবস্থার ইতিহাস নিয়ে লেখা।</p>
-          </div>
-          <a href="#recent" class="card-link">পড়ুন ↗</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">আর্থিক খাত</div>
-            <h3>ব্যাংকিং ও অর্থনীতি</h3>
-            <p>ব্যাংকিং ব্যবস্থা, এসএমই খাত ও সমকালীন অর্থনীতি বিষয়ক নিবন্ধ।</p>
-          </div>
-          <a href="#recent" class="card-link">পড়ুন ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Recent Articles with Safe Fallback -->
-    <section id="recent">
-      <div class="recent-header">
+    <!-- Recent Publications -->
+    <section id="recent-writings">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">হালনাগাদ</span>
-          <h2 class="section-title" style="margin-bottom:0;">সাম্প্রতিক লেখা</h2>
+          <h2>সাম্প্রতিক লেখা</h2>
+          <p class="sec-sub">সাহিত্য, সমালোচনা, আইন-ভূমি ও চিন্তার নতুন সংযোজন</p>
         </div>
-        <a href="#writings" class="card-link">সব বিভাগ দেখুন →</a>
+        <a href="#author-bio" class="sec-link">সব লেখা দেখুন →</a>
       </div>
 
-      <div id="recent-articles-container" class="recent-empty">
-        সাম্প্রতিক লেখার তালিকা এখানে যুক্ত হবে। সব প্রকাশিত লেখা দেখতে উপরের বিভাগগুলো দেখুন।
+      <div class="posts-grid">
+        <article class="post-card">
+          <div class="post-thumb">প্রবন্ধ ও সাহিত্যপাঠ</div>
+          <div class="post-body">
+            <div>
+              <span class="post-cat">প্রবন্ধ ও সমালোচনা</span>
+              <h3>স্মৃতি, ভূমি ও আখ্যানের বুনন</h3>
+              <p>স্থানীয় ইতিহাস ও ভূমি-নথির ভেতর দিয়ে কথাসাহিত্যের নতুন মাত্রা অনুসন্ধান।</p>
+            </div>
+            <div class="post-foot">মোস্তফা অভি · নির্বাচিত প্রবন্ধ</div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb">আইন ও ভূমি-রেকর্ড</div>
+          <div class="post-body">
+            <div>
+              <span class="post-cat">আইন ও সমাজ</span>
+              <h3>খতিয়ান, নকশা ও গ্রামীণ বিরোধ</h3>
+              <p>জমিজমার দলিল ও জরিপ নথির সামাজিক ও আইনি বাস্তবতা নিয়ে পর্যবেক্ষণ।</p>
+            </div>
+            <div class="post-foot">মোস্তফা অভি · আইন ও ভূমি</div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb">কথাসাহিত্য</div>
+          <div class="post-body">
+            <div>
+              <span class="post-cat">গল্প ও উপন্যাস</span>
+              <h3>নদীর চর ও বদলে যাওয়া মানুষের গল্প</h3>
+              <p>নদীভাঙা জনপদের জীবনযাত্রা ও সম্পর্কের সূক্ষ্ম টানাপোড়েন নিয়ে আখ্যান।</p>
+            </div>
+            <div class="post-foot">মোস্তফা অভি · কথাসাহিত্য</div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Subscribe -->
-    <section id="subscribe">
-      <div class="subscribe-box">
+    <!-- Author Bio -->
+    <section id="author-bio">
+      <div class="sec-head">
         <div>
-          <h2 class="serif" style="font-size:1.55rem; margin-bottom:6px;">নতুন লেখার খবর পান</h2>
-          <p style="color:var(--muted); font-size:0.98rem;">
-            নতুন বই, গল্প ও প্রবন্ধ প্রকাশিত হলে ইমেইলে জানানো হবে। আপনার তথ্য কারও সঙ্গে শেয়ার করা হয় না।
-          </p>
+          <h2>লেখক পরিচিতি</h2>
+          <p class="sec-sub">মোস্তফা অভি · কথাসাহিত্যিক ও ব্যাংকার</p>
         </div>
-        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('ধন্যবাদ! আপনার সাবস্ক্রিপশন অনুরোধ গৃহীত হয়েছে।');">
-          <label for="sub-email" class="skip-link">ইমেইল ঠিকানা</label>
-          <input id="sub-email" type="email" placeholder="আপনার ইমেইল লিখুন" required />
-          <button type="submit" class="btn btn-primary">সাবস্ক্রাইব</button>
-        </form>
       </div>
+      <p style="max-width: 72ch; color: var(--muted);">
+        মোস্তফা অভি ২০১৬ সাল থেকে বাংলায় গল্প, উপন্যাস ও প্রবন্ধ লিখছেন। তাঁর লেখার প্রধান ক্ষেত্র
+        কথাসাহিত্য, সাহিত্যসমালোচনা, আইন-ভূমি-আদালত, এবং ব্যাংকিং ও অর্থনীতি। যোগাযোগ:
+        <a href="mailto:mostafaauvi@gmail.com" style="color: var(--accent); font-weight: 600;">mostafaauvi@gmail.com</a>
+      </p>
     </section>
   </main>
 
   <footer>
-    <div class="footer-inner">
+    <div class="footer-wrap">
       <div>
-        <div class="brand">মোস্তফা অভি</div>
-        <p class="footer-tagline">লেখা মানুষকে একটু বেশি মানুষ করে</p>
-        <p style="margin-top:10px; font-size:0.94rem;">
-          যোগাযোগ: <a href="mailto:mostafaauvi@gmail.com" style="color:var(--accent);">mostafaauvi@gmail.com</a>
-        </p>
+        <strong>মোস্তফা অভি</strong> · 
       </div>
-      <div class="footer-links">
-        <a href="#about">পরিচিতি</a>
-        <span>·</span>
-        <a href="#books">গ্রন্থ</a>
-        <span>·</span>
+      <div class="footer-nav">
+        <a href="#home">হোম</a>
+        <a href="#recent-writings">সব লেখা</a>
         <a href="#chandradwip">চন্দ্রদ্বীপ</a>
-        <span>·</span>
-        <a href="index-en.html" lang="en">English Version</a>
-        <span>·</span>
-        <span>© ২০২৬ মোস্তফা অভি</span>
+        <a href="#bookshelf">বই ও প্রকাশনা</a>
+        <a href="mailto:mostafaauvi@gmail.com">mostafaauvi@gmail.com</a>
       </div>
     </div>
   </footer>
