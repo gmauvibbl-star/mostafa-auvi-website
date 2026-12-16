@@ -41,3 +41,63 @@
  .auvi-home .lw-card{grid-template-columns:110px minmax(0,1fr)!important}
  .auvi-home .lw-card>img,.auvi-home .lw-fallback{grid-row:1/5!important;height:100px!important}
 }
+
+
+/* Featured upcoming novel */
+.auvi-home .featured-book{
+  background:#f5efe3;
+  padding:80px 0;
+}
+.auvi-home .featured-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(260px,420px);
+  gap:50px;
+  align-items:center;
+}
+.auvi-home .featured-kicker{
+  color:#7b6137;
+  font-size:14px;
+  letter-spacing:.1em;
+}
+.auvi-home .featured-book h2{
+  font-size:56px;
+  line-height:1.15;
+  margin:10px 0;
+  color:#16342f;
+}
+.auvi-home .featured-subtitle{
+  font-size:22px;
+  color:#7c6443;
+  margin:0 0 30px;
+}
+.auvi-home .featured-book .featured-content>p:not(.featured-subtitle){
+  line-height:1.9;
+  color:#353535;
+  margin:0 0 18px;
+}
+.auvi-home .featured-cover{
+  max-width:420px;
+  justify-self:end;
+}
+.auvi-home .featured-cover img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  display:block;
+  filter:drop-shadow(0 10px 25px rgba(0,0,0,.25));
+}
+.auvi-home .btn-read{
+  display:inline-block;
+  margin-top:20px;
+  background:#1A4F46;
+  color:#fff;
+  text-decoration:none;
+  padding:14px 28px;
+  border-radius:6px;
+}
+.auvi-home .btn-read:hover{background:#123d36}
+@media(max-width:900px){
+  .auvi-home .featured-grid{grid-template-columns:1fr;gap:30px}
+  .auvi-home .featured-book h2{font-size:40px}
+  .auvi-home .featured-cover{width:min(100%,360px);justify-self:center}
+}
