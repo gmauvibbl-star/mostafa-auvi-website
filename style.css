@@ -1,4 +1,3 @@
-
 :root{--g:#174430;--cream:#f8f5ee;--paper:#fffdf8;--gold:#8d6f37;--ink:#2b251c;--line:#e6dcc6;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 "Noto Serif Bengali","Source Serif 4",serif}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}img{max-width:100%}
@@ -31,3 +30,4 @@ body{background:#7f875f!important}
 body>.top,body>header,body>.hero,body>section,body>footer{width:calc(100% - 3in);margin-left:auto!important;margin-right:auto!important}
 .w{max-width:none!important}
 @media(max-width:900px){body>.top,body>header,body>.hero,body>section,body>footer{width:100%}}
+
