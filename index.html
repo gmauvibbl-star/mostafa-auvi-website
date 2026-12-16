@@ -132,30 +132,19 @@
     /* Hero Banner */
     .hero-banner {
       position: relative;
-      min-height: 400px;
-      background: linear-gradient(90deg, rgba(16, 36, 24, 0.82) 0%, rgba(16, 36, 24, 0.48) 55%, rgba(16, 36, 24, 0.14) 100%),
-                  url('assets/img/hero-banner-bn.jpeg') right center / cover no-repeat var(--forest-dark);
+      min-height: 360px;
+      background: url('assets/img/hero-banner-bn.jpeg') right bottom / cover no-repeat var(--forest-dark);
       color: #fff;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
     }
     .hero-inner {
       max-width: var(--max-w);
       width: 100%;
       margin: 0 auto;
-      padding: 64px 20px;
+      padding: 28px 20px;
     }
     .hero-content { max-width: 560px; }
-    .hero-content h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-    .hero-content p {
-      font-size: 1.08rem;
-      color: #e8efe9;
-      margin-bottom: 22px;
-    }
     .btn {
       display: inline-block;
       padding: 10px 20px;
@@ -169,7 +158,8 @@
     .btn-forest {
       background: var(--forest);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
     .btn-forest:hover { background: #296644; }
     .btn-accent {
@@ -241,20 +231,6 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .book-cover {
-      height: 180px;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      overflow: hidden;
-    }
-    .book-cover img { width: 100%; height: 100%; object-fit: cover; }
     .book-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
     .book-meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
     .book-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
@@ -316,7 +292,6 @@
       padding: 16px;
       overflow: hidden;
     }
-    .chandradwip-poster img { width: 100%; height: 100%; object-fit: cover; }
     .sub-links {
       display: flex;
       flex-direction: column;
@@ -347,18 +322,7 @@
       display: flex;
       flex-direction: column;
     }
-    .post-thumb {
-      height: 165px;
-      background: var(--surface-warm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .post-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .post-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .post-cat { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: block; }
     .post-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .post-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
@@ -386,8 +350,7 @@
 
     @media (max-width: 900px) {
       .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
-      .hero-content h1 { font-size: 2rem; }
-      .hero-banner { background-position: center; }
+      .hero-banner { min-height: 280px; background-position: center bottom; }
     }
   </style>
 </head>
@@ -423,11 +386,9 @@
     </div>
   </header>
 
-  <section class="hero-banner" id="home">
+  <section class="hero-banner" id="home" aria-label="নতুন প্রকাশনা ব্যানার">
     <div class="hero-inner">
       <div class="hero-content">
-        <h1>নতুন প্রকাশনা</h1>
-        <p>সর্বশেষ লেখা, গল্প ও আপডেট — দক্ষিণ বাংলার ইতিহাস, জনপদ ও জীবনের আখ্যান।</p>
         <a href="#recent-writings" class="btn btn-forest">বিস্তারিত জানুন →</a>
       </div>
     </div>
@@ -451,7 +412,6 @@
       <div class="books-grid">
         <article class="book-card">
           <div>
-            <div class="book-cover">বাজপাখির পুনর্জন্ম (২০১৭)</div>
             <div class="book-meta">গল্পগ্রন্থ · ২০১৭</div>
             <h3>বাজপাখির পুনর্জন্ম</h3>
             <p>মনস্তাত্ত্বিক গভীরতা ও স্মৃতির টানাপোড়েনে গড়া প্রথম প্রকাশিত ছোটগল্পের সংকলন।</p>
@@ -461,7 +421,6 @@
 
         <article class="book-card">
           <div>
-            <div class="book-cover">সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত (২০১৯)</div>
             <div class="book-meta">আইন ও ভূমি-রেকর্ড · ২০১৯</div>
             <h3>সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3>
             <p>ভূমি জরিপ নথি, মালিকানা বিরোধ ও দীর্ঘ মামলার ঐতিহাসিক ও সামাজিক বয়ান।</p>
@@ -471,7 +430,6 @@
 
         <article class="book-card">
           <div>
-            <div class="book-cover">বেড়ালের কোয়ারেন্টাইন (২০২২)</div>
             <div class="book-meta">গল্পগ্রন্থ · ২০২২</div>
             <h3>বেড়ালের কোয়ারেন্টাইন</h3>
             <p>মহামারিকালীন ঘরবন্দি জীবন, সংসারের ছোট ঘটনা ও মানুষের সম্পর্কের গল্পগ্রন্থ।</p>
@@ -536,7 +494,6 @@
 
       <div class="posts-grid">
         <article class="post-card">
-          <div class="post-thumb">প্রবন্ধ ও সাহিত্যপাঠ</div>
           <div class="post-body">
             <div>
               <span class="post-cat">প্রবন্ধ ও সমালোচনা</span>
@@ -548,7 +505,6 @@
         </article>
 
         <article class="post-card">
-          <div class="post-thumb">আইন ও ভূমি-রেকর্ড</div>
           <div class="post-body">
             <div>
               <span class="post-cat">আইন ও সমাজ</span>
@@ -560,7 +516,6 @@
         </article>
 
         <article class="post-card">
-          <div class="post-thumb">কথাসাহিত্য</div>
           <div class="post-body">
             <div>
               <span class="post-cat">গল্প ও উপন্যাস</span>
