@@ -132,9 +132,9 @@
     /* Hero Banner */
     .hero-banner {
       position: relative;
-      min-height: 360px;
-      background: linear-gradient(90deg, rgba(16, 36, 24, 0.88) 0%, rgba(16, 36, 24, 0.58) 55%, rgba(16, 36, 24, 0.25) 100%),
-                  url('assets/hero-en.jpg') center/cover no-repeat var(--forest-dark);
+      min-height: 400px;
+      background: linear-gradient(90deg, rgba(16, 36, 24, 0.78) 0%, rgba(16, 36, 24, 0.42) 52%, rgba(16, 36, 24, 0.12) 100%),
+                  url('assets/img/hero-banner-en.jpeg') right center / cover no-repeat var(--forest-dark);
       color: #fff;
       display: flex;
       align-items: center;
@@ -143,9 +143,9 @@
       max-width: var(--max-w);
       width: 100%;
       margin: 0 auto;
-      padding: 56px 20px;
+      padding: 64px 20px;
     }
-    .hero-content { max-width: 560px; }
+    .hero-content { max-width: 540px; }
     .hero-content h1 {
       font-size: 2.65rem;
       margin-bottom: 10px;
@@ -170,7 +170,7 @@
     .btn-forest {
       background: var(--forest);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
     .btn-forest:hover { background: #296644; }
     .btn-accent {
@@ -214,7 +214,20 @@
     }
     .sec-link:hover { text-decoration: underline; }
 
-    /* Bookshelf 3-Col */
+    /* Bookshelf Showcase Banner & Cards */
+    .books-showcase-banner {
+      margin-bottom: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .books-showcase-banner img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+    }
+
     .books-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -229,20 +242,6 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .book-cover {
-      height: 180px;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      overflow: hidden;
-    }
-    .book-cover img { width: 100%; height: 100%; object-fit: cover; }
     .book-card h3 { font-size: 1.28rem; margin-bottom: 2px; }
     .orig-sub { font-size: 0.84rem; font-style: italic; color: var(--muted); margin-bottom: 8px; display: block; }
     .book-meta { font-size: 0.84rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
@@ -290,22 +289,27 @@
       text-align: center;
     }
     .chandradwip-poster {
-      height: 250px;
-      background: var(--bg);
+      height: 230px;
+      background: linear-gradient(160deg, #1b432c 0%, #0f2719 100%);
       border: 1px solid var(--border);
       border-radius: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--forest);
+      color: #f4efe6;
       font-family: 'Newsreader', serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       margin-bottom: 16px;
-      overflow: hidden;
+      padding: 16px;
     }
-    .chandradwip-poster img { width: 100%; height: 100%; object-fit: cover; }
+    .chandradwip-poster span {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #cfe0d5;
+      margin-top: 6px;
+    }
     .sub-links {
       display: flex;
       flex-direction: column;
@@ -336,18 +340,7 @@
       display: flex;
       flex-direction: column;
     }
-    .post-thumb {
-      height: 165px;
-      background: var(--surface-warm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .post-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .post-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .post-cat { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: block; }
     .post-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
     .post-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
@@ -376,6 +369,7 @@
     @media (max-width: 900px) {
       .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
       .hero-content h1 { font-size: 2.1rem; }
+      .hero-banner { background-position: center; }
     }
   </style>
 </head>
@@ -432,10 +426,13 @@
         <a href="#recent-writings" class="sec-link">All Publications →</a>
       </div>
 
+      <div class="books-showcase-banner">
+        <img src="assets/img/published-books-bn.jpeg" alt="Published books by Mostafa Auvi: Rebirth of the Falcon, The CS Khatian, and The Cat's Quarantine" />
+      </div>
+
       <div class="books-grid">
         <article class="book-card">
           <div>
-            <div class="book-cover">Rebirth of the Falcon (2017)</div>
             <div class="book-meta">Short Stories · 2017</div>
             <h3>Rebirth of the Falcon</h3>
             <span class="orig-sub">Bajpakhir Punarjanma</span>
@@ -446,7 +443,6 @@
 
         <article class="book-card">
           <div>
-            <div class="book-cover">The CS Khatian (2019)</div>
             <div class="book-meta">Land &amp; Legal History · 2019</div>
             <h3>The CS Khatian: Chronicle of a Land Dispute</h3>
             <span class="orig-sub">CS Khatian O Ekti Mamlar Itibritta</span>
@@ -457,7 +453,6 @@
 
         <article class="book-card">
           <div>
-            <div class="book-cover">The Cat’s Quarantine (2022)</div>
             <div class="book-meta">Short Stories · 2022</div>
             <h3>The Cat’s Quarantine</h3>
             <span class="orig-sub">Beraler Quarantine</span>
@@ -497,7 +492,10 @@
           </div>
 
           <aside class="chandradwip-aside" aria-label="Chandradwip Cover and Chapters">
-            <div class="chandradwip-poster">CHANDRADWIP<br /><span style="font-size:0.88rem; font-weight:400; color:var(--muted);">A Historical Novel</span></div>
+            <div class="chandradwip-poster">
+              CHANDRADWIP
+              <span>A Historical Novel · Mostafa Auvi</span>
+            </div>
             <div class="sub-links">
               <a href="#recent-writings">Author’s Writing Experience</a>
               <a href="#recent-writings">About the Characters</a>
@@ -520,7 +518,6 @@
 
       <div class="posts-grid">
         <article class="post-card">
-          <div class="post-thumb">Essays &amp; Criticism</div>
           <div class="post-body">
             <div>
               <span class="post-cat">Essays &amp; Literary Criticism</span>
@@ -532,7 +529,6 @@
         </article>
 
         <article class="post-card">
-          <div class="post-thumb">Law &amp; Land Records</div>
           <div class="post-body">
             <div>
               <span class="post-cat">Law &amp; Society</span>
@@ -544,7 +540,6 @@
         </article>
 
         <article class="post-card">
-          <div class="post-thumb">Fiction</div>
           <div class="post-body">
             <div>
               <span class="post-cat">Fiction</span>
