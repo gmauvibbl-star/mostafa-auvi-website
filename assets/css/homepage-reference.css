@@ -5,7 +5,7 @@
   color:#25352c;
 }
 .auvi-home .page-shell{
-  width:min(100% - 48px,1200px)!important;
+  width:min(calc(100% - 48px),1200px)!important;
   max-width:1200px!important;
   background:#fbf7eb!important;
   box-shadow:0 8px 34px rgba(40,48,35,.13)!important;
