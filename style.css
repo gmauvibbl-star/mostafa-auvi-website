@@ -25,3 +25,9 @@ section{padding:40px 0}h2{color:var(--g);font-size:28px;margin:0}
 footer{background:var(--g);color:#fff;padding:24px 0;text-align:center}footer nav{justify-content:center;margin:0 0 10px}
 @media(max-width:800px){.grid,.novel .w{grid-template-columns:1fr}.novel .cover{max-width:240px;display:block;margin:auto}.share{position:static;margin-top:12px}.name{font-size:32px}
 .hero{height:auto;overflow:hidden}.hero .w{padding:0}.hero img{position:static;display:block;height:300px;width:100%;object-fit:cover;object-position:65% bottom;-webkit-mask:none;mask:none;background:var(--cream)}.copy{padding:20px 24px}}
+
+/* Desktop site canvas: 1.5-inch olive gutters on both sides */
+body{background:#7f875f!important}
+body>.top,body>header,body>.hero,body>section,body>footer{width:calc(100% - 3in);margin-left:auto!important;margin-right:auto!important}
+.w{max-width:none!important}
+@media(max-width:900px){body>.top,body>header,body>.hero,body>section,body>footer{width:100%}}
