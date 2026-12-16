@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
@@ -48,19 +48,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/auth.css">
-<link rel="stylesheet" href="assets/css/home-editorial.css?v=20261216c">
+<link rel="stylesheet" href="assets/css/home-editorial.css?v=20261216d">
 
 <!-- ═════════════ PAGE SHELL — centered website, 1.5" olive borders on wide screens ═════════════ -->
 <style>
-  /* The whole site sits inside .page-shell, centered. On wide displays the
-     body background (olive) shows through as a 1.5" (144px) border on each
-     side; on narrower screens the shell goes full-width. */
   body.auvi-home{
-    background:var(--home-olive,#687347); /* olive fills the side gaps */
+    background:var(--home-olive,#687347);
   }
   .page-shell{
     position:relative;
-    max-width:calc(100vw - 288px); /* 2 × 144px (1.5 inch) olive margins */
+    max-width:calc(100vw - 288px);
     margin:0 auto;
     background:var(--home-paper,#f3eedf);
     box-shadow:0 0 40px rgba(0,0,0,.22);
@@ -71,75 +68,71 @@
   }
 </style>
 
-<!-- ═════════════ HERO BANNER — full-width photo, sized to the screen ═════════════ -->
+<!-- ═════════════ HERO BANNER — পরিষ্কার, নিখুঁত ও সিমলেস ═════════════ -->
 <style>
-  /* Full-scene hero banner, sized to the screen. At 100% browser zoom on a PC
-     the whole banner stays visible without scrolling: the frame height is the
-     smaller of 4.5in and (viewport height − header). The photo itself is shown
-     COMPLETE at its natural 3:2 proportions on the RIGHT — never zoomed in or
-     cut at the bottom — over a blurred cover backdrop of the same photo that
-     continues the scene behind the name on the LEFT. */
   .hero.hero-banner{
     position:relative;
     padding:0;
     margin:0;
-    background:#0e1a16;
     overflow:hidden;
     isolation:isolate;
+    background:#071412;
   }
   .hero.hero-banner:before{content:none}
 
-  /* উপর থেকে নিচে সাড়ে চার ইঞ্চের মধ্যে সীমাবদ্ধ — ১০০% জুমে পুরো ব্যানার
-     এক স্ক্রিনেই দেখা যায়; মনিটর ছোট হলে উচ্চতা স্বয়ংক্রিয়ভাবে কমে যায় */
+  /* ব্যানার ফ্রেম: ১০০% জুমে পুরো ব্যানার এক স্ক্রিনেই থাকে */
   .hero.hero-banner .hero-banner-frame{
     position:relative;
     line-height:0;
     height:min(4.5in, calc(100vh - 160px));
-    min-height:320px;
+    min-height:340px;
     overflow:hidden;
+    background:
+      radial-gradient(ellipse at 25% 45%, rgba(22,51,44,.55) 0%, transparent 65%),
+      linear-gradient(110deg, #061210 0%, #0c201c 45%, #143029 78%, #1b3f35 100%);
   }
-  /* ঝাপসা ব্যাকড্রপ: একই ছবি cover করে বাঁ দিকের ফাঁকা জায়গা জুড়ে রাখে */
-  .hero.hero-banner .hero-banner-img{
-    position:absolute;
-    inset:0;
-    display:block;
-    width:100%;
-    height:100%;
-    max-width:100%;
-    object-fit:cover;
-    object-position:right center;
-    filter:blur(16px) brightness(.85);
-    transform:scale(1.14);
-  }
-  /* ঝকঝকে সম্পূর্ণ ছবি: ছোট করে নিচ-ডান কোণে বসানো — মাথার ওপরে আকাশের ফাঁকা
-     জায়গা থাকে, কোনো অংশ কাটা পড়ে না; পেছনের ঝাপসা ব্যাকড্রপ অপরিবর্তিত থাকে */
+
+  /* আসল ছবি: ডান পাশে ফুল-হাইট, মাথা/গাছ/মাঠ কোনো অংশ কাটে না, বাঁ দিক স্মুথলি মিশে যায় */
   .hero.hero-banner .hero-banner-photo{
     position:absolute;
-    top:auto;
-    bottom:0;
+    top:0;
+    bottom:auto;
     right:0;
+    left:auto;
     display:block;
-    width:auto; /* width="1536" অ্যাট্রিবিউট নির্বান — নইলে বক্স ১৫৩৬×৪৩২ হয়ে ছবি জুম হয়ে মাথা কাটা পড়ে */
-    height:86%;
-    max-width:100%;
+    width:auto;
+    height:132%;
+    max-width:none;
     aspect-ratio:3/2;
     object-fit:cover;
-    object-position:right center;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 7%);
-    -webkit-mask-composite:source-in;
-            mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 7%);
-            mask-composite:intersect;
+    object-position:right top;
+    filter:none;
+    transform:none;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.16) 6%, rgba(0,0,0,.58) 16%, rgba(0,0,0,.92) 25%, #000 34%);
+            mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.16) 6%, rgba(0,0,0,.58) 16%, rgba(0,0,0,.92) 25%, #000 34%);
   }
+
+  /* বাঁ দিক থেকে ডান দিকে স্মুথ ডার্ক এডিটোরিয়াল ওভারলে — লেখা স্পষ্ট থাকবে */
   .hero.hero-banner .hero-banner-frame:after{
     content:"";
     position:absolute;
     inset:0;
     z-index:1;
     background:
-      linear-gradient(90deg, rgba(8,16,20,.82) 0%, rgba(8,16,20,.62) 30%, rgba(8,16,20,.28) 52%, rgba(8,16,20,0) 70%),
-      linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 72%, rgba(0,0,0,.38) 100%);
+      linear-gradient(90deg,
+        rgba(6,18,16,.94) 0%,
+        rgba(6,18,16,.86) 22%,
+        rgba(6,18,16,.58) 40%,
+        rgba(6,18,16,.18) 58%,
+        rgba(6,18,16,0) 74%),
+      linear-gradient(180deg,
+        rgba(0,0,0,.16) 0%,
+        rgba(0,0,0,0) 20%,
+        rgba(0,0,0,0) 76%,
+        rgba(0,0,0,.36) 100%);
     pointer-events:none;
   }
+
   .hero.hero-banner .hero-banner-overlay{
     position:absolute;
     inset:0;
@@ -151,7 +144,7 @@
     padding:clamp(24px,4vw,52px) clamp(32px,6vw,72px);
   }
   .hero-banner-overlay .hero-copy{
-    max-width:min(720px,64%);
+    max-width:min(640px,54%);
     margin-right:auto;
     text-align:left;
     color:#FAF4E8;
@@ -208,25 +201,54 @@
   .hero.hero-banner .btn-ghost{
     border-color:rgba(250,244,232,.6);
     color:#FAF4E8 !important;
-    background:rgba(255,255,255,.05);
+    background:rgba(255,255,255,.06);
   }
   .hero.hero-banner .btn-ghost:hover{
     background:rgba(255,255,255,.14);
     border-color:rgba(250,244,232,.85);
   }
 
-  /* ── Mobile (≤760px): photo fits the width, text moves to a dark band below ── */
+  /* ── Medium Screens (761px – 1180px): ছবি পুরো ফ্রেম কভার করবে, কোনো সেলাই থাকবে না ── */
+  @media (max-width:1180px) and (min-width:761px){
+    .hero.hero-banner .hero-banner-photo{
+      width:100%;
+      height:100%;
+      max-width:100%;
+      object-fit:cover;
+      object-position:72% 18%;
+      -webkit-mask-image:none;
+              mask-image:none;
+    }
+    .hero-banner-overlay .hero-copy{
+      max-width:62%;
+    }
+  }
+
+  /* ── Mobile (≤760px): ছবি ওপরে ৩:২ অনুপাতে, টেক্সট নিচের গাঢ় ব্যান্ডে ── */
   @media (max-width:760px){
-    .hero.hero-banner{background:#0e1a16}
-    .hero.hero-banner .hero-banner-frame{height:min(4.5in,66.67vw);min-height:230px}
-    .hero.hero-banner .hero-banner-img{filter:blur(10px) brightness(.8)}
+    .hero.hero-banner{background:#0b1c19}
+    .hero.hero-banner .hero-banner-frame{
+      height:auto;
+      aspect-ratio:3/2;
+      min-height:220px;
+      background:#0b1c19;
+    }
+    .hero.hero-banner .hero-banner-photo{
+      width:100%;
+      height:100%;
+      max-width:100%;
+      object-fit:cover;
+      object-position:68% center;
+      -webkit-mask-image:none;
+              mask-image:none;
+    }
+    .hero.hero-banner .hero-banner-frame:after{display:none}
     .hero.hero-banner .hero-banner-overlay{
       position:relative;
       inset:auto;
-      background:#0e1a16;
+      background:linear-gradient(180deg, #0b1c19 0%, #071412 100%);
       padding:22px 20px 34px;
     }
-    .hero.hero-banner .hero-banner-frame:after{display:none}
     .hero-banner-overlay .hero-copy{max-width:100%}
     .hero.hero-banner h1{font-size:clamp(1.9rem,8vw,2.6rem)}
     .hero.hero-banner .hero-subtitle{font-size:clamp(.95rem,3.4vw,1.1rem)}
@@ -293,7 +315,6 @@
 <!-- ════════════════════════ HERO BANNER ════════════════════════ -->
 <section class="hero hero-banner" aria-label="মোস্তফা অভির পরিচিতি">
   <div class="hero-banner-frame">
-    <img class="hero-banner-img" src="assets/img/hero-banner.png" alt="" aria-hidden="true" width="1536" height="1024" fetchpriority="high">
     <img class="hero-banner-photo" src="assets/img/hero-banner.png" alt="সবুজ মাঠ ও নীল আকাশের পটভূমিতে মোস্তফা অভি" width="1536" height="1024" fetchpriority="high">
   </div>
   <div class="hero-banner-overlay">
