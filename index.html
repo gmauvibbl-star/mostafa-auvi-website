@@ -71,12 +71,14 @@
   }
 </style>
 
-<!-- ═════════════ HERO BANNER — full-width photo, exactly 4.5 inch tall ═════════════ -->
+<!-- ═════════════ HERO BANNER — full-width photo, sized to the screen ═════════════ -->
 <style>
-  /* Full-scene hero banner: exactly 4.5 inches (4.5in = 432px) tall from top
-     to bottom, spanning the full width (object-fit: cover). The author stands
-     on the RIGHT of the photo; the name + role sit over the LEFT open area,
-     weighted by a dark scrim. */
+  /* Full-scene hero banner, sized to the screen. At 100% browser zoom on a PC
+     the whole banner stays visible without scrolling: the frame height is the
+     smaller of 4.5in and (viewport height − header). The photo itself is shown
+     COMPLETE at its natural 3:2 proportions on the RIGHT — never zoomed in or
+     cut at the bottom — over a blurred cover backdrop of the same photo that
+     continues the scene behind the name on the LEFT. */
   .hero.hero-banner{
     position:relative;
     padding:0;
@@ -87,20 +89,42 @@
   }
   .hero.hero-banner:before{content:none}
 
-  /* উপর থেকে নিচে ঠিক সাড়ে চার ইঞ্চ (4.5in), চওড়া পুরো জুড়ে */
+  /* উপর থেকে নিচে সাড়ে চার ইঞ্চের মধ্যে সীমাবদ্ধ — ১০০% জুমে পুরো ব্যানার
+     এক স্ক্রিনেই দেখা যায়; মনিটর ছোট হলে উচ্চতা স্বয়ংক্রিয়ভাবে কমে যায় */
   .hero.hero-banner .hero-banner-frame{
     position:relative;
     line-height:0;
-    height:4.5in;
+    height:min(4.5in, calc(100vh - 160px));
+    min-height:320px;
     overflow:hidden;
   }
+  /* ঝাপসা ব্যাকড্রপ: একই ছবি cover করে বাঁ দিকের ফাঁকা জায়গা জুড়ে রাখে */
   .hero.hero-banner .hero-banner-img{
+    position:absolute;
+    inset:0;
     display:block;
     width:100%;
     height:100%;
     max-width:100%;
     object-fit:cover;
-    object-position:72% 24%;
+    object-position:right center;
+    filter:blur(16px) brightness(.85);
+    transform:scale(1.14);
+  }
+  /* ঝকঝকে সম্পূর্ণ ছবি: স্বাভাবিক 3:2 মাপে ডানে বসানো — কোনো অংশ কাটা পড়ে না */
+  .hero.hero-banner .hero-banner-photo{
+    position:absolute;
+    top:50%;
+    right:0;
+    transform:translateY(-50%);
+    display:block;
+    height:100%;
+    max-width:100%;
+    aspect-ratio:3/2;
+    object-fit:cover;
+    object-position:right center;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 16%);
   }
   .hero.hero-banner .hero-banner-frame:after{
     content:"";
@@ -108,7 +132,7 @@
     inset:0;
     z-index:1;
     background:
-      linear-gradient(90deg, rgba(8,16,20,.78) 0%, rgba(8,16,20,.55) 28%, rgba(8,16,20,.14) 50%, rgba(8,16,20,0) 64%),
+      linear-gradient(90deg, rgba(8,16,20,.82) 0%, rgba(8,16,20,.62) 30%, rgba(8,16,20,.28) 52%, rgba(8,16,20,0) 70%),
       linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 72%, rgba(0,0,0,.38) 100%);
     pointer-events:none;
   }
@@ -187,9 +211,11 @@
     border-color:rgba(250,244,232,.85);
   }
 
-  /* ── Mobile (≤760px): photo stays 4.5in tall, text moves to a dark band below ── */
+  /* ── Mobile (≤760px): photo fits the width, text moves to a dark band below ── */
   @media (max-width:760px){
     .hero.hero-banner{background:#0e1a16}
+    .hero.hero-banner .hero-banner-frame{height:min(4.5in,66.67vw);min-height:230px}
+    .hero.hero-banner .hero-banner-img{filter:blur(10px) brightness(.8)}
     .hero.hero-banner .hero-banner-overlay{
       position:relative;
       inset:auto;
@@ -263,7 +289,8 @@
 <!-- ════════════════════════ HERO BANNER ════════════════════════ -->
 <section class="hero hero-banner" aria-label="মোস্তফা অভির পরিচিতি">
   <div class="hero-banner-frame">
-    <img class="hero-banner-img" src="assets/img/hero-banner.png" alt="সবুজ মাঠ ও নীল আকাশের পটভূমিতে মোস্তফা অভি" width="1536" height="1024" fetchpriority="high">
+    <img class="hero-banner-img" src="assets/img/hero-banner.png" alt="" aria-hidden="true" width="1536" height="1024" fetchpriority="high">
+    <img class="hero-banner-photo" src="assets/img/hero-banner.png" alt="সবুজ মাঠ ও নীল আকাশের পটভূমিতে মোস্তফা অভি" width="1536" height="1024" fetchpriority="high">
   </div>
   <div class="hero-banner-overlay">
     <div class="hero-copy">
@@ -439,7 +466,7 @@
         <ul>
           <li><a href="posts.html">সব লেখা</a></li>
           <li><a href="posts.html?category=kothasahitya">কথাসাহিত্য</a></li>
-          <li><a href="posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সমালোচনা</a></li>
+          <li><a href="posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সাহিত্যসমালোচনা</a></li>
           <li><a href="posts.html?category=chandradwip">চন্দ্রদ্বীপ</a></li>
           <li><a href="posts.html?category=prokashona-o-pdf">প্রকাশনা</a></li>
         </ul>
