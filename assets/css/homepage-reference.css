@@ -1,0 +1,43 @@
+/* Homepage reference layout — Bengali and English */
+.auvi-home .page-shell{max-width:calc(100vw - 160px)!important}
+@media(max-width:1024px){.auvi-home .page-shell{max-width:100%!important}}
+.auvi-home .hero.hero-banner{padding:0!important;margin:0!important;overflow:hidden!important;background:#173d2d!important}
+.auvi-home .hero.hero-banner .hero-banner-frame{height:clamp(230px,24vw,360px)!important;min-height:230px!important;aspect-ratio:auto!important;overflow:hidden!important}
+.auvi-home .hero.hero-banner .hero-banner-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 34%!important;filter:none!important;transform:none!important}
+.auvi-home .hero.hero-banner .hero-banner-img{display:none!important}
+.auvi-home .hero.hero-banner .hero-banner-frame:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(5,27,19,.68),rgba(5,27,19,.20) 55%,rgba(5,27,19,.04))!important;pointer-events:none!important}
+.auvi-home .hero.hero-banner .hero-banner-overlay{position:absolute!important;inset:0!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:clamp(22px,5vw,64px)!important;background:transparent!important}
+.auvi-home .hero-banner-overlay .hero-copy{max-width:58%!important;margin:0!important;text-align:left!important;color:#fff!important}
+.auvi-home .hero.hero-banner h1{margin:0!important;color:#fff!important;font-size:clamp(2rem,4.4vw,4rem)!important;line-height:1.12!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important}
+.auvi-home .hero.hero-banner .hero-subtitle{margin:8px 0 0!important;color:#f1d99b!important;font-size:clamp(1rem,1.7vw,1.35rem)!important;letter-spacing:.06em!important}
+.auvi-home .hero.hero-banner .hero-cta{margin-top:18px!important}
+.auvi-home .hero.hero-banner .btn{min-height:38px!important;padding:7px 15px!important}
+.auvi-home .about>.wrap{display:block!important;max-width:900px!important}
+.auvi-home .about .portrait-arch{display:none!important}
+.auvi-home .about-copy{max-width:900px!important;margin-inline:auto!important}
+.auvi-home .feature{border-top:1px solid rgba(184,146,72,.55)!important;border-bottom:1px solid rgba(184,146,72,.55)!important}
+.auvi-home .feature>.wrap{max-width:1100px!important}
+.auvi-home .bookshelf{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+.auvi-home .shelf-item{grid-template-columns:minmax(84px,.72fr) minmax(0,1fr)!important;gap:12px!important}
+.auvi-home .worlds-list{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.auvi-home .lw-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.auvi-home .lw-card{grid-template-columns:1fr!important;gap:8px!important}
+.auvi-home .lw-card>img,.auvi-home .lw-fallback{grid-row:auto!important;height:150px!important}
+.auvi-home .newsletter-card{border:1px solid var(--home-line)!important}
+@media(max-width:760px){
+ .auvi-home .page-shell{max-width:100%!important}
+ .auvi-home .hero.hero-banner .hero-banner-frame{height:auto!important;aspect-ratio:16/7!important;min-height:190px!important}
+ .auvi-home .hero.hero-banner .hero-banner-photo{object-position:65% center!important}
+ .auvi-home .hero.hero-banner .hero-banner-overlay{padding:18px!important}
+ .auvi-home .hero-banner-overlay .hero-copy{max-width:68%!important}
+ .auvi-home .hero.hero-banner h1{font-size:clamp(1.5rem,6vw,2.3rem)!important}
+ .auvi-home .hero.hero-banner .hero-subtitle{font-size:.95rem!important}
+ .auvi-home .hero.hero-banner .hero-cta{gap:7px!important;flex-wrap:wrap!important}
+ .auvi-home .hero.hero-banner .btn{font-size:11px!important;padding:6px 9px!important}
+ .auvi-home .bookshelf{grid-template-columns:1fr!important;max-width:620px!important}
+ .auvi-home .shelf-item{grid-template-columns:104px minmax(0,1fr)!important}
+ .auvi-home .worlds-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .auvi-home .lw-grid{grid-template-columns:1fr!important}
+ .auvi-home .lw-card{grid-template-columns:110px minmax(0,1fr)!important}
+ .auvi-home .lw-card>img,.auvi-home .lw-fallback{grid-row:1/5!important;height:100px!important}
+}
