@@ -71,15 +71,12 @@
   }
 </style>
 
-<!-- ═════════════ HERO BANNER — text in the LEFT empty area of the image ═════════════ -->
+<!-- ═════════════ HERO BANNER — full-width photo, exactly 4.5 inch tall ═════════════ -->
 <style>
-  /* Full-scene hero banner.
-     - The whole image is shown (no cropping, no clip-path).
-     - The author is on the right of the photo; the left side is open sky/field.
-     - The name + role are placed over that LEFT empty area, NOT on top of the
-       author. 'মোস্তফা অভি' sits on top (large), 'কথাসাহিত্যিক' directly below
-       (smaller) — the text block tapers wide→narrow top to bottom.
-     - Overrides the default two-column .hero layout from home-editorial.css. */
+  /* Full-scene hero banner: exactly 4.5 inches (4.5in = 432px) tall from top
+     to bottom, spanning the full width (object-fit: cover). The author stands
+     on the RIGHT of the photo; the name + role sit over the LEFT open area,
+     weighted by a dark scrim. */
   .hero.hero-banner{
     position:relative;
     padding:0;
@@ -90,34 +87,32 @@
   }
   .hero.hero-banner:before{content:none}
 
-  .hero-banner-frame{
+  /* উপর থেকে নিচে ঠিক সাড়ে চার ইঞ্চ (4.5in), চওড়া পুরো জুড়ে */
+  .hero.hero-banner .hero-banner-frame{
     position:relative;
-    line-height:0; /* remove inline-image gap */
+    line-height:0;
+    height:4.5in;
+    overflow:hidden;
   }
-  .hero-banner-img{
+  .hero.hero-banner .hero-banner-img{
     display:block;
     width:100%;
-    height:auto;
+    height:100%;
     max-width:100%;
+    object-fit:cover;
+    object-position:72% 24%;
   }
-
-  /* Dark scrim weighted to the LEFT so the name reads over the bright sky,
-     fading to transparent on the right so the author stays clean. */
-  .hero-banner-frame:after{
+  .hero.hero-banner .hero-banner-frame:after{
     content:"";
     position:absolute;
     inset:0;
     z-index:1;
     background:
-      linear-gradient(90deg, rgba(8,16,20,.78) 0%, rgba(8,16,20,.55) 28%, rgba(8,16,20,.12) 50%, rgba(8,16,20,0) 64%),
+      linear-gradient(90deg, rgba(8,16,20,.78) 0%, rgba(8,16,20,.55) 28%, rgba(8,16,20,.14) 50%, rgba(8,16,20,0) 64%),
       linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 72%, rgba(0,0,0,.38) 100%);
     pointer-events:none;
   }
-
-  /* Overlay: text block pinned to the LEFT edge, vertically centered.
-     This places the text over the empty left area of the photo, not on the
-     author. */
-  .hero-banner-overlay{
+  .hero.hero-banner .hero-banner-overlay{
     position:absolute;
     inset:0;
     z-index:2;
@@ -125,35 +120,32 @@
     align-items:center;
     justify-content:flex-start;
     text-align:left;
-    padding:clamp(40px,5vw,72px) clamp(28px,5vw,64px);
+    padding:clamp(24px,4vw,52px) clamp(32px,6vw,72px);
   }
   .hero-banner-overlay .hero-copy{
-    max-width:min(480px,46%);
+    max-width:min(720px,64%);
     margin-right:auto;
     text-align:left;
     color:#FAF4E8;
   }
-  /* The name — big and wide, the focal point at the TOP */
   .hero.hero-banner h1{
     color:#FAF4E8;
     font-weight:700;
-    font-size:clamp(2.6rem,6.5vw,5.2rem);
-    line-height:1.04;
-    letter-spacing:-.01em;
+    font-size:clamp(2.3rem,4.8vw,4.4rem);
+    line-height:1.05;
+    letter-spacing:-.02em;
     margin:0;
     text-align:left;
     text-shadow:0 2px 28px rgba(0,0,0,.45);
   }
-  /* Decorative divider between name and role */
   .hero.hero-banner .hero-divider{
     display:flex;
     align-items:center;
     justify-content:flex-start;
     gap:12px;
-    margin:clamp(12px,1.6vw,18px) 0 0;
+    margin:clamp(10px,1.4vw,16px) 0 0;
     color:var(--gold-bright,#D4B468);
     font-size:clamp(1rem,1.4vw,1.25rem);
-    letter-spacing:.3em;
     opacity:.92;
   }
   .hero.hero-banner .hero-divider .bar{
@@ -162,21 +154,15 @@
     height:1px;
     background:linear-gradient(90deg, var(--gold-bright,#D4B468), transparent);
   }
-  /* Role subtitle — smaller and narrower than the name, sitting directly BELOW.
-     The size drop from h1 → subtitle makes the text block taper from wide at
-     the top (the name) to narrow at the bottom (the role). */
   .hero.hero-banner .hero-subtitle{
-    margin:clamp(10px,1.3vw,14px) 0 0;
-    color:var(--gold-bright,#D4B468);
-    font:600 clamp(1rem,1.7vw,1.45rem)/1.3 "Hind Siliguri",sans-serif;
-    letter-spacing:.12em;
-    text-transform:uppercase;
+    margin:clamp(8px,1.2vw,12px) 0 0;
+    color:#E5C77F;
+    font:600 clamp(1rem,1.6vw,1.3rem)/1.3 "Hind Siliguri",sans-serif;
+    letter-spacing:.08em;
     text-align:left;
-    max-width:min(360px,80%);
   }
-  /* CTA row — sits below the role, left-aligned */
   .hero.hero-banner .hero-cta{
-    margin-top:clamp(22px,2.8vw,32px);
+    margin-top:clamp(18px,2.4vw,26px);
     display:flex;
     flex-wrap:wrap;
     gap:12px;
@@ -201,33 +187,19 @@
     border-color:rgba(250,244,232,.85);
   }
 
-  /* ── Mobile (≤760px): image on top, text below the photo on a dark band ──
-     The image still shows in full (no cropping); the dark band carries the
-     name + role + CTA so they remain readable on small screens. */
+  /* ── Mobile (≤760px): photo stays 4.5in tall, text moves to a dark band below ── */
   @media (max-width:760px){
-    .hero.hero-banner{
-      background:#0e1a16;
-    }
-    .hero-banner-overlay{
+    .hero.hero-banner{background:#0e1a16}
+    .hero.hero-banner .hero-banner-overlay{
       position:relative;
       inset:auto;
       background:#0e1a16;
-      padding:clamp(26px,8vw,40px) clamp(18px,6vw,24px) clamp(34px,8vw,48px);
-      justify-content:flex-start;
+      padding:22px 20px 34px;
     }
-    .hero-banner-frame:after{display:none}
-    .hero-banner-overlay .hero-copy{
-      max-width:100%;
-    }
-    .hero.hero-banner h1{
-      font-size:clamp(2.2rem,10vw,3.2rem);
-      text-align:left;
-    }
-    .hero.hero-banner .hero-subtitle{
-      max-width:100%;
-      font-size:clamp(.95rem,3.6vw,1.15rem);
-      text-align:left;
-    }
+    .hero.hero-banner .hero-banner-frame:after{display:none}
+    .hero-banner-overlay .hero-copy{max-width:100%}
+    .hero.hero-banner h1{font-size:clamp(1.9rem,8vw,2.6rem)}
+    .hero.hero-banner .hero-subtitle{font-size:clamp(.95rem,3.4vw,1.1rem)}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -288,216 +260,24 @@
 
 <main id="main">
 
-/* ═════════════ HERO BANNER — COMPACT EDITION ═════════════ */
+<!-- ════════════════════════ HERO BANNER ════════════════════════ -->
+<section class="hero hero-banner" aria-label="মোস্তফা অভির পরিচিতি">
+  <div class="hero-banner-frame">
+    <img class="hero-banner-img" src="assets/img/hero-banner.png" alt="সবুজ মাঠ ও নীল আকাশের পটভূমিতে মোস্তফা অভি" width="1536" height="1024" fetchpriority="high">
+  </div>
+  <div class="hero-banner-overlay">
+    <div class="hero-copy">
+      <h1>মোস্তফা অভি</h1>
+      <div class="hero-divider" aria-hidden="true"><span class="bar"></span><span>✦</span><span class="bar"></span></div>
+      <p class="hero-subtitle">কথাসাহিত্যিক · সাহিত্যসমালোচক</p>
+      <div class="hero-cta">
+        <a class="btn-solid" href="posts.html">লেখা পড়ুন</a>
+        <a class="btn-ghost" href="about.html">লেখক পরিচিতি</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-.hero.hero-banner{
- position:relative;
- padding:0;
- margin:0;
- background:#0e1a16;
- overflow:hidden;
- isolation:isolate;
-}
-
-.hero.hero-banner:before{
- content:none;
-}
-
-/* ব্যানার 40% কম উচ্চতা */
-.hero-banner-frame{
- position:relative;
- line-height:0;
- max-height:520px;
- overflow:hidden;
-}
-
-.hero-banner-img{
- display:block;
- width:100%;
- height:auto;
- max-width:100%;
-}
-
-.hero-banner-frame:after{
- content:"";
- position:absolute;
- inset:0;
- z-index:1;
- background:
- linear-gradient(
- 90deg,
- rgba(8,16,20,.82) 0%,
- rgba(8,16,20,.56) 26%,
- rgba(8,16,20,.16) 48%,
- rgba(8,16,20,0) 63%
- ),
- linear-gradient(
- 180deg,
- rgba(0,0,0,.18) 0%,
- rgba(0,0,0,0) 24%,
- rgba(0,0,0,0) 72%,
- rgba(0,0,0,.42) 100%
- );
- pointer-events:none;
-}
-
-/* টেক্সট কিছুটা নিচে ও বাম দিকে */
-.hero-banner-overlay{
- position:absolute;
- inset:0;
- z-index:2;
- display:flex;
- align-items:center;
- justify-content:flex-start;
- text-align:left;
- padding:clamp(24px,4vw,52px) clamp(32px,6vw,72px);
-}
-
-.hero-banner-overlay .hero-copy{
- max-width:min(720px,64%);
- margin-right:auto;
- text-align:left;
- color:#FAF4E8;
-}
-
-/* এক লাইনে মোস্তফা অভি */
-.hero.hero-banner h1{
- color:#FAF4E8;
- font-weight:700;
- font-size:clamp(2.3rem,4.8vw,4.4rem);
- line-height:1;
- letter-spacing:-0.04em;
- white-space:nowrap;
- margin:0;
- text-align:left;
- text-shadow:0 2px 28px rgba(0,0,0,.45);
-}
-
-.hero.hero-banner .hero-divider{
- display:flex;
- align-items:center;
- justify-content:flex-start;
- gap:12px;
- margin:14px 0 0;
- color:var(--gold-bright,#D4B468);
- font-size:1rem;
- letter-spacing:.3em;
- opacity:.92;
-}
-
-.hero.hero-banner .hero-divider .bar{
- display:inline-block;
- width:52px;
- height:1px;
- background:linear-gradient(
- 90deg,
- var(--gold-bright,#D4B468),
- transparent
- );
-}
-
-.hero.hero-banner .hero-subtitle{
- margin:10px 0 0;
- color:var(--gold-bright,#D4B468);
- font:600 clamp(.95rem,1.3vw,1.2rem)/1.3 "Hind Siliguri",sans-serif;
- letter-spacing:.12em;
- text-transform:uppercase;
- text-align:left;
- max-width:100%;
-}
-
-.hero.hero-banner .hero-cta{
- margin-top:22px;
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- justify-content:flex-start;
-}
-
-.hero.hero-banner .btn-solid{
- background:var(--gold,#B89248);
- border-color:var(--gold,#B89248);
- color:#1A1410 !important;
-}
-
-.hero.hero-banner .btn-solid:hover{
- background:var(--gold-bright,#D4B468);
- border-color:var(--gold-bright,#D4B468);
-}
-
-.hero.hero-banner .btn-ghost{
- border-color:rgba(250,244,232,.6);
- color:#FAF4E8 !important;
- background:rgba(255,255,255,.05);
-}
-
-.hero.hero-banner .btn-ghost:hover{
- background:rgba(255,255,255,.14);
- border-color:rgba(250,244,232,.85);
-}
-
-/* Tablet */
-
-@media (max-width:1024px){
-
- .hero-banner-frame{
-  max-height:430px;
- }
-
- .hero-banner-overlay .hero-copy{
-  max-width:70%;
- }
-
- .hero.hero-banner h1{
-  font-size:clamp(2rem,4.6vw,3.5rem);
- }
-}
-
-/* Mobile */
-
-@media (max-width:760px){
-
- .hero-banner-frame{
-  max-height:none;
- }
-
- .hero.hero-banner{
-  background:#0e1a16;
- }
-
- .hero-banner-overlay{
-  position:relative;
-  inset:auto;
-  background:#0e1a16;
-  padding:22px 20px 36px;
- }
-
- .hero-banner-frame:after{
-  display:none;
- }
-
- .hero-banner-overlay .hero-copy{
-  max-width:100%;
- }
-
- .hero.hero-banner h1{
-  font-size:clamp(1.75rem,7vw,2.6rem);
-  white-space:nowrap;
- }
-
- .hero.hero-banner .hero-subtitle{
-  max-width:100%;
-  font-size:clamp(.9rem,3.4vw,1.05rem);
- }
-}
-
-@media (prefers-reduced-motion:reduce){
-
- .hero.hero-banner .btn{
-  transition:none;
- }
-
-}
 <!-- ════════════════════════ MOTTO ════════════════════════ -->
 <section class="quote-band" aria-label="লেখকের উক্তি">
   <div class="wrap">
