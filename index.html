@@ -48,7 +48,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/auth.css">
-<link rel="stylesheet" href="assets/css/home-editorial.css?v=20261216e">
+<link rel="stylesheet" href="assets/css/home-editorial.css?v=20261216f">
 
 <!-- ═════════════ PAGE SHELL — centered website, 1.5" olive borders on wide screens ═════════════ -->
 <style>
@@ -68,7 +68,7 @@
   }
 </style>
 
-<!-- ═════════════ HERO BANNER — পুরো ব্যানার জুড়ে পরিষ্কার ছবি, বাঁ পাশে কালো পর্দা নেই ═════════════ -->
+<!-- ═════════════ HERO BANNER — ছোট ছবি, কাঁধের নিচ পর্যন্ত দৃশ্যমান ও সিমলেস আকাশ-মাঠ ═════════════ -->
 <style>
   .hero.hero-banner{
     position:relative;
@@ -76,37 +76,62 @@
     margin:0;
     overflow:hidden;
     isolation:isolate;
-    background:#3b86c7;
+    background:#2b76bd;
   }
   .hero.hero-banner:before{content:none}
 
-  /* ব্যানার ফ্রেম: পুরো ছবি (আকাশ, গাছ, সবুজ মাঠ ও লেখক) যেন সুন্দরভাবে ফুটে ওঠে */
+  /* ব্যানার ফ্রেম: উচ্চতা এমনভাবে সমন্বিত যাতে মাথা থেকে কাঁধের নিচ পর্যন্ত সুন্দরভাবে বসে */
   .hero.hero-banner .hero-banner-frame{
     position:relative;
     line-height:0;
-    height:clamp(350px, 32vw, 560px);
-    min-height:350px;
+    height:clamp(400px, 33vw, 520px);
+    min-height:400px;
     overflow:hidden;
-    background:#3b86c7;
+    /* বাঁ দিকের আকাশ ও সবুজ মাঠের সাথে মিলে যাওয়া পরিষ্কার ব্যাকগ্রাউন্ড (কোনো কালো বা ঝাপসা নেই) */
+    background:
+      radial-gradient(ellipse 65% 45% at 18% 26%, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 70%),
+      linear-gradient(180deg,
+        #1b67ae 0%,
+        #2f80c7 26%,
+        #66a9e0 51%,
+        #96caf2 58.2%,
+        #5b9216 59.2%,
+        #75b01c 78%,
+        #4e850d 100%);
   }
 
-  /* একটাই আসল ছবি, ফুল-কভার — বাঁ দিকেও একই আকাশ ও সবুজ মাঠ দেখা যাবে */
+  /* আসল ছবি: ডান পাশে ১১৮% উচ্চতায়, উপরের ফাঁকা আকাশ বাদ দিয়ে মাথা থেকে কাঁধের নিচ পর্যন্ত পুরোটা দেখা যাবে */
   .hero.hero-banner .hero-banner-photo{
     position:absolute;
-    inset:0;
+    top:-8%;
+    bottom:auto;
+    right:0;
+    left:auto;
     display:block;
-    width:100%;
-    height:100%;
+    width:auto;
+    height:118%;
     max-width:none;
+    aspect-ratio:3/2;
     object-fit:cover;
-    object-position:center 15%;
+    object-position:right top;
     filter:none;
     transform:none;
-    -webkit-mask-image:none;
-            mask-image:none;
+    /* বাঁ প্রান্তের সেলাই বোঝা না যাওয়ার জন্য স্মুথ মাস্ক */
+    -webkit-mask-image:linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.18) 6%,
+      rgba(0,0,0,.62) 14%,
+      rgba(0,0,0,.94) 22%,
+      #000 30%);
+            mask-image:linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.18) 6%,
+      rgba(0,0,0,.62) 14%,
+      rgba(0,0,0,.94) 22%,
+      #000 30%);
   }
 
-  /* বাঁ দিকে লেখা স্পষ্ট রাখার জন্য অত্যন্ত হালকা নীলচে-স্বচ্ছ শেড — ছবি ঢেকে ফেলে না */
+  /* হালকা এডিটোরিয়াল শেড — ছবি নষ্ট না করে বাঁ দিকের লেখা আরও স্পষ্ট রাখে */
   .hero.hero-banner .hero-banner-frame:after{
     content:"";
     position:absolute;
@@ -114,15 +139,14 @@
     z-index:1;
     background:
       linear-gradient(90deg,
-        rgba(6, 24, 40, 0.44) 0%,
-        rgba(6, 24, 40, 0.28) 24%,
-        rgba(6, 24, 40, 0.10) 45%,
-        rgba(6, 24, 40, 0.00) 64%),
+        rgba(7, 28, 52, 0.34) 0%,
+        rgba(7, 28, 52, 0.18) 25%,
+        rgba(7, 28, 52, 0.00) 48%),
       linear-gradient(180deg,
-        rgba(0, 0, 0, 0.10) 0%,
-        rgba(0, 0, 0, 0.00) 20%,
-        rgba(0, 0, 0, 0.00) 80%,
-        rgba(0, 0, 0, 0.20) 100%);
+        rgba(0, 0, 0, 0.06) 0%,
+        rgba(0, 0, 0, 0.00) 16%,
+        rgba(0, 0, 0, 0.00) 84%,
+        rgba(0, 0, 0, 0.14) 100%);
     pointer-events:none;
   }
 
@@ -150,7 +174,7 @@
     letter-spacing:-.02em;
     margin:0;
     text-align:left;
-    text-shadow:0 3px 18px rgba(0,0,0,.62), 0 1px 4px rgba(0,0,0,.78);
+    text-shadow:0 3px 18px rgba(4,20,38,.72), 0 1px 4px rgba(0,0,0,.85);
   }
   .hero.hero-banner .hero-divider{
     display:flex;
@@ -161,7 +185,7 @@
     color:#FFE08A;
     font-size:clamp(1rem,1.4vw,1.25rem);
     opacity:.98;
-    text-shadow:0 1px 6px rgba(0,0,0,.7);
+    text-shadow:0 1px 6px rgba(0,0,0,.75);
   }
   .hero.hero-banner .hero-divider .bar{
     display:inline-block;
@@ -175,7 +199,7 @@
     font:600 clamp(1rem,1.6vw,1.3rem)/1.3 "Hind Siliguri",sans-serif;
     letter-spacing:.08em;
     text-align:left;
-    text-shadow:0 2px 10px rgba(0,0,0,.72), 0 1px 3px rgba(0,0,0,.85);
+    text-shadow:0 2px 12px rgba(4,20,38,.8), 0 1px 3px rgba(0,0,0,.9);
   }
   .hero.hero-banner .hero-cta{
     margin-top:clamp(18px,2.4vw,26px);
@@ -195,13 +219,13 @@
     border-color:var(--gold-bright,#E2B45C);
   }
   .hero.hero-banner .btn-ghost{
-    border-color:rgba(255,255,255,.75);
+    border-color:rgba(255,255,255,.78);
     color:#FFFFFF !important;
-    background:rgba(8,22,34,.58);
+    background:rgba(8,26,44,.55);
     box-shadow:0 4px 14px rgba(0,0,0,.24);
   }
   .hero.hero-banner .btn-ghost:hover{
-    background:rgba(8,22,34,.78);
+    background:rgba(8,26,44,.76);
     border-color:#FFFFFF;
   }
 
@@ -215,10 +239,15 @@
       background:#0b1c19;
     }
     .hero.hero-banner .hero-banner-photo{
+      top:0;
+      right:0;
       width:100%;
       height:100%;
+      max-width:100%;
       object-fit:cover;
-      object-position:68% center;
+      object-position:center center;
+      -webkit-mask-image:none;
+              mask-image:none;
     }
     .hero.hero-banner .hero-banner-frame:after{display:none}
     .hero.hero-banner .hero-banner-overlay{
