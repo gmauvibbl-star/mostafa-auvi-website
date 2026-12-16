@@ -25,3 +25,10 @@ section{padding:40px 0}h2{color:var(--g);font-size:28px;margin:0}
 footer{background:var(--g);color:#fff;padding:24px 0;text-align:center}footer nav{justify-content:center;margin:0 0 10px}
 @media(max-width:800px){.grid,.novel .w{grid-template-columns:1fr}.novel .cover{max-width:240px;display:block;margin:auto}.share{position:static;margin-top:12px}.name{font-size:32px}
 .hero{height:auto;overflow:hidden}.hero .w{padding:0}.hero img{position:static;display:block;height:300px;width:100%;object-fit:cover;object-position:65% bottom;-webkit-mask:none;mask:none;background:var(--cream)}.copy{padding:20px 24px}}
+
+/* ── Centered page with 1.5-inch olive side gutters ── */
+@media (min-width:900px){
+ body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(100% - 3in)) minmax(0,1fr);background:#7f875f!important}
+ body>*{grid-column:2;min-width:0}
+}
+@media(max-width:899px){body{display:block;background:var(--cream)}}
