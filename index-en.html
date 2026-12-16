@@ -1,15 +1,582 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mostafa Auvi | Novelist & Fiction Writer</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body id="home">
-<div class="top"><div class="w"><a href="index.html">বাংলা</a> | <b>English</b></div></div>
-<header><div class="w"><div class="name">Mostafa<b>Auvi</b></div><div>Novelist & Fiction Writer</div><nav><a href="#home">Home</a><a href="#writing">All Writing</a><a href="#chandradwip">Chandradwip</a><a href="#books">Books & Publications</a><a href="#about">About the Author</a></nav>
-<button class="share" onclick="navigator.share?navigator.share({url:location.href}):navigator.clipboard.writeText(location.href).then(()=>this.textContent='Link copied')">Share</button></div></header>
-<div class="hero"><div class="w"><img src="images/hero.png" alt="Mostafa Auvi"><div class="copy"><h1>New Releases</h1><p>Latest updates and stories</p><a class="btn" href="#writing">Read more</a></div></div></div>
-<section id="books"><div class="w"><div class="head"><h2>Published Books</h2><a href="#">All publications →</a></div><div class="grid"><article class="card book"><img src="images/book1.jpg" alt="The Rebirth of the Falcon"><div><h3>The Rebirth of the Falcon</h3><small>Short stories, 2017</small><p><a href="#">Read →</a></p></div></article><article class="card book"><img src="images/book2.jpg" alt="CS Khatian and the Chronicle of a Case"><div><h3>CS Khatian and the Chronicle of a Case</h3><small>Law and land narrative, 2019</small><p><a href="#">Read →</a></p></div></article><article class="card book"><img src="images/book3.jpg" alt="The Cat’s Quarantine"><div><h3>The Cat’s Quarantine</h3><small>Short stories, 2022</small><p><a href="#">Read →</a></p></div></article></div></div></section>
-<section id="chandradwip" class="novel"><div class="w"><div><small>Upcoming publication</small><h2>Chandradwip</h2><p><i>A historical novel</i></p><p>1880. A group of uprooted people from Kalaskathi reaches a land of water and forest at the tail of the Sundarbans. Felling trees, clearing jungle and tilling the soil, they slowly build a village.</p><p>Chandradwip is the story of the people of this settlement: of land accounts and struggles for power, of familiar bonds, self-interest and feuds.</p><details><summary>Read the full introduction</summary><p>The settlers must come to terms with the landlord Mofiz Uddin Chowdhury, known as Meyasab, over land and rights. In time, the very people who cleared the forest must pay rent for the land they made.</p><p>The forbidden love of Manikjan and Hachanaddi spills into other lives in the settlement. Folk belief, fear and imagination blend into an air of magical realism.</p><p>Then come the timber company and its foreman, Jabbar. The settlement that once sheltered the homeless is set on the path to its fall.</p></details></div>
-<img class="cover" src="images/chandradwip-en.jpg" alt="Chandradwip"></div></section>
-<section id="writing"><div class="w"><div class="head"><div><h2>Recent Publications</h2><p>Literature, criticism and new perspectives</p></div><a href="posts.html?lang=en">All posts →</a></div><div class="grid"><article class="card post"><img src="images/post1.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="posts/hemingway-love-war-and-the-world-beyond-words.html">Hemingway: Love, War and the World Beyond Words</a></h3><small>7 Dec 2026</small></div></article><article class="card post"><img src="images/post2.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="posts/innocent-erendira-heartless-grandmother.html">Innocent Eréndira and Her Heartless Grandmother</a></h3><small>5 Dec 2026</small></div></article><article class="card post"><img src="images/post3.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="#">The History of Bengal’s Soil, Land Deeds and Hunger</a></h3><small>2 Dec 2026</small></div></article><article class="card post"><img src="images/post4.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="posts/samsa-in-love-kafka-metamorphosis.html">Haruki Murakami’s ‘Samsa in Love’: A Story of Becoming Human</a></h3><small>28 Nov 2026</small></div></article><article class="card post"><img src="images/post5.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="posts/ai-in-world-literature-authorship-ownership-and-literatures-new-crisis.html">AI in World Literature: Authorship, Ownership and the New Crisis</a></h3><small>21 Nov 2026</small></div></article><article class="card post"><img src="images/post6.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="posts/abdullah-a-story-of-an-age-awakening.html">Abdullah: A Story of an Age Awakening to Itself</a></h3><small>18 Nov 2026</small></div></article><article class="card post"><img src="images/post7.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="#">Regional Dialects and the Power of Narrative in Fiction</a></h3><small>15 Nov 2026</small></div></article><article class="card post"><img src="images/post8.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="#">Rivers and Settlements: Depicting Marginal Lives in Novels</a></h3><small>10 Nov 2026</small></div></article><article class="card post"><img src="images/post9.jpg" alt=""><div><small>Essays & Literary Criticism</small><h3><a href="#">The Reader’s Eye and the Writer’s Responsibility</a></h3><small>5 Nov 2026</small></div></article></div></div></section>
-<footer id="about"><div class="w"><nav><a href="#home">Home</a><a href="#writing">All Writing</a><a href="#chandradwip">Chandradwip</a><a href="#books">Books & Publications</a><a href="#about">About the Author</a><a href="#">Contact</a></nav><small>© 2026 Mostafa Auvi. All rights reserved.</small></div></footer>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mostafa Auvi — Fiction Writer &amp; Essayist</title>
+  <meta name="description" content="Mostafa Auvi — Fiction Writer, Essayist, and Banker. Author of short story collections and the upcoming historical novel Chandradwip (1880–1947)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f2ede4;
+      --text: #1f1d1a;
+      --muted: #5c564e;
+      --accent: #7a3e26;
+      --accent-hover: #5e2e1b;
+      --border: #e2dad0;
+      --max-w: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Newsreader', serif;
+      line-height: 1.28;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+    .nav-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Newsreader', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-size: 0.92rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+    .lang-switch {
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .lang-switch:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Layout & Sections */
+    main { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-title {
+      font-size: 2.05rem;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 68px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .hero p {
+      color: var(--text);
+      margin-bottom: 28px;
+      max-width: 60ch;
+    }
+    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 5px;
+      font-weight: 500;
+      font-size: 0.94rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+    }
+    .hero-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #dfd6c9;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      border: 2px solid var(--border);
+    }
+    .hero-quote {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Books Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-meta {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+    .orig-title {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Featured Novel */
+    .novel-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px;
+    }
+    .novel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 18px;
+    }
+    .novel-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .novel-links {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Categories Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    /* Recent Writings */
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+    .recent-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 24px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Subscribe */
+    .subscribe-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .subscribe-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subscribe-form input {
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 0.94rem;
+      min-width: 250px;
+      font-family: inherit;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      padding: 40px 20px;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-tagline {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .hero, .novel-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="nav-container">
+      <a href="index-en.html" class="brand">Mostafa Auvi</a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#books">Published Books</a></li>
+          <li><a href="#chandradwip">Chandradwip</a></li>
+          <li><a href="#writings">Selected Writings</a></li>
+          <li><a href="#recent">Recent</a></li>
+          <li><a href="#subscribe">Subscribe</a></li>
+          <li><a href="index.html" class="lang-switch" lang="bn">বাংলা</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div>
+        <span class="eyebrow">Fiction Writer &amp; Essayist</span>
+        <h1>Mostafa Auvi</h1>
+        <p class="hero-sub">Short Story Writer, Novelist &amp; Banker</p>
+        <p>
+          Writing stories, novels, and essays in Bengali since 2016. His work spans literary fiction,
+          criticism, land records and legal history, alongside essays on banking and economics.
+        </p>
+        <div class="btn-group">
+          <a href="#chandradwip" class="btn btn-primary">Upcoming Novel: Chandradwip</a>
+          <a href="#writings" class="btn btn-outline">Explore Selected Writings</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Author Profile Card">
+        <!-- Replace with your portrait image path -->
+        <div class="hero-avatar" role="img" aria-label="Portrait of Mostafa Auvi">MA</div>
+        <p class="hero-quote">“Writing makes one a little more human”</p>
+      </aside>
+    </section>
+
+    <!-- Published Books -->
+    <section id="books">
+      <span class="eyebrow">Bibliography</span>
+      <h2 class="section-title">Published Books</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <div class="card-meta">Short Stories · 2022</div>
+            <h3>The Cat’s Quarantine</h3>
+            <span class="orig-title">Beraler Quarantine</span>
+            <p>
+              An intimate collection of pandemic-era short stories exploring confinement, quiet
+              domestic rhythms, and the fragile resilience of human relationships.
+            </p>
+          </div>
+          <a href="#writings" class="card-link">Learn More →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Law &amp; Land History · 2019</div>
+            <h3>The CS Khatian: Chronicle of a Land Dispute</h3>
+            <span class="orig-title">CS Khatian O Ekti Mamlar Itibritta</span>
+            <p>
+              A deeply researched narrative examining colonial land survey records (CS Khatian),
+              property disputes, and the human toll of protracted litigation in rural Bengal.
+            </p>
+          </div>
+          <a href="#writings" class="card-link">Learn More →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Short Stories · 2017</div>
+            <h3>Rebirth of the Falcon</h3>
+            <span class="orig-title">Bajpakhir Punarjanma</span>
+            <p>
+              A debut collection of short stories weaving psychological depth, memory, and quiet
+              existential turning points across contemporary Bengali life.
+            </p>
+          </div>
+          <a href="#writings" class="card-link">Learn More →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Upcoming Novel: Chandradwip -->
+    <section id="chandradwip">
+      <div class="novel-box">
+        <span class="eyebrow">Upcoming Historical Novel · 1880–1947</span>
+        <h2 class="section-title">Chandradwip — Chronicle of the Bighai Settlement</h2>
+        <p>
+          Set in the riverine settlement of Bighai within southern Bengal’s Barisal and Chandradwip
+          tidal belt, this historical novel spans sixty-seven years (1880–1947) of shifting rivers,
+          emerging chars, zamindari realities, and human endurance.
+        </p>
+
+        <div class="novel-grid">
+          <div>
+            <h3>Origin &amp; Setting</h3>
+            <p>
+              Inspired by the vanished Badamtala canal of the author’s native village—whose course
+              now survives only as faint lines on colonial CS and RS cadastral survey maps.
+            </p>
+          </div>
+          <div>
+            <h3>Characters &amp; Narrative</h3>
+            <p>
+              Follows thirteen boats and families migrating in search of new land, led by boatman
+              Keramat, alongside central protagonist Manikjan, capturing local folklore and survival.
+            </p>
+          </div>
+        </div>
+
+        <div class="novel-links">
+          <a href="#writings" class="card-link">Writing Experience &amp; Research →</a>
+          <a href="#writings" class="card-link">Key Characters →</a>
+          <a href="#writings" class="card-link">Badamtala Canal &amp; Survey Maps →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Writings Categories -->
+    <section id="writings">
+      <span class="eyebrow">Categories</span>
+      <h2 class="section-title">Selected Writings</h2>
+      <div class="grid-4">
+        <article class="card">
+          <div>
+            <div class="card-meta">Stories &amp; Novels</div>
+            <h3>Fiction</h3>
+            <p>Published short stories, serialized narratives, and excerpts from novels.</p>
+          </div>
+          <a href="#recent" class="card-link">Read ↗</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Literary Analysis</div>
+            <h3>Essays &amp; Criticism</h3>
+            <p>Critical reflections on world and Bengali literature, writers, and books.</p>
+          </div>
+          <a href="#recent" class="card-link">Read ↗</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Land &amp; Courts</div>
+            <h3>Law &amp; Society</h3>
+            <p>Essays on cadastral records, civil litigation, and judicial history.</p>
+          </div>
+          <a href="#recent" class="card-link">Read ↗</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Finance &amp; Economy</div>
+            <h3>Banking &amp; Economics</h3>
+            <p>Articles on banking systems, SME finance, and contemporary economic issues.</p>
+          </div>
+          <a href="#recent" class="card-link">Read ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recent Articles with Safe Fallback -->
+    <section id="recent">
+      <div class="recent-header">
+        <div>
+          <span class="eyebrow">Latest</span>
+          <h2 class="section-title" style="margin-bottom:0;">Recent Articles</h2>
+        </div>
+        <a href="#writings" class="card-link">Browse All Categories →</a>
+      </div>
+
+      <div id="recent-articles-container" class="recent-empty">
+        Recent essays and stories will appear here. Explore the categories above to browse published sections.
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section id="subscribe">
+      <div class="subscribe-box">
+        <div>
+          <h2 class="serif" style="font-size:1.6rem; margin-bottom:6px;">Stay Updated</h2>
+          <p style="color:var(--muted); font-size:0.95rem;">
+            Receive email updates when new books, stories, or essays are published. Your address is never shared.
+          </p>
+        </div>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Thank you! Your subscription request has been received.');">
+          <label for="sub-email-en" class="skip-link">Email address</label>
+          <input id="sub-email-en" type="email" placeholder="Enter your email" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand">Mostafa Auvi</div>
+        <p class="footer-tagline">Writing makes one a little more human</p>
+        <p style="margin-top:10px; font-size:0.92rem;">
+          Contact: <a href="mailto:mostafaauvi@gmail.com" style="color:var(--accent);">mostafaauvi@gmail.com</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <span>·</span>
+        <a href="#books">Books</a>
+        <span>·</span>
+        <a href="#chandradwip">Chandradwip</a>
+        <span>·</span>
+        <a href="index.html" lang="bn">বাংলা সংস্করণ</a>
+        <span>·</span>
+        <span>© 2026 Mostafa Auvi</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
