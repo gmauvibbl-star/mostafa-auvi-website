@@ -1,103 +1,122 @@
-/* Homepage reference layout — Bengali and English */
-.auvi-home .page-shell{max-width:calc(100vw - 160px)!important}
-@media(max-width:1024px){.auvi-home .page-shell{max-width:100%!important}}
-.auvi-home .hero.hero-banner{padding:0!important;margin:0!important;overflow:hidden!important;background:#173d2d!important}
-.auvi-home .hero.hero-banner .hero-banner-frame{height:clamp(230px,24vw,360px)!important;min-height:230px!important;aspect-ratio:auto!important;overflow:hidden!important}
-.auvi-home .hero.hero-banner .hero-banner-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 34%!important;filter:none!important;transform:none!important}
-.auvi-home .hero.hero-banner .hero-banner-img{display:none!important}
-.auvi-home .hero.hero-banner .hero-banner-frame:after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(5,27,19,.68),rgba(5,27,19,.20) 55%,rgba(5,27,19,.04))!important;pointer-events:none!important}
-.auvi-home .hero.hero-banner .hero-banner-overlay{position:absolute!important;inset:0!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;padding:clamp(22px,5vw,64px)!important;background:transparent!important}
-.auvi-home .hero-banner-overlay .hero-copy{max-width:58%!important;margin:0!important;text-align:left!important;color:#fff!important}
-.auvi-home .hero.hero-banner h1{margin:0!important;color:#fff!important;font-size:clamp(2rem,4.4vw,4rem)!important;line-height:1.12!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important}
-.auvi-home .hero.hero-banner .hero-subtitle{margin:8px 0 0!important;color:#f1d99b!important;font-size:clamp(1rem,1.7vw,1.35rem)!important;letter-spacing:.06em!important}
-.auvi-home .hero.hero-banner .hero-cta{margin-top:18px!important}
-.auvi-home .hero.hero-banner .btn{min-height:38px!important;padding:7px 15px!important}
-.auvi-home .about>.wrap{display:block!important;max-width:900px!important}
-.auvi-home .about .portrait-arch{display:none!important}
-.auvi-home .about-copy{max-width:900px!important;margin-inline:auto!important}
-.auvi-home .feature{border-top:1px solid rgba(184,146,72,.55)!important;border-bottom:1px solid rgba(184,146,72,.55)!important}
-.auvi-home .feature>.wrap{max-width:1100px!important}
-.auvi-home .bookshelf{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
-.auvi-home .shelf-item{grid-template-columns:minmax(84px,.72fr) minmax(0,1fr)!important;gap:12px!important}
-.auvi-home .worlds-list{grid-template-columns:repeat(5,minmax(0,1fr))!important}
-.auvi-home .lw-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.auvi-home .lw-card{grid-template-columns:1fr!important;gap:8px!important}
-.auvi-home .lw-card>img,.auvi-home .lw-fallback{grid-row:auto!important;height:150px!important}
-.auvi-home .newsletter-card{border:1px solid var(--home-line)!important}
-@media(max-width:760px){
- .auvi-home .page-shell{max-width:100%!important}
- .auvi-home .hero.hero-banner .hero-banner-frame{height:auto!important;aspect-ratio:16/7!important;min-height:190px!important}
- .auvi-home .hero.hero-banner .hero-banner-photo{object-position:65% center!important}
- .auvi-home .hero.hero-banner .hero-banner-overlay{padding:18px!important}
- .auvi-home .hero-banner-overlay .hero-copy{max-width:68%!important}
- .auvi-home .hero.hero-banner h1{font-size:clamp(1.5rem,6vw,2.3rem)!important}
- .auvi-home .hero.hero-banner .hero-subtitle{font-size:.95rem!important}
- .auvi-home .hero.hero-banner .hero-cta{gap:7px!important;flex-wrap:wrap!important}
- .auvi-home .hero.hero-banner .btn{font-size:11px!important;padding:6px 9px!important}
- .auvi-home .bookshelf{grid-template-columns:1fr!important;max-width:620px!important}
- .auvi-home .shelf-item{grid-template-columns:104px minmax(0,1fr)!important}
- .auvi-home .worlds-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .auvi-home .lw-grid{grid-template-columns:1fr!important}
- .auvi-home .lw-card{grid-template-columns:110px minmax(0,1fr)!important}
- .auvi-home .lw-card>img,.auvi-home .lw-fallback{grid-row:1/5!important;height:100px!important}
+/* Full homepage layout based on the supplied reference image.
+   Scoped to the two homepage documents; interior pages are untouched. */
+.auvi-home{
+  background:#e9e2d2!important;
+  color:#25352c;
 }
-
-
-/* Featured upcoming novel */
+.auvi-home .page-shell{
+  width:min(calc(100% - 48px),1200px)!important;
+  max-width:1200px!important;
+  background:#fbf7eb!important;
+  box-shadow:0 8px 34px rgba(40,48,35,.13)!important;
+}
+.auvi-home .topbar{background:#123f32!important;color:#f7f0df!important}
+.auvi-home .topbar .wrap{min-height:28px}
+.auvi-home .topbar a,.auvi-home .topbar .lbl,.auvi-home .topbar-date{color:#f7f0df!important}
+.auvi-home .masthead{background:#fbf7eb!important;border-bottom:1px solid #e7ddc9!important}
+.auvi-home .masthead .wrap{min-height:64px}
+.auvi-home .brand-name{color:#173e32!important}
+.auvi-home .brand-tag{color:#806b4d!important}
+.auvi-home .nav-inline a,.auvi-home .nav-drop summary{color:#33483b!important}
+.auvi-home .nav-inline a.cur{color:#8c6336!important;border-color:#b58a52!important}
+.auvi-home .hero.hero-banner{margin:0!important;padding:0!important;background:#163e31!important}
+.auvi-home .hero-banner-frame{
+  height:clamp(235px,22vw,330px)!important;min-height:235px!important;
+  background:#163e31!important;overflow:hidden!important;
+}
+.auvi-home .hero-banner-photo{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 34%!important;filter:none!important;
+}
+.auvi-home .hero-banner-frame:after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(90deg,rgba(4,28,19,.76),rgba(4,28,19,.34) 48%,rgba(4,28,19,.02) 76%)!important;
+}
+.auvi-home .hero-banner-overlay{
+  position:absolute!important;inset:0!important;z-index:2!important;display:flex!important;
+  align-items:center!important;justify-content:flex-start!important;padding:clamp(24px,5vw,64px)!important;
+}
+.auvi-home .hero-banner-overlay .hero-copy{max-width:58%!important;text-align:left!important;color:#fff!important}
+.auvi-home .hero.hero-banner h1{
+  margin:0!important;color:#fff!important;font-size:clamp(2rem,4.2vw,3.6rem)!important;
+  line-height:1.08!important;letter-spacing:.01em!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important;
+}
+.auvi-home .hero.hero-banner .hero-subtitle{
+  color:#f4e4bd!important;margin:9px 0 0!important;font-size:clamp(1rem,1.6vw,1.25rem)!important;
+  letter-spacing:.025em!important;text-shadow:0 2px 8px rgba(0,0,0,.6)!important;
+}
+.auvi-home .hero-cta{margin-top:16px!important}
+.auvi-home .hero-cta .btn,.auvi-home .hero .btn{
+  background:#f4e8cc!important;color:#244335!important;border:1px solid #e2d0a8!important;
+  border-radius:3px!important;padding:8px 15px!important;min-height:0!important;
+}
+.auvi-home .books{background:#fbf7eb!important;padding:22px 0 26px!important}
+.auvi-home .books .section-head{margin-bottom:15px!important}
+.auvi-home .books .section-head h2{font-size:clamp(1.2rem,2vw,1.55rem)!important;color:#214435!important}
+.auvi-home .books .kicker,.auvi-home .recent .kicker{color:#90734b!important}
+.auvi-home .bookshelf{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.auvi-home .shelf-item{
+  display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;gap:12px!important;
+  align-items:center!important;padding:12px!important;background:#fffaf0!important;
+  border:1px solid #e5d9c2!important;border-radius:7px!important;box-shadow:0 2px 7px rgba(66,54,34,.05)!important;
+}
+.auvi-home .shelf-cover img{width:70px!important;height:94px!important;object-fit:cover!important}
+.auvi-home .shelf-meta h3{font-size:14px!important;color:#2c3e32!important}
+.auvi-home .shelf-meta p,.auvi-home .shelf-meta .year{font-size:11px!important}
 .auvi-home .featured-book{
-  background:#f5efe3;
-  padding:80px 0;
+  position:relative;background:#f8f1df!important;padding:34px 0!important;
+  border:1px solid #e7d7b8!important;outline:1px solid rgba(177,143,94,.3);outline-offset:-8px;
 }
+.auvi-home .featured-book:before,.auvi-home .featured-book:after{
+  position:absolute;color:#b99a76;font-size:34px;line-height:1;opacity:.8;pointer-events:none;
+}
+.auvi-home .featured-book:before{content:"❀";top:13px;left:18px}
+.auvi-home .featured-book:after{content:"❀";right:18px;bottom:13px}
 .auvi-home .featured-grid{
-  display:grid;
-  grid-template-columns:minmax(0,1.4fr) minmax(260px,420px);
-  gap:50px;
-  align-items:center;
+  grid-template-columns:minmax(0,1.5fr) minmax(210px,330px)!important;
+  gap:32px!important;max-width:1060px!important;margin:auto!important;align-items:center!important;
 }
-.auvi-home .featured-kicker{
-  color:#7b6137;
-  font-size:14px;
-  letter-spacing:.1em;
+.auvi-home .featured-kicker{color:#92754e!important;font-size:11px!important;letter-spacing:.13em!important}
+.auvi-home .featured-book h2{color:#214435!important;font-size:clamp(2rem,4vw,3rem)!important;margin:6px 0!important}
+.auvi-home .featured-subtitle{font-size:16px!important;color:#806849!important;margin:0 0 15px!important}
+.auvi-home .featured-content>p:not(.featured-subtitle){font-size:12px!important;line-height:1.75!important;color:#45463d!important;margin-bottom:10px!important}
+.auvi-home .featured-cover{width:min(100%,300px)!important;justify-self:center!important;padding:8px!important;background:#fffaf0!important;border:1px solid #dfcfad!important;box-shadow:0 7px 18px rgba(63,51,33,.15)!important}
+.auvi-home .featured-cover img{width:100%!important;aspect-ratio:3/4!important;object-fit:cover!important;filter:none!important}
+.auvi-home .btn-read{background:#1c4a39!important;border-radius:3px!important;padding:9px 18px!important;font-size:12px!important}
+.auvi-home .recent.latest-writings{background:#fbf7eb!important;padding:26px 0 30px!important}
+.auvi-home .recent-head{margin-bottom:15px!important}
+.auvi-home .recent-head h2{font-size:clamp(1.2rem,2vw,1.55rem)!important;color:#214435!important}
+.auvi-home .lw-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.auvi-home .lw-card{
+  display:grid!important;grid-template-columns:1fr!important;gap:7px!important;
+  background:#fffaf0!important;border:1px solid #e6dac4!important;border-radius:7px!important;
+  overflow:hidden!important;padding:0 0 12px!important;box-shadow:0 2px 8px rgba(66,54,34,.05)!important;
 }
-.auvi-home .featured-book h2{
-  font-size:56px;
-  line-height:1.15;
-  margin:10px 0;
-  color:#16342f;
-}
-.auvi-home .featured-subtitle{
-  font-size:22px;
-  color:#7c6443;
-  margin:0 0 30px;
-}
-.auvi-home .featured-book .featured-content>p:not(.featured-subtitle){
-  line-height:1.9;
-  color:#353535;
-  margin:0 0 18px;
-}
-.auvi-home .featured-cover{
-  max-width:420px;
-  justify-self:end;
-}
-.auvi-home .featured-cover img{
-  width:100%;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  display:block;
-  filter:drop-shadow(0 10px 25px rgba(0,0,0,.25));
-}
-.auvi-home .btn-read{
-  display:inline-block;
-  margin-top:20px;
-  background:#1A4F46;
-  color:#fff;
-  text-decoration:none;
-  padding:14px 28px;
-  border-radius:6px;
-}
-.auvi-home .btn-read:hover{background:#123d36}
-@media(max-width:900px){
-  .auvi-home .featured-grid{grid-template-columns:1fr;gap:30px}
-  .auvi-home .featured-book h2{font-size:40px}
-  .auvi-home .featured-cover{width:min(100%,360px);justify-self:center}
+.auvi-home .lw-card>img,.auvi-home .lw-fallback{width:100%!important;height:120px!important;object-fit:cover!important;grid-row:auto!important}
+.auvi-home .lw-card>*:not(img):not(.lw-fallback){margin-left:12px!important;margin-right:12px!important}
+.auvi-home .lw-card h3{font-size:13px!important;line-height:1.45!important;color:#293e32!important}
+.auvi-home .lw-card p{font-size:11px!important;line-height:1.55!important}
+.auvi-home .quote-band,.auvi-home .about,.auvi-home .feature,.auvi-home .worlds,.auvi-home .newsletter{display:none!important}
+.auvi-home .footer{background:#123f32!important;color:#f4eddd!important;padding:22px 0 12px!important}
+.auvi-home .footer a,.auvi-home .footer h4,.auvi-home .footer .brand-name,.auvi-home .footer .brand-tag{color:#f4eddd!important}
+.auvi-home .footer-motto,.auvi-home .footer-bottom{color:#d7cfbb!important}
+@media(max-width:760px){
+  .auvi-home .page-shell{width:100%!important;max-width:100%!important}
+  .auvi-home .masthead .wrap{min-height:58px}
+  .auvi-home .hero-banner-frame{height:230px!important;min-height:230px!important}
+  .auvi-home .hero-banner-photo{object-position:65% center!important}
+  .auvi-home .hero-banner-overlay{padding:18px!important}
+  .auvi-home .hero-banner-overlay .hero-copy{max-width:70%!important}
+  .auvi-home .hero.hero-banner h1{font-size:clamp(1.5rem,7vw,2.2rem)!important}
+  .auvi-home .hero.hero-banner .hero-subtitle{font-size:.9rem!important}
+  .auvi-home .bookshelf{grid-template-columns:1fr!important;gap:9px!important}
+  .auvi-home .shelf-item{grid-template-columns:64px minmax(0,1fr)!important;padding:9px!important}
+  .auvi-home .shelf-cover img{width:60px!important;height:82px!important}
+  .auvi-home .featured-book{padding:30px 0!important}
+  .auvi-home .featured-grid{grid-template-columns:1fr!important;gap:20px!important;padding:0 12px!important}
+  .auvi-home .featured-cover{width:min(78%,260px)!important;justify-self:center!important}
+  .auvi-home .lw-grid{grid-template-columns:1fr!important}
+  .auvi-home .lw-card{grid-template-columns:108px minmax(0,1fr)!important;min-height:108px!important;padding:0 0 8px!important}
+  .auvi-home .lw-card>img,.auvi-home .lw-fallback{grid-row:1/5!important;width:108px!important;height:100%!important;min-height:108px!important}
+  .auvi-home .lw-card>*:not(img):not(.lw-fallback){margin-left:0!important;margin-right:10px!important}
 }
