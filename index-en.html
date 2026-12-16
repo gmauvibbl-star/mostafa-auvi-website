@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mostafa Auvi — Fiction Writer &amp; Essayist</title>
-  <meta name="description" content="Mostafa Auvi — Fiction Writer, Essayist, and Banker. Author of short story collections and the upcoming historical novel Chandradwip (1880–1947)." />
+  <title>Mostafa Auvi — Fiction Writer</title>
+  <meta name="description" content="Mostafa Auvi — Fiction Writer. Published books, upcoming historical novel Chandradwip (1880–1947), and recent essays and stories." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f5;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --surface-alt: #f2ede4;
-      --text: #1f1d1a;
-      --muted: #5c564e;
-      --accent: #7a3e26;
-      --accent-hover: #5e2e1b;
-      --border: #e2dad0;
-      --max-w: 1080px;
+      --surface-warm: #efe9dc;
+      --forest: #1f4e34;
+      --forest-dark: #153624;
+      --accent: #7b3f22;
+      --accent-hover: #5e2e17;
+      --text: #1f1e1b;
+      --muted: #5b574f;
+      --border: #dfd7c8;
+      --max-w: 1120px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,554 +29,561 @@
       font-family: 'Inter', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
       font-size: 16px;
     }
 
     h1, h2, h3, .serif {
       font-family: 'Newsreader', serif;
-      line-height: 1.28;
+      line-height: 1.25;
     }
 
     a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      background: var(--accent);
-      color: #fff;
-      padding: 8px 14px;
-      z-index: 100;
+    /* Top utility & Header */
+    .top-bar {
+      background: var(--forest);
+      color: #eef5f0;
+      font-size: 0.82rem;
+      padding: 6px 20px;
     }
-    .skip-link:focus { left: 16px; top: 16px; }
+    .top-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      transition: background 0.2s;
+    }
+    .lang-pill:hover { background: rgba(255, 255, 255, 0.26); }
 
-    /* Header */
     header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(250, 248, 245, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      z-index: 50;
+      z-index: 40;
     }
-    .nav-container {
+    .nav-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
-    .brand {
+    .brand-block .brand-name {
       font-family: 'Newsreader', serif;
+      font-size: 1.65rem;
       font-weight: 700;
-      font-size: 1.35rem;
-      color: var(--text);
+      color: var(--forest);
+      display: block;
+    }
+    .brand-block .brand-role {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
     nav ul {
-      display: flex;
       list-style: none;
-      gap: 22px;
+      display: flex;
+      gap: 20px;
       align-items: center;
       flex-wrap: wrap;
     }
     nav a {
       font-size: 0.92rem;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--accent); }
-    .lang-switch {
-      font-size: 0.86rem;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--surface);
-      color: var(--text);
-    }
-    .lang-switch:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Layout & Sections */
-    main { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-
-    .eyebrow {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: block;
-    }
-    .section-title {
-      font-size: 2.05rem;
-      margin-bottom: 24px;
-      font-weight: 700;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 68px;
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-    .hero-sub {
-      font-size: 1.12rem;
-      color: var(--muted);
-      margin-bottom: 20px;
       font-weight: 500;
-    }
-    .hero p {
       color: var(--text);
-      margin-bottom: 28px;
-      max-width: 60ch;
-    }
-    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 5px;
-      font-weight: 500;
-      font-size: 0.94rem;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
       transition: all 0.2s;
-      cursor: pointer;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: 1px solid var(--accent);
+    nav a:hover {
+      color: var(--forest);
+      border-bottom-color: var(--forest);
     }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    .hero-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-      text-align: center;
-    }
-    .hero-avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #dfd6c9;
-      margin: 0 auto 16px;
+    .share-group {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-family: 'Newsreader', serif;
-      font-size: 2rem;
-      color: var(--accent);
-      border: 2px solid var(--border);
-    }
-    .hero-quote {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
+      gap: 8px;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 1.05rem;
     }
+    .share-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .share-btn:hover { border-color: var(--forest); color: var(--forest); }
 
-    /* Books Grid */
-    .grid-3 {
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      min-height: 360px;
+      background: linear-gradient(90deg, rgba(16, 36, 24, 0.88) 0%, rgba(16, 36, 24, 0.58) 55%, rgba(16, 36, 24, 0.25) 100%),
+                  url('assets/hero-en.jpg') center/cover no-repeat var(--forest-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    .hero-content { max-width: 560px; }
+    .hero-content h1 {
+      font-size: 2.65rem;
+      margin-bottom: 10px;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .hero-content p {
+      font-size: 1.05rem;
+      color: #e8efe9;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-forest {
+      background: var(--forest);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-forest:hover { background: #296644; }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    /* Main Sections */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-size: 1.85rem;
+      color: var(--forest);
+    }
+    .sec-head .sec-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .sec-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .sec-link:hover { text-decoration: underline; }
+
+    /* Bookshelf 3-Col */
+    .books-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
-    .card {
+    .book-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 24px;
+      border-radius: 6px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .card-meta {
-      font-size: 0.84rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 4px;
-    }
-    .orig-title {
-      font-size: 0.86rem;
-      font-style: italic;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: block;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 16px;
-    }
-    .card-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .card-link:hover { text-decoration: underline; }
-
-    /* Featured Novel */
-    .novel-box {
-      background: var(--surface-alt);
+    .book-cover {
+      height: 180px;
+      background: var(--surface-warm);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      overflow: hidden;
+    }
+    .book-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .book-card h3 { font-size: 1.28rem; margin-bottom: 2px; }
+    .orig-sub { font-size: 0.84rem; font-style: italic; color: var(--muted); margin-bottom: 8px; display: block; }
+    .book-meta { font-size: 0.84rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .book-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* Chandradwip Featured Band */
+    .chandradwip-panel {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 36px;
     }
-    .novel-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-top: 18px;
+    .chandradwip-top {
+      text-align: center;
+      margin-bottom: 28px;
     }
-    .novel-box h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
+    .chandradwip-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       color: var(--accent);
+      margin-bottom: 6px;
     }
-    .novel-links {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+    .chandradwip-top h2 { font-size: 2.15rem; color: var(--text); }
+    .chandradwip-top p { color: var(--muted); font-size: 0.98rem; margin-top: 4px; }
 
-    /* Categories Grid */
-    .grid-4 {
+    .chandradwip-body {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 32px;
+      align-items: start;
     }
-
-    /* Recent Writings */
-    .recent-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 20px;
+    .chandradwip-copy p {
+      margin-bottom: 14px;
+      color: var(--text);
+      font-size: 0.96rem;
     }
-    .recent-empty {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      padding: 24px;
-      border-radius: 8px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Subscribe */
-    .subscribe-box {
+    .chandradwip-aside {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 32px;
+      border-radius: 6px;
+      padding: 18px;
+      text-align: center;
+    }
+    .chandradwip-poster {
+      height: 250px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
+      justify-content: center;
+      color: var(--forest);
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      overflow: hidden;
     }
-    .subscribe-form {
+    .chandradwip-poster img { width: 100%; height: 100%; object-fit: cover; }
+    .sub-links {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.9rem;
     }
-    .subscribe-form input {
-      padding: 11px 14px;
+    .sub-links a {
+      padding: 7px 10px;
+      background: var(--bg);
+      border-radius: 4px;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .sub-links a:hover { background: var(--surface-warm); }
+
+    /* Recent Publications 3-Col Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .post-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      font-size: 0.94rem;
-      min-width: 250px;
-      font-family: inherit;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
+    .post-thumb {
+      height: 165px;
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .post-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .post-cat { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: block; }
+    .post-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .post-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .post-foot { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
 
     /* Footer */
     footer {
-      background: var(--surface-alt);
-      border-top: 1px solid var(--border);
-      padding: 40px 20px;
-      margin-top: 40px;
+      background: var(--forest-dark);
+      color: #e6efe9;
+      padding: 28px 20px;
+      margin-top: 24px;
     }
-    .footer-inner {
+    .footer-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .footer-tagline {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .footer-links {
-      display: flex;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: var(--muted);
+      font-size: 0.88rem;
     }
-    .footer-links a:hover { color: var(--accent); }
+    .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-nav a:hover { text-decoration: underline; }
 
-    @media (max-width: 860px) {
-      .hero, .novel-grid { grid-template-columns: 1fr; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 520px) {
-      .grid-4 { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.3rem; }
+    @media (max-width: 900px) {
+      .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 2.1rem; }
     }
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>Mostafa Auvi · Literary &amp; Historical Archive</span>
+      <a href="index.html" class="lang-pill" lang="bn">বাংলা</a>
+    </div>
+  </div>
 
   <header>
-    <div class="nav-container">
-      <a href="index-en.html" class="brand">Mostafa Auvi</a>
+    <div class="nav-wrap">
+      <div class="brand-block">
+        <a href="index-en.html" class="brand-name">Mostafa Auvi</a>
+        <span class="brand-role">Fiction Writer</span>
+      </div>
+
       <nav aria-label="Main Navigation">
         <ul>
-          <li><a href="#books">Published Books</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#recent-writings">All Writing</a></li>
           <li><a href="#chandradwip">Chandradwip</a></li>
-          <li><a href="#writings">Selected Writings</a></li>
-          <li><a href="#recent">Recent</a></li>
-          <li><a href="#subscribe">Subscribe</a></li>
-          <li><a href="index.html" class="lang-switch" lang="bn">বাংলা</a></li>
+          <li><a href="#bookshelf">Books &amp; Publications</a></li>
+          <li><a href="#author-bio">Author Bio</a></li>
         </ul>
       </nav>
+
+      <div class="share-group">
+        <span>SHARE</span>
+        <button type="button" class="share-btn" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied'))">Copy Link</button>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero -->
-    <section class="hero" id="about">
-      <div>
-        <span class="eyebrow">Fiction Writer &amp; Essayist</span>
-        <h1>Mostafa Auvi</h1>
-        <p class="hero-sub">Short Story Writer, Novelist &amp; Banker</p>
-        <p>
-          Writing stories, novels, and essays in Bengali since 2016. His work spans literary fiction,
-          criticism, land records and legal history, alongside essays on banking and economics.
-        </p>
-        <div class="btn-group">
-          <a href="#chandradwip" class="btn btn-primary">Upcoming Novel: Chandradwip</a>
-          <a href="#writings" class="btn btn-outline">Explore Selected Writings</a>
+  <section class="hero-banner" id="home">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>NEW RELEASES</h1>
+        <p>Latest Updates, Stories &amp; Essays — Riverine history, settlements, and human memory in southern Bengal.</p>
+        <a href="#recent-writings" class="btn btn-forest">Read More →</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Published Bookshelf -->
+    <section id="bookshelf">
+      <div class="sec-head">
+        <div>
+          <h2>Published Books · Bookshelf</h2>
+          <p class="sec-sub">Short story collections and land-history works</p>
         </div>
+        <a href="#recent-writings" class="sec-link">All Publications →</a>
       </div>
 
-      <aside class="hero-card" aria-label="Author Profile Card">
-        <!-- Replace with your portrait image path -->
-        <div class="hero-avatar" role="img" aria-label="Portrait of Mostafa Auvi">MA</div>
-        <p class="hero-quote">“Writing makes one a little more human”</p>
-      </aside>
-    </section>
-
-    <!-- Published Books -->
-    <section id="books">
-      <span class="eyebrow">Bibliography</span>
-      <h2 class="section-title">Published Books</h2>
-      <div class="grid-3">
-        <article class="card">
+      <div class="books-grid">
+        <article class="book-card">
           <div>
-            <div class="card-meta">Short Stories · 2022</div>
-            <h3>The Cat’s Quarantine</h3>
-            <span class="orig-title">Beraler Quarantine</span>
-            <p>
-              An intimate collection of pandemic-era short stories exploring confinement, quiet
-              domestic rhythms, and the fragile resilience of human relationships.
-            </p>
-          </div>
-          <a href="#writings" class="card-link">Learn More →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">Law &amp; Land History · 2019</div>
-            <h3>The CS Khatian: Chronicle of a Land Dispute</h3>
-            <span class="orig-title">CS Khatian O Ekti Mamlar Itibritta</span>
-            <p>
-              A deeply researched narrative examining colonial land survey records (CS Khatian),
-              property disputes, and the human toll of protracted litigation in rural Bengal.
-            </p>
-          </div>
-          <a href="#writings" class="card-link">Learn More →</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">Short Stories · 2017</div>
+            <div class="book-cover">Rebirth of the Falcon (2017)</div>
+            <div class="book-meta">Short Stories · 2017</div>
             <h3>Rebirth of the Falcon</h3>
-            <span class="orig-title">Bajpakhir Punarjanma</span>
-            <p>
-              A debut collection of short stories weaving psychological depth, memory, and quiet
-              existential turning points across contemporary Bengali life.
-            </p>
+            <span class="orig-sub">Bajpakhir Punarjanma</span>
+            <p>A debut short story collection exploring psychological depth, memory, and quiet turning points.</p>
           </div>
-          <a href="#writings" class="card-link">Learn More →</a>
+          <a href="#recent-writings" class="sec-link">Read →</a>
+        </article>
+
+        <article class="book-card">
+          <div>
+            <div class="book-cover">The CS Khatian (2019)</div>
+            <div class="book-meta">Land &amp; Legal History · 2019</div>
+            <h3>The CS Khatian: Chronicle of a Land Dispute</h3>
+            <span class="orig-sub">CS Khatian O Ekti Mamlar Itibritta</span>
+            <p>A narrative study of colonial land survey records, property disputes, and protracted litigation.</p>
+          </div>
+          <a href="#recent-writings" class="sec-link">Details →</a>
+        </article>
+
+        <article class="book-card">
+          <div>
+            <div class="book-cover">The Cat’s Quarantine (2022)</div>
+            <div class="book-meta">Short Stories · 2022</div>
+            <h3>The Cat’s Quarantine</h3>
+            <span class="orig-sub">Beraler Quarantine</span>
+            <p>Pandemic-era stories capturing domestic life, quiet routines, and fragile human bonds.</p>
+          </div>
+          <a href="#recent-writings" class="sec-link">Read →</a>
         </article>
       </div>
     </section>
 
-    <!-- Upcoming Novel: Chandradwip -->
+    <!-- Chandradwip Upcoming Novel -->
     <section id="chandradwip">
-      <div class="novel-box">
-        <span class="eyebrow">Upcoming Historical Novel · 1880–1947</span>
-        <h2 class="section-title">Chandradwip — Chronicle of the Bighai Settlement</h2>
-        <p>
-          Set in the riverine settlement of Bighai within southern Bengal’s Barisal and Chandradwip
-          tidal belt, this historical novel spans sixty-seven years (1880–1947) of shifting rivers,
-          emerging chars, zamindari realities, and human endurance.
-        </p>
+      <div class="chandradwip-panel">
+        <div class="chandradwip-top">
+          <span class="chandradwip-badge">Upcoming Publication · 1880–1947</span>
+          <h2>CHANDRADWIP</h2>
+          <p>A Historical Novel · Bighai Settlement</p>
+        </div>
 
-        <div class="novel-grid">
-          <div>
-            <h3>Origin &amp; Setting</h3>
+        <div class="chandradwip-body">
+          <div class="chandradwip-copy">
             <p>
-              Inspired by the vanished Badamtala canal of the author’s native village—whose course
-              now survives only as faint lines on colonial CS and RS cadastral survey maps.
+              Set in the riverine settlement of Bighai within southern Bengal’s Barisal and Chandradwip
+              belt, Chandradwip spans sixty-seven years (1880–1947) of shifting rivers, emerging chars,
+              zamindari pressures, and everyday endurance.
             </p>
-          </div>
-          <div>
-            <h3>Characters &amp; Narrative</h3>
             <p>
-              Follows thirteen boats and families migrating in search of new land, led by boatman
-              Keramat, alongside central protagonist Manikjan, capturing local folklore and survival.
+              Rooted in the vanished Badamtala canal of the author’s village and lines preserved on CS
+              and RS survey maps, the novel follows thirteen boats and families, boatman Keramat,
+              and central character Manikjan across a changing landscape.
             </p>
+            <p>
+              Through local memory, river trade, and quiet resilience, the narrative chronicles how a
+              settlement is formed and how people hold onto their voice amid change.
+            </p>
+            <a href="#recent-writings" class="btn btn-accent">Read More →</a>
           </div>
-        </div>
 
-        <div class="novel-links">
-          <a href="#writings" class="card-link">Writing Experience &amp; Research →</a>
-          <a href="#writings" class="card-link">Key Characters →</a>
-          <a href="#writings" class="card-link">Badamtala Canal &amp; Survey Maps →</a>
+          <aside class="chandradwip-aside" aria-label="Chandradwip Cover and Chapters">
+            <div class="chandradwip-poster">CHANDRADWIP<br /><span style="font-size:0.88rem; font-weight:400; color:var(--muted);">A Historical Novel</span></div>
+            <div class="sub-links">
+              <a href="#recent-writings">Author’s Writing Experience</a>
+              <a href="#recent-writings">About the Characters</a>
+              <a href="#recent-writings">Birth of the Settlement</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Selected Writings Categories -->
-    <section id="writings">
-      <span class="eyebrow">Categories</span>
-      <h2 class="section-title">Selected Writings</h2>
-      <div class="grid-4">
-        <article class="card">
-          <div>
-            <div class="card-meta">Stories &amp; Novels</div>
-            <h3>Fiction</h3>
-            <p>Published short stories, serialized narratives, and excerpts from novels.</p>
-          </div>
-          <a href="#recent" class="card-link">Read ↗</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">Literary Analysis</div>
-            <h3>Essays &amp; Criticism</h3>
-            <p>Critical reflections on world and Bengali literature, writers, and books.</p>
-          </div>
-          <a href="#recent" class="card-link">Read ↗</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">Land &amp; Courts</div>
-            <h3>Law &amp; Society</h3>
-            <p>Essays on cadastral records, civil litigation, and judicial history.</p>
-          </div>
-          <a href="#recent" class="card-link">Read ↗</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <div class="card-meta">Finance &amp; Economy</div>
-            <h3>Banking &amp; Economics</h3>
-            <p>Articles on banking systems, SME finance, and contemporary economic issues.</p>
-          </div>
-          <a href="#recent" class="card-link">Read ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- Recent Articles with Safe Fallback -->
-    <section id="recent">
-      <div class="recent-header">
+    <!-- Recent Publications -->
+    <section id="recent-writings">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">Latest</span>
-          <h2 class="section-title" style="margin-bottom:0;">Recent Articles</h2>
+          <h2>Recent Publications</h2>
+          <p class="sec-sub">Literature, Criticism &amp; New Perspectives</p>
         </div>
-        <a href="#writings" class="card-link">Browse All Categories →</a>
+        <a href="#author-bio" class="sec-link">All Posts →</a>
       </div>
 
-      <div id="recent-articles-container" class="recent-empty">
-        Recent essays and stories will appear here. Explore the categories above to browse published sections.
+      <div class="posts-grid">
+        <article class="post-card">
+          <div class="post-thumb">Essays &amp; Criticism</div>
+          <div class="post-body">
+            <div>
+              <span class="post-cat">Essays &amp; Literary Criticism</span>
+              <h3>Memory, Land, and Narrative Craft</h3>
+              <p>Exploring how local history and cadastral records shape contemporary fiction.</p>
+            </div>
+            <div class="post-foot">Mostafa Auvi · Selected Essay</div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb">Law &amp; Land Records</div>
+          <div class="post-body">
+            <div>
+              <span class="post-cat">Law &amp; Society</span>
+              <h3>Khatians, Survey Maps, and Rural Disputes</h3>
+              <p>Perspectives on land records, ownership claims, and judicial history in Bengal.</p>
+            </div>
+            <div class="post-foot">Mostafa Auvi · Law &amp; Society</div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb">Fiction</div>
+          <div class="post-body">
+            <div>
+              <span class="post-cat">Fiction</span>
+              <h3>River Chars and Shifting Lives</h3>
+              <p>Stories of riverine settlements, everyday labor, and enduring human ties.</p>
+            </div>
+            <div class="post-foot">Mostafa Auvi · Fiction</div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Subscribe -->
-    <section id="subscribe">
-      <div class="subscribe-box">
+    <!-- Author Bio -->
+    <section id="author-bio">
+      <div class="sec-head">
         <div>
-          <h2 class="serif" style="font-size:1.6rem; margin-bottom:6px;">Stay Updated</h2>
-          <p style="color:var(--muted); font-size:0.95rem;">
-            Receive email updates when new books, stories, or essays are published. Your address is never shared.
-          </p>
+          <h2>Author Bio</h2>
+          <p class="sec-sub">Mostafa Auvi · Fiction Writer &amp; Banker</p>
         </div>
-        <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Thank you! Your subscription request has been received.');">
-          <label for="sub-email-en" class="skip-link">Email address</label>
-          <input id="sub-email-en" type="email" placeholder="Enter your email" required />
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
       </div>
+      <p style="max-width: 72ch; color: var(--muted);">
+        Writing stories, novels, and essays in Bengali since 2016 across fiction, literary criticism,
+        land records and law, and banking and economics. Contact:
+        <a href="mailto:mostafaauvi@gmail.com" style="color: var(--accent); font-weight: 600;">mostafaauvi@gmail.com</a>
+      </p>
     </section>
   </main>
 
   <footer>
-    <div class="footer-inner">
+    <div class="footer-wrap">
       <div>
-        <div class="brand">Mostafa Auvi</div>
-        <p class="footer-tagline">Writing makes one a little more human</p>
-        <p style="margin-top:10px; font-size:0.92rem;">
-          Contact: <a href="mailto:mostafaauvi@gmail.com" style="color:var(--accent);">mostafaauvi@gmail.com</a>
-        </p>
+        <strong>Mostafa Auvi</strong> · Writing makes one a little more human
       </div>
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <span>·</span>
-        <a href="#books">Books</a>
-        <span>·</span>
+      <div class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#recent-writings">All Writing</a>
         <a href="#chandradwip">Chandradwip</a>
-        <span>·</span>
-        <a href="index.html" lang="bn">বাংলা সংস্করণ</a>
-        <span>·</span>
-        <span>© 2026 Mostafa Auvi</span>
+        <a href="#bookshelf">Books &amp; Publications</a>
+        <a href="mailto:mostafaauvi@gmail.com">mostafaauvi@gmail.com</a>
       </div>
     </div>
   </footer>
