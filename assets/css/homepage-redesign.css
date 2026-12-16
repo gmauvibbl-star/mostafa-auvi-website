@@ -32,7 +32,7 @@
 .auvi-home .shelf-meta p{font-size:11px!important;line-height:1.5!important;color:#716a5d!important}
 .auvi-home .shelf-meta .year{font-size:11px!important;color:#987b43!important}
 .auvi-home .featured-book{position:relative!important;margin:0!important;padding:clamp(34px,5vw,58px) 0!important;background:#f5efdf!important;border-top:1px solid #e5dbc6!important;border-bottom:1px solid #e5dbc6!important}
-.auvi-home .featured-book:before{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid rgba(173,145,91,.35);background-image:url("assets/img/chandradwip-landscape.svg");background-repeat:no-repeat;background-position:center;background-size:cover;opacity:.075}
+.auvi-home .featured-book:before{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid rgba(173,145,91,.35);background-image:url("../img/chandradwip-landscape.svg");background-repeat:no-repeat;background-position:center;background-size:cover;opacity:.075}
 .auvi-home .featured-book>.wrap{position:relative;z-index:1}
 .auvi-home .featured-grid{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr)!important;gap:clamp(25px,5vw,60px)!important;align-items:center!important}
 .auvi-home .featured-kicker{color:#92784a!important;font-size:12px!important;letter-spacing:.08em}
