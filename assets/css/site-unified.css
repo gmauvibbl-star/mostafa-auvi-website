@@ -15,9 +15,10 @@
   --auvi-hd-nav:#4b5334;
   --auvi-gold:#E3C67A;
 }
-html,html body.auvi-unified{background:var(--auvi-olive)!important}
-html.dark,html.dark body.auvi-unified{background:var(--auvi-olive-dark)!important}
-body.auvi-unified{margin:0}
+html{background:var(--auvi-olive)!important}
+html.dark{background:var(--auvi-olive)!important}
+body.auvi-unified{width:calc(100% - 3in)!important;max-width:none!important;margin:0 auto!important}
+@media(max-width:900px){body.auvi-unified{width:calc(100% - 24px)!important}}
 
 /* ── পুরোনো হেডারগুলো লুকানো (DOM-এ থাকে, যাতে পুরোনো JS না ভাঙে) ── */
 body.auvi-unified .utility-bar,
