@@ -48,14 +48,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/auth.css">
-<link rel="stylesheet" href="assets/css/home-editorial.css?v=20261215b">
+<link rel="stylesheet" href="assets/css/home-editorial.css?v=20261216">
 
-<!-- ═════════════ HERO BANNER (landscape photo + name + decorative role line) ═════════════ -->
+<!-- ═════════════ HERO BANNER — trapezoid (wide top → narrow bottom), centered name + role ═════════════ -->
 <style>
-  /* Full-bleed landscape hero. The banner image is a composite: the author on
-     the right, an open sky-and-field landscape on the left (negative space for
-     the big name + the decorative "━━ ✦ role ✦ ━━" line).
-     Overrides the default two-column .hero layout from home-editorial.css. */
+  /* Full-bleed landscape hero shaped as a trapezoid: full width at the top,
+     tapering to ~76% width at the bottom (12% inset on each side).
+     'মোস্তফা অভি' sits on top (large), 'কথাসাহিত্যিক' sits directly below (smaller),
+     both centered — the text block itself tapers wide→narrow top to bottom. */
   .hero.hero-banner{
     position:relative;
     padding:0;
@@ -64,6 +64,9 @@
     overflow:hidden;
     isolation:isolate;
     min-height:clamp(460px,62vw,820px);
+    /* Trapezoid: top edge full width, bottom edge narrowed to 76% (12% inset each side) */
+    clip-path:polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+    -webkit-clip-path:polygon(0 0, 100% 0, 88% 100%, 12% 100%);
   }
   .hero.hero-banner:before{content:none}
   .hero-banner-img{
@@ -72,11 +75,10 @@
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:right center;
+    object-position:center 30%;
     z-index:0;
   }
-  /* Dark scrim on the LEFT so the name reads over the bright sky/field,
-     fading to transparent on the right so the author stays clean.
+  /* Dark scrim so the centered name reads cleanly over the photo.
      Plus a soft vertical vignette + a bottom fade into the next section. */
   .hero.hero-banner:after{
     content:"";
@@ -84,53 +86,77 @@
     inset:0;
     z-index:1;
     background:
-      linear-gradient(90deg, rgba(8,16,20,.82) 0%, rgba(8,16,20,.60) 26%, rgba(8,16,20,.18) 48%, rgba(8,16,20,0) 62%),
-      linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 72%, rgba(0,0,0,.40) 100%);
+      radial-gradient(120% 90% at 50% 38%, rgba(8,16,20,.30) 0%, rgba(8,16,20,.62) 60%, rgba(8,16,20,.82) 100%),
+      linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,.45) 100%);
     pointer-events:none;
   }
-  /* Overlay: full-width, text block pinned to the left edge */
+  /* Overlay: full-width, text block centered horizontally and vertically */
   .hero-banner-overlay{
     position:relative;
     z-index:2;
     display:flex;
     align-items:center;
+    justify-content:center;
+    text-align:center;
     min-height:clamp(460px,62vw,820px);
     width:100%;
-    padding:clamp(40px,7vw,96px) clamp(20px,5vw,64px);
+    padding:clamp(48px,7vw,96px) clamp(20px,5vw,64px);
     margin:0;
   }
   .hero-banner-overlay .hero-copy{
-    max-width:min(620px,52%);
-    margin-right:auto;
+    max-width:min(720px,86%);
+    margin:0 auto;
+    text-align:center;
     color:#FAF4E8;
   }
-  /* The name — big and wide, the focal point at the top */
+  /* The name — big and wide, the focal point at the TOP */
   .hero.hero-banner h1{
     color:#FAF4E8;
     font-weight:700;
-    font-size:clamp(3.5rem,9vw,7rem);
-    line-height:1.02;
+    font-size:clamp(3.2rem,8.5vw,6.8rem);
+    line-height:1.04;
     letter-spacing:-.01em;
     margin:0;
-    text-shadow:0 2px 24px rgba(0,0,0,.35);
+    text-align:center;
+    text-shadow:0 2px 28px rgba(0,0,0,.45);
   }
-  /* Role subtitle — smaller and narrower than the name, sitting directly below.
+  /* Decorative divider between name and role */
+  .hero.hero-banner .hero-divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:clamp(14px,2vw,22px) auto 0;
+    color:var(--gold-bright,#D4B468);
+    font-size:clamp(1rem,1.6vw,1.35rem);
+    letter-spacing:.3em;
+    opacity:.92;
+  }
+  .hero.hero-banner .hero-divider .bar{
+    display:inline-block;
+    width:clamp(36px,7vw,72px);
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold-bright,#D4B468), transparent);
+  }
+  /* Role subtitle — smaller and narrower than the name, sitting directly BELOW.
      The size drop from h1 → subtitle makes the text block taper from wide at
      the top (the name) to narrow at the bottom (the role). */
   .hero.hero-banner .hero-subtitle{
-    margin:clamp(8px,1.3vw,14px) 0 0;
+    margin:clamp(10px,1.5vw,16px) auto 0;
     color:var(--gold-bright,#D4B468);
-    font:600 clamp(1.05rem,1.9vw,1.6rem)/1.3 "Hind Siliguri",sans-serif;
-    letter-spacing:.10em;
+    font:600 clamp(1.05rem,2vw,1.65rem)/1.3 "Hind Siliguri",sans-serif;
+    letter-spacing:.12em;
     text-transform:uppercase;
-    max-width:min(440px,40%);
+    text-align:center;
+    max-width:min(420px,70%);
   }
-  /* CTA row */
+  /* CTA row — centered, sits below the role */
   .hero.hero-banner .hero-cta{
     margin-top:clamp(26px,3.5vw,40px);
     display:flex;
     flex-wrap:wrap;
     gap:12px;
+    justify-content:center;
   }
   .hero.hero-banner .btn-solid{
     background:var(--gold,#B89248);
@@ -151,11 +177,14 @@
     border-color:rgba(250,244,232,.85);
   }
 
-  /* ── Mobile (≤760px): image on top, name + roleline + CTA below on a dark band ── */
+  /* ── Mobile (≤760px): gentler trapezoid (less aggressive inset so text fits),
+     image on top, name + divider + role + CTA below on a dark band ── */
   @media (max-width:760px){
     .hero.hero-banner{
       min-height:auto;
       background:#0e1a16;
+      clip-path:polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+      -webkit-clip-path:polygon(0 0, 100% 0, 94% 100%, 6% 100%);
     }
     .hero-banner-img{
       position:relative;
@@ -175,7 +204,7 @@
       max-width:100%;
     }
     .hero.hero-banner h1{
-      font-size:clamp(2.8rem,12vw,3.8rem);
+      font-size:clamp(2.6rem,11vw,3.6rem);
     }
     .hero.hero-banner .hero-subtitle{
       max-width:100%;
@@ -238,7 +267,7 @@
 
 <main id="main">
 
-<!-- ════════════════════════ HERO ════════════════════════ -->
+<!-- ════════════════════════ HERO — trapezoid banner ════════════════════════ -->
 <section class="hero hero-banner" aria-labelledby="hero-title">
   <img class="hero-banner-img"
        src="assets/img/hero-banner.png"
@@ -249,6 +278,7 @@
   <div class="hero-banner-overlay">
     <div class="hero-copy" data-reveal>
       <h1 id="hero-title">মোস্তফা অভি</h1>
+      <div class="hero-divider" aria-hidden="true"><span class="bar"></span><span>✦</span><span class="bar"></span></div>
       <p class="hero-subtitle">কথাসাহিত্যিক</p>
       <div class="hero-cta">
         <a class="btn btn-solid" href="#chandradwip">চন্দ্রদ্বীপ সম্পর্কে</a>
