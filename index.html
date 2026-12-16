@@ -2,14 +2,10 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<title>মোস্তফা অভি | কথাসাহিত্যিক ও সাহিত্যসমালোচক — আনুষ্ঠানিক ওয়েবসাইট</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0F3D3E">
-<meta name="author" content="Mostafa Auvi (মোস্তফা অভি)">
-<meta name="description" content="মোস্তফা অভি — কথাসাহিত্যিক ও সাহিত্যসমালোচক। গল্প, উপন্যাস, প্রবন্ধ, সাহিত্যসমালোচনা, আইন ও আদালত এবং ব্যাংকিং ও অর্থনীতি বিষয়ক লেখা। আসন্ন উপন্যাস ‘চন্দ্রদ্বীপ’।">
-<meta name="keywords" content="Mostafa Auvi, মোস্তফা অভি, Bengali fiction, বাংলা সাহিত্য, গল্প, উপন্যাস, সাহিত্যসমালোচনা, আইন ও আদালত, ব্যাংকিং ও অর্থনীতি, চন্দ্রদ্বীপ, Chandradwip">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মোস্তফা অভি | কথাসাহিত্যিক ও সাহিত্যসমালোচক</title>
+<meta name="description" content="গল্প, উপন্যাস, প্রবন্ধ, সাহিত্যসমালোচনা এবং আইন ও সমাজবিষয়ক লেখা। আসন্ন উপন্যাস ‘চন্দ্রদ্বীপ’।">
+<link rel="canonical" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/index.html">
 <link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/index.html" />
 <link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/index-en.html" />
 <link rel="alternate" hreflang="x-default" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/index.html" />
@@ -111,20 +107,24 @@
     filter:blur(16px) brightness(.85);
     transform:scale(1.14);
   }
-  /* ঝকঝকে সম্পূর্ণ ছবি: স্বাভাবিক 3:2 মাপে ডানে বসানো — কোনো অংশ কাটা পড়ে না */
+  /* ঝকঝকে সম্পূর্ণ ছবি: ছোট করে নিচ-ডান কোণে বসানো — মাথার ওপরে আকাশের ফাঁকা
+     জায়গা থাকে, কোনো অংশ কাটা পড়ে না; পেছনের ঝাপসা ব্যাকড্রপ অপরিবর্তিত থাকে */
   .hero.hero-banner .hero-banner-photo{
     position:absolute;
-    top:50%;
+    top:auto;
+    bottom:0;
     right:0;
-    transform:translateY(-50%);
     display:block;
-    height:100%;
+    width:auto; /* width="1536" অ্যাট্রিবিউট নির্বান — নইলে বক্স ১৫৩৬×৪৩২ হয়ে ছবি জুম হয়ে মাথা কাটা পড়ে */
+    height:86%;
     max-width:100%;
     aspect-ratio:3/2;
     object-fit:cover;
     object-position:right center;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);
-            mask-image:linear-gradient(90deg,transparent 0,#000 16%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 7%);
+    -webkit-mask-composite:source-in;
+            mask-image:linear-gradient(90deg,transparent 0,#000 16%),linear-gradient(180deg,transparent 0,#000 7%);
+            mask-composite:intersect;
   }
   .hero.hero-banner .hero-banner-frame:after{
     content:"";
@@ -333,288 +333,3 @@
     </div>
   </div>
 </section>
-
-<!-- ════════════════════════ CHANDRADWIP FEATURE ════════════════════════ -->
-<section class="feature" id="chandradwip" aria-labelledby="cw-title">
-  <img class="feature-bg" src="assets/img/chandradwip-landscape.svg" alt="" aria-hidden="true" loading="lazy">
-  <div class="wrap">
-    <div class="kicker">আসন্ন প্রকাশনা · উপন্যাস</div>
-    <h2 id="cw-title">চন্দ্রদ্বীপ</h2>
-    <p class="sub">একশো বছরের এক নদীমাতৃক জীবনের কথা</p>
-    <p class="blurb">বরিশালের নিম্নভূমি, চন্দ্রদ্বীপের ভাটি অঞ্চল — যেখানে মাটি আর জলের সীমানা প্রতিদিন নতুন করে আঁকা হয়। এক ঝড়, এক ভাঙন, এক অন্ধকার জমিদারি ছায়ার পর তেরোটি নৌকায় বসতি ছেড়ে বেরিয়ে পড়ে তেরোটি পরিবার — সামনে অচেনা নদী, অচেনা সাগর, অচেনা ভবিষ্যৎ।</p>
-    <p class="blurb">এই উপন্যাসে মানুষের পাশাপাশি হেঁটে যায় লোকবিশ্বাস, স্বপ্ন, তাবিজ আর খতিয়ান। ১৮৮০ থেকে ১৪ আগস্ট ১৯৪৭ — এই সাতষট্টি বছরের ইতিহাস আসে বক্তৃতায় নয়, আসে মানুষের ভাষায়, তার পোশাকে, তার ভয়ে, তার ভালোবাসায়।</p>
-    <div class="feature-links">
-      <a class="feature-card" href="read.html?slug=chandradwip-writing"><span class="glyph">✍</span><b>চন্দ্রদ্বীপ লেখার অভিজ্ঞতা</b><span>গ্রাম, নদী, খাল আর উপন্যাসের গবেষণা</span><i aria-hidden="true">পড়ুন →</i></a>
-      <a class="feature-card" href="read.html?slug=chandradwip-characters"><span class="glyph">❦</span><b>চরিত্রের কথা</b><span>মানিকজান, হাছনদ্দি আর বিঘাইয়ের মানুষ</span><i aria-hidden="true">পড়ুন →</i></a>
-      <a class="feature-card" href="read.html?slug=chandradwip-settlement"><span class="glyph">⌂</span><b>জনপদের কথা</b><span>হারিয়ে যাওয়া বদমতলা খাল ও খতিয়ানের রেখা</span><i aria-hidden="true">পড়ুন →</i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════ BOOKS ════════════════════════ -->
-<section class="books" aria-labelledby="books-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div>
-        <div class="kicker">প্রকাশিত গ্রন্থ</div>
-        <h2 id="books-title">বইয়ের তাক</h2>
-      </div>
-      <a class="all" href="posts.html?category=prokashona-o-pdf">সব প্রকাশনা →</a>
-    </div>
-    <div class="bookshelf">
-      <a class="shelf-item" href="books/bajpakhir-punorjonmo.html" data-reveal>
-        <div class="shelf-cover"><img src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="‘বাজপাখির পুনর্জন্ম’ বইয়ের প্রচ্ছদ" width="260" height="372" loading="lazy"></div>
-        <div class="shelf-meta">
-          <h3>বাজপাখির পুনর্জন্ম</h3>
-          <p>গল্পগ্রন্থ · প্রথম প্রকাশ</p>
-          <span class="year">২০১৭</span>
-        </div>
-      </a>
-      <a class="shelf-item" href="books/cs-khotiyan-o-ekti-mamlar-itibrityo.html" data-reveal>
-        <div class="shelf-cover"><img src="assets/img/books/cs-khotiyan.jpg" alt="‘সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত’ বইয়ের প্রচ্ছদ" width="260" height="372" loading="lazy"></div>
-        <div class="shelf-meta">
-          <h3>সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত</h3>
-          <p>আইন ও ভূমি-রেকর্ড বিষয়ক আখ্যান</p>
-          <span class="year">২০১৯</span>
-        </div>
-      </a>
-      <a class="shelf-item" href="books/beraler-quarantine.html" data-reveal>
-        <div class="shelf-cover"><img src="assets/img/books/beraler-quarantine.jpg" alt="‘বেড়ালের কোয়ারেন্টাইন’ বইয়ের প্রচ্ছদ" width="260" height="372" loading="lazy"></div>
-        <div class="shelf-meta">
-          <h3>বেড়ালের কোয়ারেন্টাইন</h3>
-          <p>মহামারিকালীন গল্পগ্রন্থ</p>
-          <span class="year">২০২২</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════ WRITING WORLDS ════════════════════════ -->
-<section class="worlds" aria-labelledby="worlds-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div>
-        <div class="kicker">রচনার জগৎ</div>
-        <h2 id="worlds-title">লেখার পাঁচ দিগন্ত</h2>
-      </div>
-      <a class="all" href="posts.html">সব লেখা →</a>
-    </div>
-    <nav class="worlds-list" aria-label="রচনার বিভাগ">
-      <a class="world-row" href="posts.html?category=kothasahitya"><span class="world-no">০১</span><span class="world-title"><b>কথাসাহিত্য</b><span>গল্প ও উপন্যাস</span></span><span class="world-arrow" aria-hidden="true">→</span></a>
-      <a class="world-row" href="posts.html?category=probandho-sahityasamalochona"><span class="world-no">০২</span><span class="world-title"><b>প্রবন্ধ ও সাহিত্যসমালোচনা</b><span>সাহিত্য ও সংস্কৃতির পাঠ</span></span><span class="world-arrow" aria-hidden="true">→</span></a>
-      <a class="world-row" href="posts.html?category=ain-oadalot"><span class="world-no">০৩</span><span class="world-title"><b>আইন-আদালত</b><span>আইনি বিষয়ে সাহিত্যিক আখ্যান</span></span><span class="world-arrow" aria-hidden="true">→</span></a>
-      <a class="world-row" href="posts.html?category=chandradwip"><span class="world-no">০৪</span><span class="world-title"><b>চন্দ্রদ্বীপ</b><span>আসন্ন উপন্যাস ও সম্পর্কিত লেখা</span></span><span class="world-arrow" aria-hidden="true">→</span></a>
-      <a class="world-row" href="posts.html?category=prokashona-o-pdf"><span class="world-no">০৫</span><span class="world-title"><b>প্রকাশনা</b><span>বই, পিডিএফ ও সংবাদ</span></span><span class="world-arrow" aria-hidden="true">→</span></a>
-    </nav>
-  </div>
-</section>
-
-<!-- ════════════════════════ RECENT WRITING ════════════════════════ -->
-<section class="recent latest-writings" aria-labelledby="recent-title">
-  <div class="wrap">
-    <div class="recent-head" data-reveal>
-      <div>
-        <div class="kicker">নতুন লেখা</div>
-        <h2 id="recent-title">সাম্প্রতিক লেখা</h2>
-      </div>
-      <a class="all" href="posts.html">সব লেখা →</a>
-    </div>
-    <div id="latestGrid">
-      <div class="latest-loading" style="grid-column:1/-1;text-align:center;padding:30px;color:var(--fg-2);font-style:italic;font-size:14px;">সাম্প্রতিক লেখা লোড হচ্ছে…</div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════ NEWSLETTER ════════════════════════ -->
-<section class="newsletter" aria-labelledby="nl-title">
-  <div class="wrap">
-    <div class="newsletter-card" data-reveal>
-      <div class="newsletter-copy">
-        <div class="kicker">চিঠি</div>
-        <h2 id="nl-title">নতুন লেখার খবর পান</h2>
-        <p>নতুন গল্প, প্রবন্ধ আর ‘চন্দ্রদ্বীপ’-এর অগ্রগতির সংবাদ — মাসে একবার, সরাসরি আপনার ইনবক্সে।</p>
-      </div>
-      <div class="newsletter-action">
-        <a class="btn" href="subscribe.html">সাবস্ক্রাইব করুন →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ════════════════════════ FOOTER ════════════════════════ -->
-<footer class="footer" id="contact">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <span class="brand-name">মোস্তফা অভি</span>
-          <span class="brand-tag">Fiction Writer ◆ Literary Critic</span>
-        </a>
-        <p class="footer-motto">«লেখা মানুষকে আরেকটু মানুষ করে»</p>
-          <div class="footer-share" aria-label="শেয়ার করুন">
-            <a href="#" onclick="return sharePage('facebook')" aria-label="ফেসবুকে শেয়ার"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14C11.8 4.5 10.5 5.9 10.5 8v2H8v3.5h2.5V20H14v-6.5h2.4l.6-3.5H14V8.6c0-.4.2-.6.6-.6z"/></svg></a>
-            <a href="#" onclick="return sharePage('twitter')" aria-label="এক্সে শেয়ার"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-            <a href="#" onclick="return sharePage('whatsapp')" aria-label="হোয়াটসঅ্যাপে শেয়ার"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 19.5l1.2-4A8 8 0 1 1 9 18.6z"/><path d="M9.5 9c.5 2.5 2.5 4.5 5 5"/></svg></a>
-            <button type="button" class="txt" onclick="return copyLink()" aria-label="লিংক কপি করুন">লিংক কপি</button>
-          </div>
-      </div>
-      <nav aria-label="ফুটার নেভিগেশন">
-        <h4>লেখা</h4>
-        <ul>
-          <li><a href="posts.html">সব লেখা</a></li>
-          <li><a href="posts.html?category=kothasahitya">কথাসাহিত্য</a></li>
-          <li><a href="posts.html?category=probandho-sahityasamalochona">প্রবন্ধ ও সাহিত্যসমালোচনা</a></li>
-          <li><a href="posts.html?category=chandradwip">চন্দ্রদ্বীপ</a></li>
-          <li><a href="posts.html?category=prokashona-o-pdf">প্রকাশনা</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h4>যোগাযোগ</h4>
-        <ul>
-          <li><a href="mailto:gmauvibbl@gmail.com">gmauvibbl@gmail.com</a></li>
-          <li><a href="about.html">লেখক পরিচিতি</a></li>
-          <li><a href="subscribe.html">সাবস্ক্রাইব</a></li>
-          <li><a href="sitemap.xml">সাইটম্যাপ</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ২০২৬ মোস্তফা অভি · সর্বস্বত্ব সংরক্ষিত</span>
-      <span class="legal">
-        <a href="privacy.html">গোপনীয়তা</a>
-        <span aria-hidden="true">·</span>
-        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">উপরে ফিরুন</a>
-        <span aria-hidden="true">·</span>
-        <a class="dash" id="authorLoginBtn" href="#" aria-label="লেখক লগইন">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          <span id="authorLoginLabel">লেখক লগইন</span>
-        </a>
-      </span>
-    </div>
-  </div>
-</footer>
-
-</div>
-<!-- ═════════════ PAGE SHELL END ═════════════ -->
-
-<button class="back-to-top" type="button" aria-label="উপরে যান" title="উপরে যান">↑</button>
-
-<!-- AUTHOR LOGIN MODAL (IDs required by auth.js) -->
-<div id="loginModalOverlay" class="login-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-  <div class="login-modal">
-    <button type="button" class="modal-close" aria-label="বন্ধ করুন" onclick="closeLoginModal()">×</button>
-    <div class="eyebrow">Author Access</div>
-    <h3 id="loginModalTitle">লেখক লগইন</h3>
-    <div class="modal-sub">ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন</div>
-    <div id="modalStatus" class="modal-status"></div>
-    <div class="form-group">
-      <label for="modalEmail">ইমেইল</label>
-      <input id="modalEmail" type="email" autocomplete="email" placeholder="you@example.com">
-    </div>
-    <div class="form-group">
-      <label for="modalPassword">পাসওয়ার্ড</label>
-      <input id="modalPassword" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
-    </div>
-    <div class="btn-row">
-      <button type="button" id="modalLoginBtn" class="btn" style="background: var(--gold-bright); color: var(--teal-deep); border-color: var(--gold-bright);">লগইন করুন →</button>
-      <button type="button" class="btn secondary" onclick="closeLoginModal()">বাতিল</button>
-    </div>
-    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--paper-dark);text-align:center;font-family:'EB Garamond',serif;font-size:13px;">
-      <a href="#" id="forgotPasswordLink" style="color:var(--blood);text-decoration:none;font-style:italic;font-weight:600;">পাসওয়ার্ড ভুলে গেছেন?</a>
-    </div>
-    <div id="forgotPasswordForm" style="display:none;margin-top:18px;padding-top:14px;border-top:1px solid var(--paper-dark);">
-      <div class="form-group" style="margin-bottom:10px;">
-        <label for="resetEmail" style="font-size:12px;color:var(--teal-deep);font-weight:700;">পাসওয়ার্ড রিসেটের জন্য ইমেইল দিন</label>
-        <input id="resetEmail" type="email" placeholder="you@example.com" style="font-size:13px;padding:9px 12px;">
-      </div>
-      <div class="btn-row" style="margin-top:8px;">
-        <button type="button" id="sendResetBtn" class="btn" style="background: var(--blood);color:#fff;border-color: var(--blood);font-size:13px;padding:9px 16px;">রিসেট লিংক পাঠান</button>
-        <button type="button" id="cancelResetBtn" class="btn secondary" style="font-size:13px;padding:9px 16px;">বাতিল</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/auth.js"></script>
-<script src="assets/js/main.js?v=20261207-3"></script>
-<script src="assets/js/theme.js?v=1.2" defer></script>
-<script>
-(function () {
-  function setBnDate() {
-    var el = document.getElementById('today-date-bn');
-    if (!el) return;
-    var bnDays = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-    var bnMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-    var bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-    function toBn(n) { return String(n).replace(/[0-9]/g, function (d) { return bnDigits[d]; }); }
-    try {
-      var now = new Date();
-      el.textContent = bnDays[now.getDay()] + ', ' + toBn(now.getDate()) + ' ' + bnMonths[now.getMonth()] + ' ' + toBn(now.getFullYear());
-    } catch (e) {
-      el.textContent = new Date().toLocaleDateString('bn-BD', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setBnDate);
-  else setBnDate();
-})();
-
-/* share — kept as a fallback for the header icons */
-function sharePage(platform) {
-  var url = encodeURIComponent(window.location.href);
-  var title = encodeURIComponent(document.title);
-  var shareUrl = '';
-  switch (platform) {
-    case 'facebook': shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + url; break;
-    case 'twitter': shareUrl = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title; break;
-    case 'whatsapp': shareUrl = 'https://wa.me/?text=' + title + '%20' + url; break;
-    default: return false;
-  }
-  window.open(shareUrl, '_blank', 'width=600,height=400,noopener,noreferrer');
-  return false;
-}
-
-/* reveal on scroll */
-(function () {
-  var els = document.querySelectorAll('[data-reveal]');
-  if (!els.length) return;
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    els.forEach(function (el) { el.classList.add('in-view'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  els.forEach(function (el, i) { el.style.transitionDelay = Math.min(i * 0.04, 0.2) + 's'; io.observe(el); });
-  /* safety net: never leave content invisible (print, screenshot, no-scroll) */
-  setTimeout(function () { els.forEach(function (el) { el.classList.add('in-view'); }); }, 1800);
-})();
-
-/* mobile menu: close on outside click / escape / link click */
-(function () {
-  var drop = document.querySelector('.nav-drop');
-  if (!drop) return;
-  document.addEventListener('click', function (e) {
-    if (!drop.contains(e.target)) drop.open = false;
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') drop.open = false;
-  });
-  drop.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { drop.open = false; });
-  });
-})();
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-}
-</script>
-</body>
-</html>
