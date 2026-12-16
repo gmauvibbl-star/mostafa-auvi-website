@@ -49,6 +49,133 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/auth.css">
 <link rel="stylesheet" href="assets/css/home-editorial.css?v=20261215b">
+
+<!-- ═════════════ HERO BANNER (portrait photo + text overlay on black) ═════════════ -->
+<style>
+  /* Full-bleed portrait hero. The banner image is a studio portrait on a solid
+     black background (subject on the right, empty negative space on the left).
+     We overlay the kicker / h1 / tagline / lead / CTAs on the left dark zone.
+     Overrides the default two-column .hero layout from home-editorial.css. */
+  .hero.hero-banner{
+    position:relative;
+    padding:0;
+    margin:0;
+    background:#0b0b0c;
+    overflow:hidden;
+    isolation:isolate;
+    min-height:clamp(440px,58vw,760px);
+  }
+  /* drop the decorative paper-texture pseudo-bg from the default .hero */
+  .hero.hero-banner:before{content:none}
+  .hero-banner-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+    z-index:0;
+  }
+  /* Soft left-side darkening guarantees text legibility regardless of the
+     portrait's local brightness, without darkening the subject on the right. */
+  .hero.hero-banner:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.30) 36%, rgba(0,0,0,0) 56%),
+      linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 78%, rgba(0,0,0,.28) 100%);
+    pointer-events:none;
+  }
+  /* Text + CTA overlay */
+  .hero-banner-overlay{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    min-height:clamp(440px,58vw,760px);
+    padding:clamp(40px,7vw,96px) clamp(20px,6vw,80px);
+    max-width:var(--page-max,1280px);
+    margin:0 auto;
+  }
+  .hero-banner-overlay .hero-copy{
+    max-width:min(580px,54%);
+    color:#FAF4E8;
+  }
+  /* kicker: gold accent on the dark bg */
+  .hero-banner-overlay .kicker{
+    color:var(--gold-bright,#D4B468);
+  }
+  .hero-banner-overlay .kicker:before{
+    background:var(--gold-bright,#D4B468);
+  }
+  /* h1 / role / lead: light cream tones */
+  .hero.hero-banner h1{
+    color:#FAF4E8;
+    margin:14px 0 10px;
+  }
+  .hero.hero-banner .hero-role{
+    color:#EDE2C6;
+    margin:0 0 18px;
+  }
+  .hero.hero-banner .hero-lead{
+    color:rgba(250,244,232,.84);
+    max-width:540px;
+  }
+  .hero.hero-banner .hero-cta{
+    margin-top:28px;
+  }
+  /* Solid button: keep its olive fill, but lift contrast on dark bg */
+  .hero.hero-banner .btn-solid{
+    background:var(--gold,#B89248);
+    border-color:var(--gold,#B89248);
+    color:#1A1410 !important;
+  }
+  .hero.hero-banner .btn-solid:hover{
+    background:var(--gold-bright,#D4B468);
+    border-color:var(--gold-bright,#D4B468);
+  }
+  /* Ghost button: light border + light text so it reads on black */
+  .hero.hero-banner .btn-ghost{
+    border-color:rgba(250,244,232,.55);
+    color:#FAF4E8 !important;
+    background:rgba(255,255,255,.04);
+  }
+  .hero.hero-banner .btn-ghost:hover{
+    background:rgba(255,255,255,.12);
+    border-color:rgba(250,244,232,.8);
+  }
+
+  /* ── Mobile (≤760px): portrait stacks on top, text block below on a dark band ── */
+  @media (max-width:760px){
+    .hero.hero-banner{
+      min-height:auto;
+    }
+    .hero-banner-img{
+      position:relative;
+      width:100%;
+      height:auto;
+      aspect-ratio:4/3;
+      object-position:75% center; /* keep the subject visible when cropped tight */
+    }
+    .hero.hero-banner:after{
+      background:linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(11,11,12,.85) 100%);
+    }
+    .hero-banner-overlay{
+      min-height:auto;
+      padding:clamp(24px,8vw,40px) clamp(18px,6vw,24px) clamp(32px,8vw,48px);
+    }
+    .hero-banner-overlay .hero-copy{
+      max-width:100%;
+    }
+  }
+
+  /* reduced-motion: nothing animates here, but keep buttons steady */
+  @media (prefers-reduced-motion:reduce){
+    .hero.hero-banner .btn{transition:none}
+  }
+</style>
 </head>
 <body class="auvi-home lang-bn">
 <a class="skip-link" href="#main">মূল কনটেন্টে যান</a>
@@ -101,8 +228,14 @@
 <main id="main">
 
 <!-- ════════════════════════ HERO ════════════════════════ -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
+<section class="hero hero-banner" aria-labelledby="hero-title">
+  <img class="hero-banner-img"
+       src="assets/img/hero-banner.png"
+       alt="মোস্তফা অভি — কথাসাহিত্যিক ও সাহিত্যসমালোচকের পোর্ট্রেট।"
+       width="1672" height="941"
+       fetchpriority="high" decoding="async">
+
+  <div class="hero-banner-overlay">
     <div class="hero-copy" data-reveal>
       <div class="kicker">কথাসাহিত্যিক ◆ সাহিত্যসমালোচক</div>
       <h1 id="hero-title">মোস্তফা অভি</h1>
@@ -112,16 +245,6 @@
         <a class="btn btn-solid" href="#chandradwip">চন্দ্রদ্বীপ সম্পর্কে</a>
         <a class="btn btn-ghost" href="about.html">লেখক পরিচিতি</a>
       </div>
-    </div>
-    <div class="hero-visual" data-reveal>
-      <figure class="book-frame" style="margin:0">
-        <span class="badge-soon">আসন্ন</span>
-        <img src="assets/img/chandradwip-cover.svg" alt="‘চন্দ্রদ্বীপ’ উপন্যাসের প্রচ্ছদ — সূর্যাস্তের আকাশে অপরূপ দ্বীপ, সামনে নৌকা ও জল" width="800" height="1143">
-        <figcaption class="book-caption">
-          <strong>চন্দ্রদ্বীপ</strong>
-          <span>ঐতিহাসিক উপন্যাস · ১৮৮০–১৯৪৭</span>
-        </figcaption>
-      </figure>
     </div>
   </div>
 </section>
