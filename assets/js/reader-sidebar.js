@@ -5,7 +5,7 @@
   if(!box) return;
   const pageLang=((document.documentElement.getAttribute("lang")||"bn").slice(0,2)==="en")?"en":"bn";
   const current=(location.pathname.match(/\/posts\/([^/]+)\.html$/)||[])[1]||"";
-  const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;">":"&gt;",'"':"&quot;"}[m]));
+  function esc(v){var t=String(v??"");var out="";for(var i=0;i<t.length;i++){var ch=t.charAt(i);if(ch==="&"){out+="&amp;";}else if(ch==="<"){out+="&lt;";}else if(ch===">"){out+="&gt;";}else if(ch==='"'){out+="&quot;";}else{out+=ch;}}return out;}
   fetch(SUPABASE_URL+"/rest/v1/posts?select=title,category,slug,language,published_at,cover_image,cover_image_url&published=eq.true&order=published_at.asc.nullslast,slug.asc&limit=500",{headers:{apikey:KEY}})
     .then(r=>r.ok?r.json():[])
     .then(async rows=>{

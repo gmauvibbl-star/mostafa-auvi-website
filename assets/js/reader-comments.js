@@ -3,7 +3,7 @@
   if(!slug)return;
   const url=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_URL)||"https://voswrndbxrsaqfzwffhh.supabase.co";
   const key=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_ANON_KEY)||"sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
-  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;">":"&gt;",'"':"&quot;"}[c]));
+  function esc(v){var t=String(v??"");var out="";for(var i=0;i<t.length;i++){var ch=t.charAt(i);if(ch==="&"){out+="&amp;";}else if(ch==="<"){out+="&lt;";}else if(ch===">"){out+="&gt;";}else if(ch==='"'){out+="&quot;";}else{out+=ch;}}return out;}
   const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   let section=document.getElementById("readerComments");
   if(!section){
