@@ -1924,3 +1924,55 @@ html.dark .auvi-side-info .title{color:var(--gold-bright)}
 .auvi-side-info .side-readers{color:var(--blood)}
 html.dark .auvi-side-info .side-readers{color:var(--gold)}
 .reader-grid .sidebar .auvi-side-card:has(.auvi-side-info){padding:9px 26px 9px 9px}
+
+
+/* ── English typography: clear, literary and comfortable for long reading ── */
+html[lang="en"] body,
+html[lang="en"] body.auvi-unified {
+  font-family:"Lora","EB Garamond",Georgia,serif;
+  font-size:18px;
+  line-height:1.78;
+  font-weight:400;
+  letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] .serif,
+html[lang="en"] .page-title,
+html[lang="en"] .article .title,
+html[lang="en"] .side-head {
+  font-family:"Playfair Display",Georgia,serif;
+  line-height:1.32;
+}
+html[lang="en"] .article .body,
+html[lang="en"] .article-body,
+html[lang="en"] .post-content,
+html[lang="en"] .read-content,
+html[lang="en"] .chandradwip-copy,
+html[lang="en"] .chandradwip-copy p {
+  font-family:"Lora","EB Garamond",Georgia,serif;
+  font-size:18px;
+  line-height:1.82;
+}
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] select,
+html[lang="en"] textarea {
+  font-family:"Lora",Georgia,serif;
+}
+@media(max-width:600px){
+  html[lang="en"] body,
+  html[lang="en"] .article .body,
+  html[lang="en"] .article-body,
+  html[lang="en"] .post-content,
+  html[lang="en"] .read-content,
+  html[lang="en"] .chandradwip-copy,
+  html[lang="en"] .chandradwip-copy p {
+    font-size:17px;
+    line-height:1.78;
+  }
+}
