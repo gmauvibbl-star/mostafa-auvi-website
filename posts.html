@@ -653,30 +653,37 @@ function renderBookArchive(){
 // When category === 'chandradwip' with a subcategory, renders the corresponding
 // long-form article from the matching <template>.
 function renderChandradwipContent(sub){
-  // Sub-section links route to read.html (handled by subcategoryUrl()).
-  // This function only handles the landing view (no subcategory).
-  statusEl.innerHTML = language==='en'
-    ? 'Three sub-sections explore the novel — click any tile below to read.'
-    : 'এই উপন্যাসের তিনটি উপবিভাগ — নিচের যেকোনো বোতামে ক্লিক করে পড়ুন।';
-
-  // Render a brief intro card so the landing is not empty.
   const isEn = language === 'en';
-  const intro = document.createElement('article');
-  intro.className = 'cwip-landing';
-  intro.innerHTML =
-    '<div class="cwip-landing-cover">'
-      + '<img src="assets/img/chandradwip-writing-cover.jpg" alt="চন্দ্রদ্বীপ — নদীমাতৃক জনপদের দৃশ্য" loading="eager" decoding="async">'
-    + '</div>'
-    + '<div class="cwip-landing-body">'
-      + '<h2 class="cwip-landing-title">' + (isEn ? 'Chandradwip' : 'চন্দ্রদ্বীপ') + '</h2>'
-      + '<p class="cwip-landing-synopsis">' + (isEn
-        ? 'A forthcoming novel by Mostafa Auvi. A century of riverine life in the Barisal tidal belt — the village of Bighai, thirteen boats, and a settlement that the river swallowed but memory kept.'
-        : 'মোস্তফা অভির আসন্ন উপন্যাস। বরিশালের ভাটি অঞ্চলের নদীমাতৃক এক শতকের আখ্যান — বিঘাই গ্রাম, তেরোটি নৌকা, আর এক জনপদ যাকে নদী গিলে ফেলেছে কিন্তু স্মৃতি ধরে রেখেছে।') + '</p>'
-      + '<p class="cwip-landing-hint">' + (isEn
-        ? 'Choose a sub-section below to read:'
-        : 'পড়তে নিচের যেকোনো একটি উপবিভাগ বেছে নিন:') + '</p>'
-    + '</div>';
-  grid.replaceChildren(intro);
+  statusEl.innerHTML = isEn
+    ? 'Three sub-sections explore the novel. Click any card to read.'
+    : 'এই উপন্যাসের তিনটি উপবিভাগ। যেকোনো কার্ডে ক্লিক করে পড়ুন।';
+  const titleColor = document.documentElement.classList.contains('dark') ? '#e0908f' : '#8A1818';
+  const items = [
+    {slug:'chandradwip-writing', img:'assets/img/chandradwip-writing-cover.jpg',
+     bn:'চন্দ্রদ্বীপ লেখার অভিজ্ঞতা', en:'Writing Experience',
+     exBn:'উপন্যাস লেখার পেছনের গবেষণা, উৎস ও অভিজ্ঞতার কথা।',
+     exEn:'The research, sources and experience behind the novel.'},
+    {slug:'chandradwip-characters', img:'assets/img/chandradwip-characters.jpg',
+     bn:'চরিত্রের কথা', en:'Characters',
+     exBn:'মানিকজান, হাচনদ্দি, মোন্তাজ, মেয়াসাব ও জনপদের অন্য মানুষেরা।',
+     exEn:'Manikjan, Hachnaddi, Montaj, Meyasaab and the people of the settlement.'},
+    {slug:'chandradwip-settlement', img:'assets/img/chandradwip-settlement.jpg',
+     bn:'জনপদের কথা', en:'The Settlement',
+     exBn:'বিঘাই, বাদামতলা খাল, কাঠ কোম্পানি আর হারিয়ে যাওয়া জনপদ।',
+     exEn:'Bighai, the Badamtala canal, the timber company and the vanished settlement.'}
+  ];
+  grid.innerHTML = items.map(it => {
+    const title = isEn ? it.en : it.bn;
+    const ex = isEn ? it.exEn : it.exBn;
+    return '<a class="card" href="read.html?slug=' + encodeURIComponent(it.slug) + '">' +
+      '<img class="card-cover" src="' + it.img + '" alt="' + esc(title) + '" loading="lazy" width="400" height="225">' +
+      '<div class="card-body">' +
+        '<div class="card-badges"><span class="badge cat">' + (isEn ? 'Chandradwip' : 'চন্দ্রদ্বীপ') + '</span></div>' +
+        '<h2 class="card-title' + (isEn ? '' : ' bn') + '" style="color:' + titleColor + '">' + esc(title) + '</h2>' +
+        '<p class="card-excerpt' + (isEn ? '' : ' bn') + '">' + esc(ex) + '</p>' +
+      '</div>' +
+    '</a>';
+  }).join('');
 }
 
 function retryButton(){
