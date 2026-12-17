@@ -324,6 +324,16 @@
       transform: rotate(180deg);
       pointer-events: none;
     }
+    .book-cover {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      object-position: center;
+      margin: 0 auto 18px;
+      position: relative;
+      z-index: 1;
+    }
     .book-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
     .book-meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
     .book-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
@@ -593,7 +603,7 @@
       </div>
 
       <div class="books-grid">
-        <article class="book-card">
+        <article class="book-card">\n          <img class="book-cover" src="assets/img/books/beraler-quarantine.jpg" alt="Cover of The Cat’s Quarantine" />\n          <img class="book-cover" src="assets/img/books/cs-khotiyan.jpg" alt="Cover of CS Khatian and the Chronicle of a Case" />\n          <img class="book-cover" src="assets/img/books/bajpakhir-punorjonmo.jpg" alt="Cover of The Rebirth of the Falcon" />
           <div>
             <div class="book-meta">Short Stories · 2017</div>
             <h3>The Rebirth of the Falcon</h3>
