@@ -193,66 +193,107 @@
   .ai-more a{color:#0F3D3E;font-weight:700}
   @media(max-width:760px){.ai-group{width:100%}}
 
-  /* Editorial, cover-led writing cards — archive page only */
+  /* Galpopath-style cover-led archive cards — posts page only */
   #grid.grid{
     max-width:1200px;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:26px;
+    gap:28px 24px;
     padding:18px clamp(16px,3.5vw,42px) 54px;
   }
   #grid.grid .card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
     min-width:0;
-    border:1px solid #e5dac8;
-    border-radius:3px;
-    background:#fffdf8;
-    box-shadow:0 3px 14px rgba(43,31,20,.08);
+    border:0;
+    border-radius:0;
+    background:#faf9f5;
+    box-shadow:none;
     text-decoration:none;
   }
   #grid.grid .card-cover,
   #grid.grid .card-cover-fallback{
+    display:block;
     width:100%;
-    aspect-ratio:4/3;
+    aspect-ratio:2/1;
     object-fit:cover;
-    background:#eee6d8;
+    background:#eee9df;
   }
   #grid.grid .card-body{
-    padding:15px 17px 18px;
-    gap:9px;
+    position:static;
+    padding:12px 0 22px;
+    gap:8px;
+  }
+  #grid.grid .card-badges{
+    position:absolute;
+    top:12px;
+    left:12px;
+    z-index:2;
+    display:flex;
+    gap:0;
+  }
+  #grid.grid .card-badges .badge.en{display:none}
+  #grid.grid .card-badges .badge.cat{
+    display:inline-flex;
+    align-items:center;
+    padding:7px 12px;
+    border:0;
+    border-radius:4px;
+    background:#a51f27;
+    color:#fff!important;
+    font-size:1rem;
+    font-weight:700;
+    line-height:1.35;
   }
   #grid.grid .card-title,
   #grid.grid .card-title.bn,
   html.dark #grid.grid .card-title,
   html.dark #grid.grid .card-title.bn{
-    color:#9b2026!important;
+    margin:0;
+    color:#171512!important;
     font-weight:700;
-    line-height:1.55;
-    font-size:1.12rem;
+    line-height:1.48;
+    font-size:1.16rem;
   }
   #grid.grid .card:hover .card-title{
-    color:#6f1118!important;
+    color:#171512!important;
     text-decoration:underline;
     text-decoration-thickness:1px;
     text-underline-offset:4px;
   }
-  #grid.grid .card-excerpt{line-height:1.75}
+  #grid.grid .card-excerpt{display:none}
+  #grid.grid .card-meta{
+    margin-top:1px;
+    color:#77736d;
+    font-size:.96rem;
+  }
+  #grid.grid .card-meta span:before{
+    content:"◷";
+    display:inline-block;
+    margin-right:7px;
+    color:#77736d;
+  }
   #grid.grid .card:focus-visible{
-    outline:3px solid #9b2026;
+    outline:3px solid #a51f27;
     outline-offset:3px;
   }
-  html.dark #grid.grid .card{
-    background:#172c29;
-    border-color:#35514a;
-  }
+  html.dark #grid.grid .card{background:transparent}
   html.dark #grid.grid .card-title,
-  html.dark #grid.grid .card-title.bn{color:#e58b8d!important}
+  html.dark #grid.grid .card-title.bn{color:#f0eee8!important}
+  html.dark #grid.grid .card-meta{color:#b8b3aa}
   @media(max-width:850px){
-    #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
   }
   @media(max-width:560px){
-    #grid.grid{grid-template-columns:1fr;gap:18px;padding:14px 14px 38px}
+    #grid.grid{grid-template-columns:1fr;gap:20px;padding:14px 18px 38px}
     #grid.grid .card-cover,
-    #grid.grid .card-cover-fallback{aspect-ratio:16/10}
-    #grid.grid .card-body{padding:13px 15px 16px}
+    #grid.grid .card-cover-fallback{aspect-ratio:2/1}
+    #grid.grid .card-body{padding:11px 0 24px;gap:7px}
+    #grid.grid .card-badges{top:11px;left:11px}
+    #grid.grid .card-badges .badge.cat{font-size:1rem;padding:7px 11px}
+    #grid.grid .card-title,
+    #grid.grid .card-title.bn{font-size:1.2rem;line-height:1.5}
+    #grid.grid .card-meta{font-size:.94rem}
   }
   </style>
   
