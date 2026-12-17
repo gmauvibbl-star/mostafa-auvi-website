@@ -498,6 +498,25 @@
       .hero-figure { width: min(285px, 76vw); }
       .auvi-lang-switch { order: 3; }
     }
+  
+    /* ===== Custom full-width hero artwork ===== */
+    .hero-banner {
+      min-height: clamp(260px, 38vw, 520px) !important;
+      height: clamp(260px, 38vw, 520px);
+      background: url('assets/img/hero-banner-en.webp.jpg') center center / cover no-repeat !important;
+      display: block !important;
+    }
+    .hero-banner::before,
+    .hero-banner::after { display: none !important; }
+    .hero-banner > .hero-inner { display: none !important; }
+    @media (max-width: 600px) {
+      .hero-banner {
+        min-height: 220px !important;
+        height: 220px;
+        background-position: center center !important;
+      }
+    }
+
   </style>
 <link rel="stylesheet" href="assets/css/auvi-upgrade.css?v=1.1" />
 </head>
