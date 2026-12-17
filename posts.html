@@ -192,6 +192,68 @@
   .ai-more{font-family:"Hind Siliguri",sans-serif;margin-top:8px}
   .ai-more a{color:#0F3D3E;font-weight:700}
   @media(max-width:760px){.ai-group{width:100%}}
+
+  /* Editorial, cover-led writing cards — archive page only */
+  #grid.grid{
+    max-width:1200px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:26px;
+    padding:18px clamp(16px,3.5vw,42px) 54px;
+  }
+  #grid.grid .card{
+    min-width:0;
+    border:1px solid #e5dac8;
+    border-radius:3px;
+    background:#fffdf8;
+    box-shadow:0 3px 14px rgba(43,31,20,.08);
+    text-decoration:none;
+  }
+  #grid.grid .card-cover,
+  #grid.grid .card-cover-fallback{
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    background:#eee6d8;
+  }
+  #grid.grid .card-body{
+    padding:15px 17px 18px;
+    gap:9px;
+  }
+  #grid.grid .card-title,
+  #grid.grid .card-title.bn,
+  html.dark #grid.grid .card-title,
+  html.dark #grid.grid .card-title.bn{
+    color:#9b2026!important;
+    font-weight:700;
+    line-height:1.55;
+    font-size:1.12rem;
+  }
+  #grid.grid .card:hover .card-title{
+    color:#6f1118!important;
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
+  }
+  #grid.grid .card-excerpt{line-height:1.75}
+  #grid.grid .card:focus-visible{
+    outline:3px solid #9b2026;
+    outline-offset:3px;
+  }
+  html.dark #grid.grid .card{
+    background:#172c29;
+    border-color:#35514a;
+  }
+  html.dark #grid.grid .card-title,
+  html.dark #grid.grid .card-title.bn{color:#e58b8d!important}
+  @media(max-width:850px){
+    #grid.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  }
+  @media(max-width:560px){
+    #grid.grid{grid-template-columns:1fr;gap:18px;padding:14px 14px 38px}
+    #grid.grid .card-cover,
+    #grid.grid .card-cover-fallback{aspect-ratio:16/10}
+    #grid.grid .card-body{padding:13px 15px 16px}
+  }
   </style>
   
   <section id="grid" class="grid" aria-live="polite"></section>
