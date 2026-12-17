@@ -18,7 +18,7 @@
 (function () {
   "use strict";
 
-  /* ---------- 0. পাঠ-স্বাচ্ছন্দ্য সংশোধনী (readability.css) ----------
+  /* ---------- 0. পাঠ-স্বচ্ছন্দ্য সংশোধনী (readability.css) ----------
      সব পেজে, সব স্টাইলশিটের পরে লোড হয় — পুরোনো CSS ফাইল অক্ষত রেখেই
      অক্ষরের আরামদায়ক আকার, AA কনট্রাস্ট ও জুম-নিয়ন্ত্রণের স্টাইল প্রয়োগ করে। */
   try {
@@ -480,4 +480,33 @@
   }
 
   onReady(mount);
+})();
+
+/* ── Auvi 11-point upgrade bootstrap (auto-injects the upgrade layer on pages
+   that don't carry the static <link>/<script> tags). Safe & idempotent. ── */
+(function () {
+  try {
+    if (window.__auviLoaderBound) return;
+    window.__auviLoaderBound = true;
+    var page = location.pathname.split("/").pop();
+    if (page === "dashboard.html" || page === "en.html") return; /* admin & legacy pages stay untouched */
+    var src = (document.currentScript && document.currentScript.src) || "";
+    if (!src) return;
+    var base = src.replace(/js\/(?:theme|reader-sidebar|reader-comments)\.js(?:\?.*)?$/, "");
+    function go() {
+      if (document.querySelector('script[src*="auvi-upgrade.js"]')) return; /* static layer already present */
+      if (!document.querySelector('link[href*="auvi-upgrade.css"]')) {
+        var l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = base + "css/auvi-upgrade.css?v=1.0";
+        document.head.appendChild(l);
+      }
+      var s = document.createElement("script");
+      s.src = base + "js/auvi-upgrade.js?v=1.0";
+      document.head.appendChild(s);
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", go);
+    } else { go(); }
+  } catch (e) { /* silent */ }
 })();
