@@ -479,7 +479,8 @@
     .skip-link:focus { left: 0; }
 
     @media (max-width: 900px) {
-      .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
+      .books-grid, .chandradwip-body { grid-template-columns: 1fr; }
+      #recent-writings .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-banner { min-height: 0; }
       .hero-inner {
         flex-direction: column;
