@@ -411,7 +411,7 @@ html[lang="en"] body:has(.hero-banner#home) {
 }
 html[lang="bn"] body:has(.hero-banner#home) > header,
 html[lang="en"] body:has(.hero-banner#home) > header {
-  background: transparent !important;
+  background: var(--surface) !important;
 }
 html[lang="bn"] body:has(.hero-banner#home) > footer,
 html[lang="en"] body:has(.hero-banner#home) > footer {
