@@ -350,3 +350,24 @@ html.dark .action-view > h1:first-of-type::after {
 html[lang="en"] .hero-banner::before {
   background: url('../img/hero-banner-en.jpg') center / cover no-repeat !important;
 }
+
+/* ===== বাংলা হিরো: ডিজাইন ছবিই পুরো ব্যানার (লেখা ও লেখকের ছবিসহ) ===== */
+html[lang="bn"] .hero-banner::before {
+  background: url('../img/hero-banner-bn-full.jpg') center / cover no-repeat !important;
+}
+html[lang="bn"] .hero-banner::after { display: none !important; }
+/* দৃশ্যমান লেখা ও ছবি ডিজাইন-ছবিতেই আছে, তাই এগুলো শুধু স্ক্রিন-রিডারের জন্য রাখা হলো */
+html[lang="bn"] .hero-banner .hero-inner {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; padding: 0 !important; margin: -1px !important;
+}
+
+/* ===== ইংরেজি হিরো: বাংলা ডিজাইনের মতো একই ছবি, লেখা ইংরেজিতে ===== */
+html[lang="en"] .hero-banner::before {
+  background: url('../img/hero-banner-en-full.jpg') center / cover no-repeat !important;
+}
+html[lang="en"] .hero-banner::after { display: none !important; }
+html[lang="en"] .hero-banner .hero-inner {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; padding: 0 !important; margin: -1px !important;
+}
