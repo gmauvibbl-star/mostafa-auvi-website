@@ -43,7 +43,7 @@
       const cc=document.getElementById("readerCommentCount"); if(cc)cc.textContent=bn(data.length);
       if(!data.length){list.innerHTML='<p class="comments-empty">'+copy.empty+'</p>';return;}
       list.innerHTML=data.map(x=>'<article class="reader-comment"><div class="reader-comment-head"><span class="reader-comment-name">'+esc(x.author_name)+'</span><time class="reader-comment-date">'+esc(new Date(x.created_at).toLocaleDateString(copy.dateLocale,{year:"numeric",month:"short",day:"numeric"}))+'</time></div><div class="reader-comment-text">'+esc(x.comment_text)+'</div></article>').join("");
-    }catch(e){const cc=document.getElementById("readerCommentCount");if(cc)cc.textContent="০";list.innerHTML='<p class="comments-empty">'+copy.loadError+'</p>';}
+    }catch(e){const cc=document.getElementById("readerCommentCount");if(cc)cc.textContent=bn(0);list.innerHTML='<p class="comments-empty">'+copy.loadError+'</p>';}
   }
   async function views(){
     try{
@@ -61,7 +61,7 @@
     try{
       const r=await fetch(url+"/functions/v1/comments",{method:"POST",headers:{"Content-Type":"application/json",apikey:key},body:JSON.stringify({slug,name:n,comment:t,website:hp.value})});
       const out=await r.json().catch(()=>({})); if(!r.ok)throw new Error(out.error||"submit");
-      input.value="";count.textContent="0 / 2000";setStatus(out.message||(isEnglish?"Your comment has been published. Thank you!":copy.success),false);load();
+      input.value="";count.textContent="0 / 2000";setStatus(copy.success,false);load();
     }catch(e){setStatus(copy.failure,true)}finally{submit.disabled=false}
   });
   load(); views();
