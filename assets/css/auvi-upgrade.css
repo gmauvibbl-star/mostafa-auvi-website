@@ -340,3 +340,13 @@ html.dark .action-view > h1:first-of-type::after {
   background-image: url("../img/alpona-divider-cream.svg");
   opacity: 0.5;
 }
+
+/* ===== নতুন হিরো ব্যানার (গাছপালার পটভূমি) ===== */
+.hero-banner::before {
+  background: url('../img/hero-banner-bn.jpg') center / cover no-repeat !important;
+}
+
+/* ===== নতুন হিরো ব্যানার — ইংরেজি পেইজ ===== */
+html[lang="en"] .hero-banner::before {
+  background: url('../img/hero-banner-en.jpg') center / cover no-repeat !important;
+}
