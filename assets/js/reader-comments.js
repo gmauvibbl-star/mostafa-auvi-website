@@ -3,7 +3,7 @@
   if(!slug)return;
   const url=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_URL)||"https://voswrndbxrsaqfzwffhh.supabase.co";
   const key=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_ANON_KEY)||"sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
-  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;">":"&gt;",'"':"&quot;"}[c]));
   const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
   let section=document.getElementById("readerComments");
   if(!section){
@@ -63,4 +63,33 @@
     }catch(e){setStatus("মন্তব্য পাঠানো যায়নি। পরে আবার চেষ্টা করুন।",true)}finally{submit.disabled=false}
   });
   load(); views();
+})();
+
+/* ── Auvi 11-point upgrade bootstrap (auto-injects the upgrade layer on pages
+   that don't carry the static <link>/<script> tags). Safe & idempotent. ── */
+(function () {
+  try {
+    if (window.__auviLoaderBound) return;
+    window.__auviLoaderBound = true;
+    var page = location.pathname.split("/").pop();
+    if (page === "dashboard.html" || page === "en.html") return; /* admin & legacy pages stay untouched */
+    var src = (document.currentScript && document.currentScript.src) || "";
+    if (!src) return;
+    var base = src.replace(/js\/(?:theme|reader-sidebar|reader-comments)\.js(?:\?.*)?$/, "");
+    function go() {
+      if (document.querySelector('script[src*="auvi-upgrade.js"]')) return; /* static layer already present */
+      if (!document.querySelector('link[href*="auvi-upgrade.css"]')) {
+        var l = document.createElement("link");
+        l.rel = "stylesheet";
+        l.href = base + "css/auvi-upgrade.css?v=1.0";
+        document.head.appendChild(l);
+      }
+      var s = document.createElement("script");
+      s.src = base + "js/auvi-upgrade.js?v=1.0";
+      document.head.appendChild(s);
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", go);
+    } else { go(); }
+  } catch (e) { /* silent */ }
 })();
