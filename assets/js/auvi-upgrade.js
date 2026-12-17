@@ -22,7 +22,10 @@
       if (can.indexOf(location.origin) === 0) can = can.slice(location.origin.length);
       var pageInCan = here.substring(here.lastIndexOf("/") + 1);
       if (can.endsWith("/" + pageInCan) || can.endsWith("/")) {
-        return can.replace(new RegExp(pageInCan.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"), "");
+        var base = can.replace(/[^/]*$/, "");
+        /* Canonical URLs for article pages end in /posts/ or /books/.
+           Those folders are not the site root: INDEX paths already include them. */
+        return base.replace(/(?:posts|books)\/$/, "");
       }
       return can.replace(/[^/]*$/, "");
     }
