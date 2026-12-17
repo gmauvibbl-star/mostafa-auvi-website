@@ -389,3 +389,10 @@ html[lang="en"] .hero-banner {
     background-position: 85% top !important;
   }
 }
+
+
+/* ===== Active hero banner: use centered artwork from page-level CSS ===== */
+.hero-banner::before,
+.hero-banner::after {
+  display: none !important;
+}
