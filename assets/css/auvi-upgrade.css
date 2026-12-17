@@ -396,3 +396,34 @@ html[lang="en"] .hero-banner {
 .hero-banner::after {
   display: none !important;
 }
+
+/* ===== Homepage hero: olive fill ONLY in the left and right outer gutters ===== */
+html[lang="bn"] .hero-banner#home,
+html[lang="en"] .hero-banner#home {
+  position: relative !important;
+  overflow: visible !important;
+}
+html[lang="bn"] .hero-banner#home::before,
+html[lang="en"] .hero-banner#home::before,
+html[lang="bn"] .hero-banner#home::after,
+html[lang="en"] .hero-banner#home::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: calc((100vw - 100%)/2) !important;
+  background: #74794a !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+html[lang="bn"] .hero-banner#home::before,
+html[lang="en"] .hero-banner#home::before {
+  right: 100% !important;
+  left: auto !important;
+}
+html[lang="bn"] .hero-banner#home::after,
+html[lang="en"] .hero-banner#home::after {
+  left: 100% !important;
+  right: auto !important;
+}
