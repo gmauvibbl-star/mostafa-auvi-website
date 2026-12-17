@@ -416,6 +416,16 @@
     .post-body h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--red); }
     .post-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
     .post-foot { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+    /* Recent writing: latest six published posts, two cards per row */
+    #recent-writings .posts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    #recent-writings .post-card{min-width:0}
+    #recent-writings .post-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface-warm)}
+    #recent-writings .post-body{padding:16px 18px 18px;text-decoration:none}
+    #recent-writings .post-body h3{color:var(--red)}
+    #recent-writings .post-cat{margin-bottom:7px}
+    #recent-writings .post-foot{margin-top:8px}
+    #recent-writings .recent-posts-loading{grid-column:1/-1;color:var(--muted);padding:18px 0}
+
 
     /* ===== Footer — compact, Dashboard on the right ===== */
     footer {
@@ -642,39 +652,8 @@
         <a href="posts.html?lang=en" class="sec-link">All Posts →</a>
       </div>
 
-      <div class="posts-grid">
-        <article class="post-card">
-          <a class="post-body" href="read.html?slug=chandradwip-writing&amp;lang=en">
-            <div>
-              <span class="post-cat">Upcoming Novel · Chandradwip</span>
-              <h3>Chandradwip: Writing Experience &amp; Research</h3>
-              <p>Notes, sources, and research behind the upcoming historical novel set in Bighai.</p>
-            </div>
-            <div class="post-foot">Chandradwip Series · Mostafa Auvi</div>
-          </a>
-        </article>
-
-        <article class="post-card">
-          <a class="post-body" href="posts/sudurer-odur-duar-en.html">
-            <div>
-              <span class="post-cat">Book Review</span>
-              <h3>Beyond the Itinerary: Review of <em>Sudurer Odur Duar</em></h3>
-              <p>Faruk Moinuddin’s travelogue on history, place, and people — a reading response.</p>
-            </div>
-            <div class="post-foot">Essays &amp; Literary Criticism</div>
-          </a>
-        </article>
-
-        <article class="post-card">
-          <a class="post-body" href="posts/the-rebirth-of-a-hawk.html">
-            <div>
-              <span class="post-cat">Fiction</span>
-              <h3>The Hawk’s Rebirth</h3>
-              <p>An ageing hawk’s long journey through hunger, loss, and time — a story of endurance.</p>
-            </div>
-            <div class="post-foot">Mostafa Auvi · Fiction</div>
-          </a>
-        </article>
+      <div class="posts-grid" id="recent-posts-grid" aria-live="polite">
+        <p class="recent-posts-loading">Loading recent publications…</p>
       </div>
     </section>
 
@@ -714,5 +693,43 @@
 
   <script src="assets/js/auvi-upgrade.js?v=1.0" defer></script>
   <script src="assets/js/theme.js?v=1.0" defer></script>
-</body>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script>
+  (function(){
+    'use strict';
+    var grid=document.getElementById('recent-posts-grid');
+    if(!grid || !window.supabase || !window.supabase.createClient) return;
+    var lang=document.documentElement.lang==='en'?'en':'bn';
+    var url='https://voswrndbxrsaqfzwffhh.supabase.co';
+    var key='sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I';
+    var client=window.supabase.createClient(url,key);
+    function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function date(v){
+      if(!v)return '';
+      var d=new Date(v);if(isNaN(d.getTime()))return '';
+      return new Intl.DateTimeFormat(lang==='en'?'en-GB':'bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(d);
+    }
+    function category(v){
+      var map=lang==='en'?{'fiction':'Fiction','prose':'Fiction','essay':'Essay & Literary Criticism','review':'Book Review','travel':'Travel & Translation','law':'Law & Courts','banking':'Banking & Economics','chandradwip':'Chandradwip'}:{'fiction':'কথাসাহিত্য','prose':'কথাসাহিত্য','essay':'প্রবন্ধ ও সাহিত্যসমালোচনা','review':'বই আলোচনা','travel':'ভ্রমণ ও অনুবাদ সাহিত্য','law':'আইন ও আদালত','banking':'ব্যাংকিং ও অর্থনীতি','chandradwip':'চন্দ্রদ্বীপ'};
+      return map[String(v||'').toLowerCase()]||String(v|| (lang==='en'?'Writing':'লেখা'));
+    }
+    client.from('posts').select('slug,title,excerpt,cover_image,category,published_at,language')
+      .eq('published',true).eq('language',lang)
+      .order('published_at',{ascending:false,nullsFirst:false}).limit(6)
+      .then(function(result){
+        if(result.error)throw result.error;
+        var rows=result.data||[];
+        if(!rows.length){grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'No published posts yet.':'এখনো কোনো লেখা প্রকাশিত হয়নি।')+'</p>';return;}
+        grid.innerHTML=rows.map(function(p){
+          var href='read.html?slug='+encodeURIComponent(p.slug)+(lang==='en'?'&lang=en':'');
+          var cover=p.cover_image?'<img class="post-cover" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="post-cover" role="img" aria-label="'+esc(lang==='en'?'Cover unavailable':'প্রচ্ছদ নেই')+'"></div>';
+          return '<article class="post-card"><a class="post-body" href="'+esc(href)+'">'+cover+'<div><span class="post-cat">'+esc(category(p.category))+'</span><h3>'+esc(p.title||'')+'</h3>'+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+'</div><div class="post-foot">'+esc(date(p.published_at))+'</div></a></article>';
+        }).join('');
+      }).catch(function(err){
+        console.error('Recent posts could not be loaded:',err);
+        grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'Recent publications could not be loaded.':'সাম্প্রতিক লেখা লোড করা যায়নি।')+'</p>';
+      });
+  })();
+  </script>
+  </body>
 </html>
