@@ -10,13 +10,16 @@
   <meta property="og:site_name" content="মোস্তফা অভি" />
   <meta property="og:title" content="মোস্তফা অভি — কথাসাহিত্যিক" />
   <meta property="og:description" content="নতুন প্রকাশনা, প্রকাশিত গ্রন্থ, ঐতিহাসিক উপন্যাস চন্দ্রদ্বীপ ও সাম্প্রতিক লেখা।" />
-  <meta property="og:url" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/" />
+  <meta property="og:url" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/" />
   <meta property="og:image" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/og-image.jpg" />
   <meta property="og:locale" content="bn_BD" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#153624" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}</script>
   <style>
     :root {
       --bg: #f6f3ec;
@@ -29,6 +32,7 @@
       --text: #1f1e1b;
       --muted: #5b574f;
       --border: #dfd7c8;
+      --red: #8a1818;
       --max-w: 1120px;
     }
 
@@ -38,18 +42,19 @@
       font-family: 'Hind Siliguri', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      font-size: 16.5px;
+      line-height: 1.75;
+      font-size: 17px;
     }
 
     h1, h2, h3, .serif {
       font-family: 'Noto Serif Bengali', serif;
-      line-height: 1.32;
+      line-height: 1.35;
     }
 
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
+    /* ===== হেডার ===== */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -60,11 +65,11 @@
     .nav-wrap {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .brand-block .brand-name {
@@ -78,44 +83,44 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
-    nav ul {
+    nav.main-nav ul {
       list-style: none;
       display: flex;
       gap: 20px;
       align-items: center;
       flex-wrap: wrap;
     }
-    nav a {
-      font-size: 0.96rem;
-      font-weight: 500;
+    nav.main-nav a {
+      font-size: 1rem;
+      font-weight: 600;
       color: var(--text);
       padding-bottom: 3px;
       border-bottom: 2px solid transparent;
       transition: all 0.2s;
     }
-    nav a:hover {
+    nav.main-nav a:hover {
       color: var(--forest);
       border-bottom-color: var(--forest);
     }
-    .share-group {
+    /* বড়, চোখে পড়ার মতো ভাষা সুইচার (উপরে ডানে, চাঁদ-বোতামের পাশে) */
+    .header-tools {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--muted);
+      gap: 12px;
     }
-    .share-btn {
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.84rem;
-      cursor: pointer;
+    .auvi-lang-switch { font-size: 1.06rem; }
+    .auvi-lang-switch a {
+      padding: 7px 18px;
+      font-weight: 700;
     }
-    .share-btn:hover { border-color: var(--forest); color: var(--forest); }
+    .auvi-lang-switch a.on {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
+    }
+    .auvi-lang-switch a:not(.on):hover { border-color: var(--forest); color: var(--forest); }
 
-    /* ===== Hero Banner ===== */
+    /* ===== হিরো ব্যানার — পয়েন্ট-ভিত্তিক লেখা + প্রতিকৃতি (মাথা পুরো দৃশ্যমান) ===== */
     .hero-banner {
       position: relative;
       min-height: 480px;
@@ -246,66 +251,55 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
     .btn-forest:hover { background: #296644; }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
+    .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: var(--accent-hover); }
 
-    /* Main Sections */
+    /* ===== মূল অংশ ===== */
     main {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 20px;
+      position: relative;
     }
-    section {
-      padding: 56px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); position: relative; }
     section:last-of-type { border-bottom: none; }
 
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
       gap: 16px;
       flex-wrap: wrap;
     }
-    .sec-head h2 {
-      font-size: 1.75rem;
-      color: var(--forest);
-    }
-    .sec-head .sec-sub {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    .sec-link {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
+    .sec-head h2 { font-size: 1.75rem; color: var(--forest); }
+    .sec-head .sec-sub { font-size: 0.95rem; color: var(--muted); }
+    .sec-link { font-size: 0.94rem; font-weight: 600; color: var(--accent); }
     .sec-link:hover { text-decoration: underline; }
 
-    /* Bookshelf Showcase & 3-Col Grid */
+    /* প্রতিটি সেকশন-শিরোনামের নিচে আল্পনা ফুলকি */
+    .sec-head::after,
+    .chandradwip-top::after {
+      content: '';
+      display: block;
+      width: min(320px, 68vw);
+      height: 28px;
+      margin-top: 8px;
+      background: url('assets/img/alpona-divider.svg') no-repeat 50% 50% / contain;
+      opacity: 0.8;
+    }
+
+    /* ===== বইয়ের তাক ===== */
     .books-showcase-banner {
-      margin-bottom: 28px;
+      margin: 26px 0 28px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface);
     }
-    .books-showcase-banner img {
-      width: 100%;
-      max-height: 430px;
-      object-fit: cover;
-    }
+    .books-showcase-banner img { width: 100%; max-height: 430px; object-fit: cover; }
 
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    .books-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .book-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -314,22 +308,48 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    /* বই-কার্ডের কোণে আল্পনা পাখা */
+    .book-card::before {
+      content: '';
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 120px;
+      height: 120px;
+      background: url('assets/img/alpona-corner.svg') no-repeat 50% 50% / contain;
+      opacity: 0.28;
+      transform: rotate(180deg);
+      pointer-events: none;
     }
     .book-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
     .book-meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
     .book-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
 
-    /* Chandradwip Featured Band */
+    /* ===== চন্দ্রদ্বীপ ব্যান্ড ===== */
     .chandradwip-panel {
       background: var(--surface-warm);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 36px;
+      position: relative;
+      overflow: hidden;
     }
-    .chandradwip-top {
-      text-align: center;
-      margin-bottom: 28px;
+    .chandradwip-panel::before,
+    .chandradwip-panel::after {
+      content: '';
+      position: absolute;
+      width: min(200px, 24vw);
+      height: min(200px, 24vw);
+      background: url('assets/img/alpona-corner.svg') no-repeat 50% 50% / contain;
+      opacity: 0.35;
+      pointer-events: none;
     }
+    .chandradwip-panel::before { left: -8px; top: -8px; }
+    .chandradwip-panel::after { right: -8px; top: -8px; transform: scale(-1, 1); }
+    .chandradwip-top { text-align: center; margin-bottom: 28px; }
     .chandradwip-badge {
       display: inline-block;
       font-size: 0.84rem;
@@ -340,18 +360,13 @@
     }
     .chandradwip-top h2 { font-size: 2rem; color: var(--text); }
     .chandradwip-top p { color: var(--muted); font-size: 1rem; margin-top: 4px; }
-
     .chandradwip-body {
       display: grid;
       grid-template-columns: 1.45fr 0.85fr;
       gap: 32px;
       align-items: start;
     }
-    .chandradwip-copy p {
-      margin-bottom: 14px;
-      color: var(--text);
-      font-size: 0.98rem;
-    }
+    .chandradwip-copy p { margin-bottom: 14px; color: var(--text); font-size: 0.98rem; }
     .chandradwip-aside {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -367,13 +382,7 @@
       margin-bottom: 16px;
       display: block;
     }
-    .sub-links {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-      font-size: 0.92rem;
-    }
+    .sub-links { display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 0.92rem; }
     .sub-links a {
       padding: 7px 10px;
       background: var(--bg);
@@ -383,12 +392,8 @@
     }
     .sub-links a:hover { background: var(--surface-warm); }
 
-    /* Recent Publications 3-Col Grid */
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    /* ===== সাম্প্রতিক লেখা — শুধু লেখার শিরোনাম লাল ===== */
+    .posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .post-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -404,16 +409,18 @@
     }
     .post-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .post-cat { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: block; }
-    .post-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    /* শুধুমাত্র লেখার শিরোনাম লাল — বডি টেক্সট কখনো লাল নয় */
+    .post-body h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--red); }
     .post-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
     .post-foot { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
 
-    /* Footer */
+    /* ===== ফুটার — চওড়া নয়, ডানে Dashboard ===== */
     footer {
       background: var(--forest-dark);
       color: #e6efe9;
-      padding: 28px 20px;
+      padding: 22px 20px;
       margin-top: 24px;
+      position: relative;
     }
     .footer-wrap {
       max-width: var(--max-w);
@@ -425,8 +432,41 @@
       flex-wrap: wrap;
       font-size: 0.9rem;
     }
-    .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
     .footer-nav a:hover { text-decoration: underline; }
+    .auvi-ft-dash {
+      margin-left: auto;
+      font-weight: 700;
+      color: #e3c883;
+      border-bottom: 1px dashed rgba(227, 200, 131, 0.6);
+    }
+
+    /* ===== নাইট-মোড (theme.js / inline snippet html.dark বসায়) ===== */
+    html.dark {
+      --bg: #12100c;
+      --surface: #1b1813;
+      --surface-warm: #211d16;
+      --text: #e8e2d4;
+      --muted: #a89f8c;
+      --border: #3a3226;
+      --forest: #7fb593;
+      --forest-dark: #0c0a07;
+      --accent: #d4a15f;
+      --red: #e0908f;
+    }
+    html.dark body { background: var(--bg); color: var(--text); }
+    html.dark .hero-banner { background: #0c0a07; }
+    html.dark .btn-forest { background: #2c5a40; }
+    html.dark .btn-accent { background: #8a5a26; }
+    html.dark .chandradwip-cover { box-shadow: 0 14px 28px rgba(0, 0, 0, 0.6); }
+    html.dark .post-card:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); }
+    html.dark footer { background: #0c0a07; }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 0; background: var(--forest);
+      color: #fff; padding: 8px 14px; z-index: 100; border-radius: 0 0 6px 0;
+    }
+    .skip-link:focus { left: 0; }
 
     @media (max-width: 900px) {
       .books-grid, .posts-grid, .chandradwip-body { grid-template-columns: 1fr; }
@@ -442,10 +482,14 @@
       .hero-points { text-align: left; }
       .hero-cta { justify-content: center; }
       .hero-figure { width: min(285px, 76vw); }
+      .auvi-lang-switch { order: 3; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/auvi-upgrade.css?v=1.0" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">মূল লেখায় যান</a>
+
   <header>
     <div class="nav-wrap">
       <div class="brand-block">
@@ -453,7 +497,7 @@
         <span class="brand-role">কথাসাহিত্যিক</span>
       </div>
 
-      <nav aria-label="মূল মেনু">
+      <nav class="main-nav" aria-label="মূল মেনু">
         <ul>
           <li><a href="#home">হোম</a></li>
           <li><a href="posts.html">সব লেখা</a></li>
@@ -463,10 +507,12 @@
         </ul>
       </nav>
 
-      <div class="share-group">
-        <a href="index-en.html" class="share-btn" lang="en">English</a>
-        <span>শেয়ার করুন</span>
-        <button type="button" class="share-btn" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href).then(()=>alert('লিংক কপি হয়েছে'))">লিংক</button>
+      <div class="header-tools">
+        <div class="auvi-lang-switch" aria-label="ভাষা">
+          <a href="index.html" class="on" lang="bn">বাংলা</a>
+          <a href="index-en.html" lang="en">English</a>
+        </div>
+        <span class="theme-toggle-slot"></span>
       </div>
     </div>
   </header>
@@ -494,8 +540,8 @@
     </div>
   </section>
 
-  <main>
-    <!-- Published Bookshelf -->
+  <main id="main-content">
+    <!-- প্রকাশিত গ্রন্থ -->
     <section id="bookshelf">
       <div class="sec-head">
         <div>
@@ -539,7 +585,7 @@
       </div>
     </section>
 
-    <!-- Chandradwip Upcoming Novel -->
+    <!-- চন্দ্রদ্বীপ -->
     <section id="chandradwip">
       <div class="chandradwip-panel">
         <div class="chandradwip-top">
@@ -579,7 +625,7 @@
       </div>
     </section>
 
-    <!-- Recent Publications -->
+    <!-- সাম্প্রতিক লেখা -->
     <section id="recent-writings">
       <div class="sec-head">
         <div>
@@ -625,7 +671,7 @@
       </div>
     </section>
 
-    <!-- Author Bio -->
+    <!-- লেখক পরিচিতি -->
     <section id="author-bio">
       <div class="sec-head">
         <div>
@@ -652,9 +698,14 @@
         <a href="posts.html">সব লেখা</a>
         <a href="#chandradwip">চন্দ্রদ্বীপ</a>
         <a href="#bookshelf">বই ও প্রকাশনা</a>
+        <a href="privacy.html">গোপনীয়তা</a>
         <a href="mailto:mostafaauvi@gmail.com">mostafaauvi@gmail.com</a>
+        <a href="dashboard.html" class="auvi-ft-dash">ড্যাশবোর্ড</a>
       </div>
     </div>
   </footer>
+
+  <script src="assets/js/auvi-upgrade.js?v=1.0" defer></script>
+  <script src="assets/js/theme.js?v=1.0" defer></script>
 </body>
 </html>
