@@ -4,11 +4,13 @@
   const url=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_URL)||"https://voswrndbxrsaqfzwffhh.supabase.co";
   const key=(window.SITE_CONFIG&&window.SITE_CONFIG.SUPABASE_ANON_KEY)||"sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
   function esc(v){var t=String(v??"");var out="";for(var i=0;i<t.length;i++){var ch=t.charAt(i);if(ch==="&"){out+="&amp;";}else if(ch==="<"){out+="&lt;";}else if(ch===">"){out+="&gt;";}else if(ch==='"'){out+="&quot;";}else{out+=ch;}}return out;}
-  const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+  const isEnglish=(document.documentElement.lang||"").toLowerCase().startsWith("en") || /-en$/.test(slug);
+  const bn=n=>isEnglish?String(n):String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+  const copy=isEnglish?{heading:"Readers’ Voices",intro:"Share your thoughts on this piece. No sign-in required.",name:"Your Name",namePlaceholder:"Enter your name",comment:"Your Comment",commentPlaceholder:"Write your thoughts about this piece…",guideline:"Please keep comments respectful and relevant.",website:"Website",publish:"Post Comment",listTitle:"Reader Comments",loading:"Loading comments…",empty:"No comments yet. Be the first to leave one.",loadError:"Comments could not be loaded. Please try again later.",required:"Please enter both your name and comment.",sending:"Submitting your comment…",success:"Your comment has been published. Thank you!",failure:"Your comment could not be submitted. Please try again later.",views:"Views",count:"Comments",dateLocale:"en-GB"}:{heading:"পাঠকের কথা",intro:"লেখাটি নিয়ে আপনার ভাবনা জানাতে পারেন। সাইন ইন লাগবে না।",name:"আপনার নাম",namePlaceholder:"নাম লিখুন",comment:"আপনার মন্তব্য",commentPlaceholder:"লেখাটি পড়ে আপনার মতামত লিখুন…",guideline:"শালীন ও বিষয়ভিত্তিক মন্তব্য করুন।",website:"ওয়েবসাইট",publish:"মন্তব্য প্রকাশ করুন",listTitle:"পাঠকের মন্তব্য",loading:"মন্তব্য লোড হচ্ছে…",empty:"এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনিই করুন।",loadError:"মন্তব্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।",required:"নাম ও মন্তব্য দুটোই লিখুন।",sending:"মন্তব্য পাঠানো হচ্ছে…",success:"আপনার মন্তব্য প্রকাশিত হয়েছে। ধন্যবাদ!",failure:"মন্তব্য পাঠানো যায়নি। পরে আবার চেষ্টা করুন।",views:"পাঠকসংখ্যা",count:"পাঠকের মন্তব্য",dateLocale:"bn-BD"};
   let section=document.getElementById("readerComments");
   if(!section){
     section=document.createElement("section"); section.className="reader-comments"; section.id="readerComments";
-    section.innerHTML='<div class="reader-comments-inner"><div class="comments-heading"><span class="comments-kicker">Readers\' voices</span><h2>পাঠকের কথা</h2><p>লেখাটি নিয়ে আপনার ভাবনা জানাতে পারেন। সাইন ইন লাগবে না।</p></div><form id="commentForm" class="comment-form"><label for="commentName">আপনার নাম</label><input id="commentName" maxlength="60" required placeholder="নাম লিখুন"><label for="commentText">আপনার মন্তব্য</label><textarea id="commentText" rows="5" maxlength="2000" required placeholder="লেখাটি পড়ে আপনার মতামত লিখুন…"></textarea><div class="comment-help-row"><span>শালীন ও বিষয়ভিত্তিক মন্তব্য করুন।</span><span id="commentCount">০ / ২০০০</span></div><label class="comment-honeypot" for="commentWebsite">ওয়েবসাইট</label><input class="comment-honeypot" id="commentWebsite" type="text" tabindex="-1" autocomplete="off"><div class="comment-form-bottom"><span id="commentStatus"></span><button type="submit" id="commentSubmit">মন্তব্য প্রকাশ করুন</button></div></form><div class="comments-list"><h3 class="comments-list-title">পাঠকের মন্তব্য</h3><div id="commentsList"><p class="comments-loading">মন্তব্য লোড হচ্ছে…</p></div></div></div>';
+    section.innerHTML='<div class="reader-comments-inner"><div class="comments-heading"><span class="comments-kicker">Readers\' voices</span><h2>'+copy.heading+'</h2><p>'+copy.intro+'</p></div><form id="commentForm" class="comment-form"><label for="commentName">'+copy.name+'</label><input id="commentName" maxlength="60" required placeholder="'+copy.namePlaceholder+'"><label for="commentText">'+copy.comment+'</label><textarea id="commentText" rows="5" maxlength="2000" required placeholder="'+copy.commentPlaceholder+'"></textarea><div class="comment-help-row"><span>'+copy.guideline+'</span><span id="commentCount">0 / 2000</span></div><label class="comment-honeypot" for="commentWebsite">'+copy.website+'</label><input class="comment-honeypot" id="commentWebsite" type="text" tabindex="-1" autocomplete="off"><div class="comment-form-bottom"><span id="commentStatus"></span><button type="submit" id="commentSubmit">'+copy.publish+'</button></div></form><div class="comments-list"><h3 class="comments-list-title">'+copy.listTitle+'</h3><div id="commentsList"><p class="comments-loading">'+copy.loading+'</p></div></div></div>'
     const article=document.querySelector(".article-body,.article");
     const back=document.querySelector(".back");
     if(article) article.insertAdjacentElement("afterend",section);
@@ -18,7 +20,7 @@
   const article=document.querySelector(".article-body,.article");
   if(article && !document.getElementById("readerStats")){
     const stats=document.createElement("div"); stats.id="readerStats"; stats.className="reader-stats";
-    stats.innerHTML='<a href="#readerComments"><span class="reader-stats-label">পাঠকসংখ্যা</span> <strong id="readerViewCount">…</strong><span class="reader-stats-sep">·</span><span>পাঠকের মন্তব্য</span> <strong id="readerCommentCount">…</strong><span class="reader-stats-arrow">↓</span></a>';
+    stats.innerHTML='<a href="#readerComments"><span class="reader-stats-label">'+copy.views+'</span> <strong id="readerViewCount">…</strong><span class="reader-stats-sep">·</span><span>'+copy.count+'</span> <strong id="readerCommentCount">…</strong><span class="reader-stats-arrow">↓</span></a>';
     // শিরোনাম ও তারিখ-লেখক লাইনের ঠিক নিচে বসানো (আগে পুরো লেখার নিচে ছিল)
     const metaEl=article.querySelector(".meta")||article.querySelector(".title");
     if(metaEl) metaEl.insertAdjacentElement("afterend",stats);
@@ -32,16 +34,16 @@
   const hp=document.getElementById("commentWebsite"), count=document.getElementById("commentCount");
   if(!form)return;
   const setStatus=(s,e)=>{status.textContent=s;status.style.color=e?"#9b2c2c":"#6B5A48"};
-  input.addEventListener("input",()=>count.textContent=bn(input.value.length)+" / ২০০০");
+  input.addEventListener("input",()=>count.textContent=bn(input.value.length)+" / 2000");
   async function load(){
     try{
       const r=await fetch(url+"/rest/v1/comments?select=id,author_name,comment_text,created_at&post_slug=eq."+encodeURIComponent(slug)+"&order=created_at.desc&limit=100",{headers:{apikey:key,Authorization:"Bearer "+key}});
       if(!r.ok)throw new Error("load");
       const data=await r.json();
       const cc=document.getElementById("readerCommentCount"); if(cc)cc.textContent=bn(data.length);
-      if(!data.length){list.innerHTML='<p class="comments-empty">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনিই করুন।</p>';return;}
-      list.innerHTML=data.map(x=>'<article class="reader-comment"><div class="reader-comment-head"><span class="reader-comment-name">'+esc(x.author_name)+'</span><time class="reader-comment-date">'+esc(new Date(x.created_at).toLocaleDateString("bn-BD",{year:"numeric",month:"short",day:"numeric"}))+'</time></div><div class="reader-comment-text">'+esc(x.comment_text)+'</div></article>').join("");
-    }catch(e){const cc=document.getElementById("readerCommentCount");if(cc)cc.textContent="০";list.innerHTML='<p class="comments-empty">মন্তব্য লোড করা যায়নি। পরে আবার চেষ্টা করুন।</p>';}
+      if(!data.length){list.innerHTML='<p class="comments-empty">'+copy.empty+'</p>';return;}
+      list.innerHTML=data.map(x=>'<article class="reader-comment"><div class="reader-comment-head"><span class="reader-comment-name">'+esc(x.author_name)+'</span><time class="reader-comment-date">'+esc(new Date(x.created_at).toLocaleDateString(copy.dateLocale,{year:"numeric",month:"short",day:"numeric"}))+'</time></div><div class="reader-comment-text">'+esc(x.comment_text)+'</div></article>').join("");
+    }catch(e){const cc=document.getElementById("readerCommentCount");if(cc)cc.textContent="০";list.innerHTML='<p class="comments-empty">'+copy.loadError+'</p>';}
   }
   async function views(){
     try{
@@ -54,13 +56,13 @@
   }
   form.addEventListener("submit",async e=>{
     e.preventDefault(); const n=name.value.trim(), t=input.value.trim();
-    if(hp.value.trim()){form.reset();return;} if(!n||!t){setStatus("নাম ও মন্তব্য দুটোই লিখুন।",true);return;}
-    submit.disabled=true;setStatus("মন্তব্য পাঠানো হচ্ছে…",false);
+    if(hp.value.trim()){form.reset();return;} if(!n||!t){setStatus(copy.required,true);return;}
+    submit.disabled=true;setStatus(copy.sending,false);
     try{
       const r=await fetch(url+"/functions/v1/comments",{method:"POST",headers:{"Content-Type":"application/json",apikey:key},body:JSON.stringify({slug,name:n,comment:t,website:hp.value})});
       const out=await r.json().catch(()=>({})); if(!r.ok)throw new Error(out.error||"submit");
-      input.value="";count.textContent="০ / ২০০০";setStatus(out.message||"আপনার মন্তব্য প্রকাশিত হয়েছে। ধন্যবাদ!",false);load();
-    }catch(e){setStatus("মন্তব্য পাঠানো যায়নি। পরে আবার চেষ্টা করুন।",true)}finally{submit.disabled=false}
+      input.value="";count.textContent="0 / 2000";setStatus(out.message||(isEnglish?"Your comment has been published. Thank you!":copy.success),false);load();
+    }catch(e){setStatus(copy.failure,true)}finally{submit.disabled=false}
   });
   load(); views();
 })();
