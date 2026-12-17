@@ -46,7 +46,7 @@
         document.head.appendChild(l);
       }
       var s = document.createElement("script");
-      s.src = base + "js/auvi-upgrade.js?v=1.0";
+      s.src = base + "js/auvi-upgrade.js?v=20261218-1";
       document.head.appendChild(s);
     }
     if (document.readyState === "loading") {
