@@ -1,9 +1,9 @@
-/* ════════════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════════
  * auvi-upgrade.js — v1.0 (2026-12-17)
  * ১১-দফা উন্নয়ন: ভাষা সুইচার · শেয়ার-রেল · পাঠ-পার্শ্ববার (ভাষা-সংগত)
  * · ফুটার Dashboard লিংক · ভাষা-সংগত লিংক · নাইট-মোড বুস্টার
  * Safe on every page; complements theme.js (same auvi-theme storage).
- * ════════════════════════════════════════════════════════════════════ */
+ * ══════════════════════════════════════════════════════════════════ */
 (function () {
   "use strict";
   if (window.__auviUpgradeBooted) return; /* idempotence guard */
@@ -41,6 +41,7 @@
     ["বেড়ালের কোয়ারেন্টাইন — মহামারিকালীন গল্পগ্রন্থ | মোস্তফা অভি","/books/beraler-quarantine.html",null,null],
     ["সিএস খতিয়ান ও একটি মামলার ইতিবৃত্ত — আইন ও ভূমি-রেকর্ড বিষয়ক সাহিত্যিক আখ্যান | মোস্তফা অভি","/books/cs-khotiyan-o-ekti-mamlar-itibrityo.html",null,null],
     [null,null,"The Circle of Shadows","/posts/The-circle-of-shadows.html"],
+    ["১০০ টাকার অরেজিস্ট্রিকৃত দলিল","/posts/100-takar-unregistered-deed.html",null,null],
     [null,null,"Abdullah: A Story of an Age Awakening to Itself","/posts/abdullah-a-story-of-an-age-awakening.html"],
     ["আবদুল্লাহ: এক যুগের আত্মজাগরণের গল্প","/posts/abdullah-upannyas-akter-juger-atmojagoron.html",null,null],
     [null,null,"AI in World Literature: Authorship, Ownership, and Literature’s New Crisis","/posts/ai-in-world-literature-authorship-ownership-and-literatures-new-crisis.html"],
@@ -54,8 +55,11 @@
     [null,null,"Clouds and Sunshine: Separation and the Possibility of Return On Rabindranath Tagore’s “Megh O Roudra”","/posts/clouds-and-sunshine.html"],
     ["এগারো মিনিটের বাইরে: শরীর, প্রেম ও ঈশ্বরের খোঁজে মারিয়া","/posts/eleven-minutes-beyond-maria.html",null,null],
     ["হেমিংওয়ে: প্রেম, যুদ্ধ আর শব্দের এক বর্ণাঢ্য জীবন","/posts/hemingway-prem-juddha-o-shobder-ontorale.html",null,null],
+    [null,null,"Hemingway: Love, War and the World Beyond Words","/posts/hemingway-love-war-and-the-world-beyond-words.html"],
+    [null,null,"The History of Bengal’s Soil, Land Deeds and Hunger","/posts/history-of-bengal-peasantry-land-rights-and-famine.html"],
+    ["বাঙলার মাটি, দলিল ও ক্ষুধার ইতিহাস","/posts/বাংলার-কৃষক-ভূমি-ও-দুর্ভিক্ষের-ইতিহাস.html",null,null],
     [null,null,"Human Faces Within Stone: My Life by Sergei Konenkov","/posts/human-faces-within-stone.html"],
-    [null,null,"Innocent Eréndira and Her Heartless Grandmother: A Story of Debt, Love and Freedom","/posts/innocent-erendira-heartless-grandmother.html"],
+    [null,null,"Innocent Eréndira and Her Heartless Grandmother: A Story of Debt, Love and Freedom","/posts/Innocent-Eréndira-and-Her-Heartless-Grandmother.html"],
     ["মেঘ ও রৌদ্র: রবীন্দ্রগল্পের এক অন্তর্লীন বেদনা","/posts/megh-o-roudra-rabindranath.html",null,null],
     ["মশারি: দারিদ্র্য, অসহায়ত্ব ও বেঁচে থাকার গল্প","/posts/moshari-prashanta-mridha.html",null,null],
     ["শেকড়ের টান","/posts/mostafa-auvi-bn.html",null,null],
@@ -64,6 +68,7 @@
     [null,null,"One Hundred Years of Solitude: Memory, Destiny and the Fall of Macondo","/posts/one-hundred-years-of-solitude-memory-destiny-macondo.html"],
     ["নিঃসঙ্গতার একশ বছর: স্মৃতি, নিয়তি ও মাকোন্দোর বিলুপ্তি","/posts/one-hundred-years-of-solitude-review.html",null,null],
     ["সের্গেই কনিওনকভের ‘আমার জীবন’ : স্মৃতি, শিল্প, বিপ্লব ও মানুষের মুক্তির আকাঙ্ক্ষা","/posts/pathorer-bhetor-manusher-mukh.html",null,null],
+    ["সরলা এরেন্দিরা ও তার ভয়ংকরী দাদিমা: ঋণ, ভালোবাসা ও মুক্তির গল্প","/posts/sarala-erendira-o-tar-bhoyongkori-dadima.html",null,null],
     [null,null,"Haruki Murakami’s “Samsa in Love”: A Story of Becoming Human","/posts/samsa-in-love-kafka-metamorphosis.html"],
     ["বই আলোচনা","/posts/sudurer-odur-duar-bn.html",null,null],
     [null,null,"Beyond the Itinerary: A Review of Faruk Moinuddin’s Sudurer Odur Duar (“Near Doors of Distant Lands”)","/posts/sudurer-odur-duar-en.html"],
