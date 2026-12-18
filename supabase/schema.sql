@@ -42,16 +42,26 @@ alter table public.posts add column if not exists cover_image text;
 alter table public.posts add column if not exists parent_category text;
 alter table public.posts add column if not exists subcategory text;
 
+-- Subscribers table.
+-- NOTE (2026-12-18 audit): the LIVE database stores the raw random tokens in
+-- `confirmation_token` / `unsubscribe_token` (plain text). The *_hash columns
+-- described by earlier revisions of this file never existed on the live
+-- project, which is why the previously deployed Edge Functions failed with
+-- Postgres 42703 ("column does not exist") and every subscription flow broke.
+-- The Edge Functions now detect the column layout at request time and work
+-- with either schema, so this file is kept in sync with the live table.
+-- Do NOT rename or drop these columns without updating the functions.
 create table if not exists public.subscribers (
   id uuid primary key default gen_random_uuid(),
   email text not null unique,
-  confirmation_token_hash text,
-  unsubscribe_token_hash text,
+  confirmation_token text,
+  unsubscribe_token text,
   confirmed_at timestamptz,
   unsubscribed_at timestamptz,
   created_at timestamptz not null default now()
 );
-alter table public.subscribers add column if not exists unsubscribe_token_hash text;
+alter table public.subscribers add column if not exists confirmation_token text;
+alter table public.subscribers add column if not exists unsubscribe_token text;
 alter table public.subscribers add column if not exists unsubscribed_at timestamptz;
 
 alter table public.admin_users enable row level security;
@@ -145,3 +155,17 @@ alter table public.admin_users add column if not exists role text default 'autho
 alter table public.posts add column if not exists meta_description text;
 alter table public.posts add column if not exists canonical_url text;
 create index if not exists idx_admin_users_role on public.admin_users(role) where role is not null;
+
+-- ============================================================
+-- Live-only tables (exist in the Supabase project, documented 2026-12-18)
+-- ============================================================
+-- public.subscription_rate_limits + public.consume_subscription_rate_limit():
+--   anti-abuse rate limiter used by the subscription Edge Function. Defined in
+--   supabase/migrations/20261109_subscription_rate_limit.sql; MUST be applied
+--   in the Supabase SQL Editor (it was missing on live as of 2026-12-18).
+-- public.newsletter_subscribers: legacy, empty. Do not drop without verifying
+--   no code references it; nothing in this repository writes to it.
+-- public.post_notifications: legacy notification queue. Not used by the
+--   current publish-notification implementation.
+-- public.posts_pre_migration_004 (14 rows): pre-migration backup. DO NOT DROP
+--   until its contents have been verified against public.posts.
