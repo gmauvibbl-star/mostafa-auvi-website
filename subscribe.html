@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Mostafa Auvi — Fiction Writer & Literary Critic. Official Author Website.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ইমেইল সাবস্ক্রিপশন | Mostafa Auvi">
-<meta name="twitter:description" content="নতুন লেখা ও বই প্রকাশের আপডেট সরাসরি ইমেলে পেতে সাবস্ক্রাইব করুন।">
+<meta name="twitter:description" content="নতুন লেখা ও বই প্রকাশের আপডেট সরাসরি ইমেইলে পেতে সাবস্ক্রাইব করুন।">
 <meta name="twitter:image" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/og-image.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"ইমেইল সাবস্ক্রিপশন — Mostafa Auvi","url":"https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe.html","description":"Mostafa Auvi-এর নতুন লেখা ও বই প্রকাশের আপডেট ইমেইলে পেতে সাবস্ক্রাইব করুন।"}
@@ -45,6 +45,12 @@
 <link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
 
 <link rel="stylesheet" href="assets/css/site-unified.css?v=20261205">
+<style>
+/* Honeypot: removed from the layout (not display:none, so naive bots that
+   skip hidden fields still fill it) but unreachable by real users. */
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.turnstile-widget{margin:0 0 14px}
+</style>
 </head>
 <body class="subscribe-page auvi-unified">
 <header class="auvi-hd">
@@ -75,10 +81,13 @@
   <p class="intro">নতুন লেখা প্রকাশিত হলে ইমেইলে খবর পেতে সাবস্ক্রাইব করুন। সাবস্ক্রিপশন নিশ্চিত করার জন্য একটি ইমেইল পাঠানো হবে। যেকোনো সময় আনসাবস্ক্রাইব করতে পারবেন।</p>
   <div class="card">
     <form id="subscribeForm">
+      <div class="hp-field" aria-hidden="true"><label for="website">এই ঘর খালি রাখুন</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <label for="email">আপনার ইমেইল ঠিকানা</label>
       <input id="email" type="email" required autocomplete="email" placeholder="you@example.com" maxlength="254">
+      <div id="turnstileWidget" class="turnstile-widget" aria-label="CAPTCHA যাচাই"></div>
       <button type="submit" id="subscribeBtn">সাবস্ক্রাইব করুন</button>
     </form>
+    <p style="font-size:.92rem;margin-top:14px;opacity:.85">সাবস্ক্রাইব করলে আপনি <a href="privacy.html">প্রাইভেসি পলিসি</a>-তে সম্মত হচ্ছেন। আপনার ইমেইল শুধু নতুন লেখার আপডেট পাঠানোর কাজে ব্যবহৃত হবে।</p>
     <div class="status" id="subscribeStatus" role="status" aria-live="polite"></div>
   </div>
   <section class="subscription-details" aria-labelledby="subscription-details-title">
@@ -120,6 +129,34 @@
 <script>
 const SUPABASE_URL = "https://voswrndbxrsaqfzwffhh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_lsz4V4nlZIbrFKi43YhOEg_m_pf0E5I";
+
+// Cloudflare Turnstile: paste the public site key of your widget here after
+// creating one at https://dash.cloudflare.com/?to=/:account/turnstile
+// The matching TURNSTILE_SECRET_KEY must be stored in the Supabase Edge
+// Function secrets. Until a real key is set, the widget stays hidden and the
+// server-side CAPTCHA check is skipped (the honeypot still blocks naive bots).
+const TURNSTILE_SITE_KEY = "YOUR_TURNSTILE_SITE_KEY";
+let turnstileWidgetId = null;
+if (TURNSTILE_SITE_KEY && TURNSTILE_SITE_KEY !== "YOUR_TURNSTILE_SITE_KEY") {
+  const turnstileScript = document.createElement('script');
+  turnstileScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  turnstileScript.async = true;
+  turnstileScript.defer = true;
+  turnstileScript.onload = () => {
+    if (window.turnstile) {
+      turnstileWidgetId = window.turnstile.render('#turnstileWidget', {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'auto'
+      });
+    }
+  };
+  document.head.appendChild(turnstileScript);
+}
+// Turnstile tokens are single-use: reset the widget after a failed attempt so
+// the next submit gets a fresh token instead of failing siteverify again.
+function resetTurnstile() {
+  if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+}
 
 function showStatus(elemId, message, type) {
   const el = document.getElementById(elemId);
@@ -184,16 +221,18 @@ document.getElementById('subscribeForm').addEventListener('submit', async (e) =>
   showStatus('subscribeStatus', '<span class="spinner"></span> পাঠানো হচ্ছে…', 'processing');
 
   try {
-    const { ok, data } = await callSubscription('subscribe', { email: email });
+    const { ok, data } = await callSubscription('subscribe', { email: email, website: document.getElementById('website')?.value || '', captchaToken: (window.turnstile && turnstileWidgetId !== null) ? window.turnstile.getResponse(turnstileWidgetId) : '' });
     if (ok) {
       showStatus('subscribeStatus', data.message || 'সাবস্ক্রিপশনের জন্য ধন্যবাদ। আপনার ইমেইলে নিশ্চিতকরণ লিংক পাঠানো হয়েছে।', 'success');
       emailInput.value = '';
     } else {
       // Handle specific error messages from server (including "already subscribed")
       showStatus('subscribeStatus', data.error || 'সাবস্ক্রিপশন সম্পন্ন হয়নি। আবার চেষ্টা করুন।', 'error');
+      resetTurnstile();
     }
   } catch (err) {
     showStatus('subscribeStatus', 'সাবস্ক্রিপশন সম্পন্ন হয়নি। আবার চেষ্টা করুন।', 'error');
+    resetTurnstile();
   } finally {
     btn.disabled = false;
     btn.textContent = origText;

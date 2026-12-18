@@ -38,7 +38,6 @@
 
 
 
-
 <script>(function(){try{var t=localStorage.getItem('auvi-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +45,12 @@
 <link rel="stylesheet" href="assets/css/theme-pro.css?v=1.0">
 
 <link rel="stylesheet" href="assets/css/site-unified.css?v=20261205">
+<style>
+/* Honeypot: removed from the layout (not display:none, so naive bots that
+   skip hidden fields still fill it) but unreachable by real users. */
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.turnstile-widget{margin:0 0 14px}
+</style>
 </head>
 <body class="subscribe-page auvi-unified">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -150,6 +155,12 @@ if (TURNSTILE_SITE_KEY && TURNSTILE_SITE_KEY !== "YOUR_TURNSTILE_SITE_KEY") {
   document.head.appendChild(turnstileScript);
 }
 
+// Turnstile tokens are single-use: reset the widget after a failed attempt so
+// the next submit gets a fresh token instead of failing siteverify again.
+function resetTurnstile() {
+  if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+}
+
 function showStatus(elemId, message, type) {
   const el = document.getElementById(elemId);
   el.className = 'status visible ' + type;
@@ -210,9 +221,11 @@ document.getElementById('subscribeForm').addEventListener('submit', async (e) =>
       emailInput.value = '';
     } else {
       showStatus('subscribeStatus', data.error || 'Subscription could not be completed. Please try again.', 'error');
+      resetTurnstile();
     }
   } catch (err) {
     showStatus('subscribeStatus', 'Subscription could not be completed. Please try again.', 'error');
+    resetTurnstile();
   } finally {
     btn.disabled = false;
     btn.textContent = origText;
