@@ -2,27 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/index-en.html" />
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/index-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/index-en.html" />
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts.html</loc>
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/about-en.html" />
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/about-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/about-en.html" />
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/privacy-en.html" />
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/privacy-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/privacy-en.html" />
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe-en.html" />
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/subscribe-en.html" />
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/</loc>
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/books/bajpakhir-punorjonmo.html</loc>
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/books/cs-khotiyan-o-ekti-mamlar-itibrityo.html</loc>
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/books/beraler-quarantine.html</loc>
   </url>
   <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-writing.html</loc>
@@ -178,15 +209,43 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/samsa-in-love-kafka-metamorphosis.html" />
   </url>
   <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/history-of-bengal-peasantry-land-rights-and-famine.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%B0-%E0%A6%95%E0%A7%83%E0%A6%B7%E0%A6%95-%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF-%E0%A6%93-%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%B0-%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/history-of-bengal-peasantry-land-rights-and-famine.html" />
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%B0-%E0%A6%95%E0%A7%83%E0%A6%B7%E0%A6%95-%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF-%E0%A6%93-%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%B0-%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%B0-%E0%A6%95%E0%A7%83%E0%A6%B7%E0%A6%95-%E0%A6%AD%E0%A7%82%E0%A6%AE%E0%A6%BF-%E0%A6%93-%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%87%E0%A6%B0-%E0%A6%87%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B8.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/history-of-bengal-peasantry-land-rights-and-famine.html" />
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/Innocent-Er%C3%A9ndira-and-Her-Heartless-Grandmother.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/sarala-erendira-o-tar-bhoyongkori-dadima.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/Innocent-Er%C3%A9ndira-and-Her-Heartless-Grandmother.html" />
+  </url>
+  <url>
     <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/sarala-erendira-o-tar-bhoyongkori-dadima.html</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/sarala-erendira-o-tar-bhoyongkori-dadima.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/innocent-erendira-heartless-grandmother.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/Innocent-Er%C3%A9ndira-and-Her-Heartless-Grandmother.html" />
   </url>
   <url>
-    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/innocent-erendira-heartless-grandmother.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/sarala-erendira-o-tar-bhoyongkori-dadima.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/innocent-erendira-heartless-grandmother.html" />
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/hemingway-love-war-and-the-world-beyond-words.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/hemingway-prem-juddha-o-shobder-ontorale.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/hemingway-love-war-and-the-world-beyond-words.html" />
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/hemingway-prem-juddha-o-shobder-ontorale.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/hemingway-prem-juddha-o-shobder-ontorale.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/hemingway-love-war-and-the-world-beyond-words.html" />
+  </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/100-takar-unregistered-deed.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
