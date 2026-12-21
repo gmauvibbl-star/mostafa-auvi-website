@@ -54,7 +54,7 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    /* ===== হেডার ===== */
+    /* ===== Header: one row on desktop, so the hero never moves ===== */
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -70,7 +70,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 18px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+    .brand-block {
+      flex: 0 0 auto;
+      white-space: nowrap;
     }
     .brand-block .brand-name {
       font-family: 'Noto Serif Bengali', serif;
@@ -83,15 +87,22 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
+    nav.main-nav {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+    }
     nav.main-nav ul {
       list-style: none;
       display: flex;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
     nav.main-nav a {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text);
       padding-bottom: 3px;
@@ -102,15 +113,17 @@
       color: var(--forest);
       border-bottom-color: var(--forest);
     }
-    /* বড়, চোখে পড়ার মতো ভাষা সুইচার (উপরে ডানে, চাঁদ-বোতামের পাশে) */
+    /* Large, easy-to-see language switcher (top right, beside the theme button) */
     .header-tools {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      white-space: nowrap;
     }
     .auvi-lang-switch { font-size: 1.06rem; }
     .auvi-lang-switch a {
-      padding: 7px 18px;
+      padding: 6px 14px;
       font-weight: 700;
     }
     .auvi-lang-switch a.on {
@@ -120,7 +133,7 @@
     }
     .auvi-lang-switch a:not(.on):hover { border-color: var(--forest); color: var(--forest); }
 
-    /* ===== হিরো ব্যানার — পয়েন্ট-ভিত্তিক লেখা + প্রতিকৃতি (মাথা পুরো দৃশ্যমান) ===== */
+    /* ===== Hero banner: text points + portrait (full head visible) ===== */
     .hero-banner {
       position: relative;
       min-height: 480px;
@@ -254,7 +267,7 @@
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: var(--accent-hover); }
 
-    /* ===== মূল অংশ ===== */
+    /* ===== Main content ===== */
     main {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -277,7 +290,7 @@
     .sec-link { font-size: 0.94rem; font-weight: 600; color: var(--accent); }
     .sec-link:hover { text-decoration: underline; }
 
-    /* প্রতিটি সেকশন-শিরোনামের নিচে আল্পনা ফুলকি */
+    /* Alpona ornament under each section heading */
     .sec-head::after,
     .chandradwip-top::after {
       content: '';
@@ -289,7 +302,7 @@
       opacity: 0.8;
     }
 
-    /* ===== বইয়ের তাক ===== */
+    /* ===== Bookshelf ===== */
     .books-showcase-banner {
       margin: 26px 0 28px;
       border-radius: 8px;
@@ -311,7 +324,7 @@
       position: relative;
       overflow: hidden;
     }
-    /* বই-কার্ডের কোণে আল্পনা পাখা */
+    /* Alpona fan in the corner of each book card */
     .book-card::before {
       content: '';
       position: absolute;
@@ -328,7 +341,7 @@
     .book-meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
     .book-card p { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
 
-    /* ===== চন্দ্রদ্বীপ ব্যান্ড ===== */
+    /* ===== Chandradwip band ===== */
     .chandradwip-panel {
       background: var(--surface-warm);
       border: 1px solid var(--border);
@@ -392,7 +405,7 @@
     }
     .sub-links a:hover { background: var(--surface-warm); }
 
-    /* ===== সাম্প্রতিক লেখা — শুধু লেখার শিরোনাম লাল ===== */
+    /* ===== Recent writing: only the post titles are red ===== */
     .posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .post-card {
       background: var(--surface);
@@ -409,22 +422,20 @@
     }
     .post-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .post-cat { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; display: block; }
-    /* শুধুমাত্র লেখার শিরোনাম লাল — বডি টেক্সট কখনো লাল নয় */
     .post-body h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--red); }
     .post-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
     .post-foot { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
     /* Recent writing: latest six published posts, two cards per row */
-    #recent-writings .posts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-    #recent-writings .post-card{min-width:0}
-    #recent-writings .post-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--surface-warm)}
-    #recent-writings .post-body{padding:16px 18px 18px;text-decoration:none}
-    #recent-writings .post-body h3{color:var(--red)}
-    #recent-writings .post-cat{margin-bottom:7px}
-    #recent-writings .post-foot{margin-top:8px}
-    #recent-writings .recent-posts-loading{grid-column:1/-1;color:var(--muted);padding:18px 0}
+    #recent-writings .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    #recent-writings .post-card { min-width: 0; }
+    #recent-writings .post-cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-warm); }
+    #recent-writings .post-body { padding: 16px 18px 18px; text-decoration: none; }
+    #recent-writings .post-body h3 { color: var(--red); }
+    #recent-writings .post-cat { margin-bottom: 7px; }
+    #recent-writings .post-foot { margin-top: 8px; }
+    #recent-writings .recent-posts-loading { grid-column: 1 / -1; color: var(--muted); padding: 18px 0; }
 
-
-    /* ===== ফুটার — চওড়া নয়, ডানে Dashboard ===== */
+    /* ===== Footer ===== */
     footer {
       background: var(--forest-dark);
       color: #e6efe9;
@@ -451,7 +462,7 @@
       border-bottom: 1px dashed rgba(227, 200, 131, 0.6);
     }
 
-    /* ===== নাইট-মোড (theme.js / inline snippet html.dark বসায়) ===== */
+    /* ===== Night mode (theme.js / inline snippet adds html.dark) ===== */
     html.dark {
       --bg: #12100c;
       --surface: #1b1813;
@@ -478,6 +489,12 @@
     }
     .skip-link:focus { left: 0; }
 
+    @media (max-width: 1100px) {
+      .nav-wrap { flex-wrap: wrap; }
+      nav.main-nav { order: 3; width: 100%; overflow-x: auto; }
+      nav.main-nav ul { justify-content: flex-start; }
+    }
+
     @media (max-width: 900px) {
       .books-grid, .chandradwip-body { grid-template-columns: 1fr; }
       #recent-writings .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -495,7 +512,7 @@
       .hero-figure { width: min(285px, 76vw); }
       .auvi-lang-switch { order: 3; }
     }
-  
+
     /* ===== Centered hero banner, aligned with the homepage content ===== */
     .hero-banner {
       width: min(calc(100% - 40px), var(--max-w)) !important;
@@ -538,7 +555,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="posts.html?lang=en">All Writing</a></li>
           <li><a href="#chandradwip">Chandradwip</a></li>
-          <li><a href="#bookshelf">Books & Publications</a></li>
+          <li><a href="#bookshelf">Books &amp; Publications</a></li>
           <li><a href="about-en.html">About the Author</a></li>
         </ul>
       </nav>
@@ -563,7 +580,7 @@
         <ul class="hero-points">
           <li><a href="#chandradwip">The forthcoming historical novel <strong>Chandradwip</strong> — a 67-year story of the Bighai settlement</a></li>
           <li><a href="#bookshelf"><strong>Three published books</strong> — stories and the history of land and law</a></li>
-          <li><a href="posts.html?lang=en">Stories, essays, translations and literary criticism,<strong>regularly updated</strong></a></li>
+          <li><a href="posts.html?lang=en">Stories, essays, translations and literary criticism, <strong>regularly updated</strong></a></li>
         </ul>
         <div class="hero-cta">
           <a href="#chandradwip" class="btn btn-forest">Read More →</a>
@@ -578,7 +595,7 @@
   </section>
 
   <main id="main-content">
-    <!-- প্রকাশিত গ্রন্থ -->
+    <!-- Published books -->
     <section id="bookshelf">
       <div class="sec-head">
         <div>
@@ -604,7 +621,7 @@
 
         <article class="book-card">
           <div>
-            <div class="book-meta">Law & Land Records · 2019</div>
+            <div class="book-meta">Law &amp; Land Records · 2019</div>
             <h3>CS Khatian and the Chronicle of a Case</h3>
             <p>A historical and social account of land survey records, disputes over ownership and protracted litigation.</p>
           </div>
@@ -619,7 +636,8 @@
           </div>
           <a href="books/beraler-quarantine.html" class="sec-link">Read →</a>
         </article>
-      </div>    </section>
+      </div>
+    </section>
 
     <!-- Chandradwip -->
     <section id="chandradwip">
@@ -641,7 +659,7 @@
             <img class="chandradwip-cover" src="assets/img/Chandradip.png" alt="The dreamlike, enchanted settlement of Chandradwip" />
             <div class="sub-links">
               <a href="posts/chandradwip-akhyan-en.html">Novel Synopsis</a>
-              <a href="read.html?slug=chandradwip-writing&amp;lang=en">Writing & Research</a>
+              <a href="read.html?slug=chandradwip-writing&amp;lang=en">Writing &amp; Research</a>
               <a href="read.html?slug=chandradwip-characters&amp;lang=en">Characters</a>
               <a href="read.html?slug=chandradwip-settlement&amp;lang=en">The Settlement</a>
             </div>
@@ -691,7 +709,7 @@
         <a href="#home">Home</a>
         <a href="posts.html?lang=en">All Writing</a>
         <a href="#chandradwip">Chandradwip</a>
-        <a href="#bookshelf">Books & Publications</a>
+        <a href="#bookshelf">Books &amp; Publications</a>
         <a href="privacy.html?lang=en">Privacy</a>
         <a href="mailto:mostafaauvi@gmail.com">mostafaauvi@gmail.com</a>
         <a href="dashboard.html?lang=en" class="auvi-ft-dash">Dashboard</a>
@@ -718,7 +736,7 @@
       return new Intl.DateTimeFormat(lang==='en'?'en-GB':'bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(d);
     }
     function category(v){
-      var map=lang==='en'?{'fiction':'Fiction','prose':'Fiction','essay':'Essay & Literary Criticism','review':'Book Review','travel':'Travel & Translation','law':'Law & Courts','banking':'Banking & Economics','chandradwip':'Chandradwip'}:{'fiction':'কথাসাহিত্য','prose':'কথাসাহিত্য','essay':'প্রবন্ধ ও সাহিত্যসমালোচনা','review':'বই আলোচনা','travel':'ভ্রমণ ও অনুবাদ সাহিত্য','law':'আইন ও আদালত','banking':'ব্যাংকিং ও অর্থনীতি','chandradwip':'Chandradwip'};
+      var map=lang==='en'?{'fiction':'Fiction','prose':'Fiction','essay':'Essay & Literary Criticism','review':'Book Review','travel':'Travel & Translation','law':'Law & Courts','banking':'Banking & Economics','chandradwip':'Chandradwip'}:{'fiction':'কথাসাহিত্য','prose':'কথাসাহিত্য','essay':'প্রবন্ধ ও সাহিত্যসমালোচনা','review':'বই আলোচনা','travel':'ভ্রমণ ও অনুবাদ সাহিত্য','law':'আইন ও আদালত','banking':'ব্যাংকিং ও অর্থনীতি','chandradwip':'চন্দ্রদ্বীপ'};
       return map[String(v||'').toLowerCase()]||String(v|| (lang==='en'?'Writing':'লেখা'));
     }
     client.from('posts').select('slug,title,excerpt,cover_image,category,published_at,language')
@@ -727,7 +745,7 @@
       .then(function(result){
         if(result.error)throw result.error;
         var rows=result.data||[];
-        if(!rows.length){grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'No published posts yet.':'এখনো কোনো লেখা প্রকাশিত হয়নি।')+'</p>';return;}
+        if(!rows.length){grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'No published posts yet.':'এখনো কোনো লেখা প্রকাশিত হয়নি।')+'</p>';return;}
         grid.innerHTML=rows.map(function(p){
           var href='read.html?slug='+encodeURIComponent(p.slug)+(lang==='en'?'&lang=en':'');
           var cover=p.cover_image?'<img class="post-cover" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="post-cover" role="img" aria-label="'+esc(lang==='en'?'Cover unavailable':'প্রচ্ছদ নেই')+'"></div>';
@@ -735,7 +753,7 @@
         }).join('');
       }).catch(function(err){
         console.error('Recent posts could not be loaded:',err);
-        grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'Recent publications could not be loaded.':'Recent Writing লোড করা যায়নি।')+'</p>';
+        grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'Recent publications could not be loaded.':'সাম্প্রতিক লেখা লোড করা যায়নি।')+'</p>';
       });
   })();
   </script>
