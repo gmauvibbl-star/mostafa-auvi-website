@@ -6,15 +6,27 @@
   <title>মোস্তফা অভি — কথাসাহিত্যিক</title>
   <meta name="description" content="মোস্তফা অভি — কথাসাহিত্যিক। নতুন প্রকাশনা, প্রকাশিত গ্রন্থ, ঐতিহাসিক উপন্যাস চন্দ্রদ্বীপ ও সাম্প্রতিক লেখা।" />
   <link rel="canonical" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/" />
+
+  <!-- সোশ্যাল শেয়ার প্রিভিউ (বাংলা) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="মোস্তফা অভি" />
   <meta property="og:title" content="মোস্তফা অভি — কথাসাহিত্যিক" />
   <meta property="og:description" content="নতুন প্রকাশনা, প্রকাশিত গ্রন্থ, ঐতিহাসিক উপন্যাস চন্দ্রদ্বীপ ও সাম্প্রতিক লেখা।" />
   <meta property="og:url" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/" />
-  <meta property="og:image" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/og-image.jpg" />
+  <meta property="og:image" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/assets/img/share-card.jpg?v=3" />
+  <meta property="og:image:secure_url" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/assets/img/share-card.jpg?v=3" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="মোস্তফা অভি — কথাসাহিত্যিক ও সাহিত্য-সমালোচক" />
   <meta property="og:locale" content="bn_BD" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="মোস্তফা অভি — কথাসাহিত্যিক" />
+  <meta name="twitter:description" content="নতুন প্রকাশনা, প্রকাশিত গ্রন্থ, ঐতিহাসিক উপন্যাস চন্দ্রদ্বীপ ও সাম্প্রতিক লেখা।" />
+  <meta name="twitter:image" content="https://gmauvibbl-star.github.io/mostafa-auvi-website/assets/img/share-card.jpg?v=3" />
+  <meta name="twitter:image:alt" content="মোস্তফা অভি — কথাসাহিত্যিক ও সাহিত্য-সমালোচক" />
+
   <meta name="theme-color" content="#153624" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -495,7 +507,7 @@
       .hero-figure { width: min(285px, 76vw); }
       .auvi-lang-switch { order: 3; }
     }
-  
+
     /* ===== Centered hero banner, aligned with the homepage content ===== */
     .hero-banner {
       width: min(calc(100% - 40px), var(--max-w)) !important;
@@ -639,7 +651,7 @@
           </div>
 
           <aside class="chandradwip-aside" aria-label="চন্দ্রদ্বীপের জনপদ ও প্রাসঙ্গিক অধ্যায়">
-            <img class="chandradwip-cover" src="assets/img/Chandradip.png" alt="চন্দ্রদ্বীপের স্বপ্নময়, জাদুময় জনপদ" />
+            <img class="chandradwip-cover" src="assets/img/Chandradip.png" alt="চন্দ্রদ্বীপের স্বপ্নময়, জাদুময় জনপদ" />
             <div class="sub-links">
               <a href="posts/chandradwip-akhyan.html">উপন্যাসের পরিচিতি ও কাহিনি</a>
               <a href="posts/chandradwip-writing.html">লেখার অভিজ্ঞতা ও গবেষণা</a>
@@ -728,7 +740,7 @@
       .then(function(result){
         if(result.error)throw result.error;
         var rows=result.data||[];
-        if(!rows.length){grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'No published posts yet.':'এখনো কোনো লেখা প্রকাশিত হয়নি।')+'</p>';return;}
+        if(!rows.length){grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'No published posts yet.':'এখনো কোনো লেখা প্রকাশিত হয়নি।')+'</p>';return;}
         grid.innerHTML=rows.map(function(p){
           var href='read.html?slug='+encodeURIComponent(p.slug)+(lang==='en'?'&lang=en':'');
           var cover=p.cover_image?'<img class="post-cover" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="post-cover" role="img" aria-label="'+esc(lang==='en'?'Cover unavailable':'প্রচ্ছদ নেই')+'"></div>';
@@ -736,7 +748,7 @@
         }).join('');
       }).catch(function(err){
         console.error('Recent posts could not be loaded:',err);
-        grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'Recent publications could not be loaded.':'সাম্প্রতিক লেখা লোড করা যায়নি।')+'</p>';
+        grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'Recent publications could not be loaded.':'সাম্প্রতিক লেখা লোড করা যায়নি।')+'</p>';
       });
   })();
   </script>
