@@ -1324,18 +1324,25 @@ html,body{min-height:100%!important;margin:0!important;padding:0!important;}
       if (error) { console.error(error); toast('তালিকা লোড ব্যর্থ', error.message, 'error'); return; }
       const rows = data || [];
       const groupIds = rows.map(w => w.group_id).filter(Boolean);
-      let englishByGroup = {};
+      let englishByGroup = {}, englishSlugByGroup = {};
       if (groupIds.length) {
         const { data: englishRows, error: englishError } = await supabase.from('posts')
-          .select('group_id, title').eq('language', 'en').in('group_id', groupIds);
+          .select('group_id, title, slug').eq('language', 'en').in('group_id', groupIds);
         if (!englishError) {
           englishByGroup = Object.fromEntries((englishRows || []).map(row => [row.group_id, row.title]));
+          englishSlugByGroup = Object.fromEntries((englishRows || []).map(row => [row.group_id, row.slug]));
         }
       }
+      const viewCounts = {};
+      try {
+        const { data: vc } = await supabase.rpc('get_all_post_view_counts');
+        (vc || []).forEach(r => { viewCounts[r.slug] = Number(r.views) || 0; });
+      } catch (e) { console.warn('view counts unavailable', e); }
       state.writings = rows.map(w => ({
         ...w,
         hasEnglish: !!(w.group_id && englishByGroup[w.group_id]),
         englishTitle: w.group_id ? (englishByGroup[w.group_id] || '') : '',
+        views: (viewCounts[w.slug] || 0) + (viewCounts[englishSlugByGroup[w.group_id]] || 0),
       }));
       state.pagination.total = count || 0;
       state.pagination.totalPages = Math.max(Math.ceil((count || 0) / limit), 1);
@@ -3098,7 +3105,8 @@ const SUPABASE_KEY = 'YOUR_ANON_KEY';`
           el('div', { class: 'meta' },
             getWritingCategoryLabels(w).parent && el('span', {}, icon('folder'), getWritingCategoryLabels(w).parent),
             getWritingCategoryLabels(w).sub && el('span', { class: 'text-xs text-muted' }, '↳ ' + getWritingCategoryLabels(w).sub),
-            el('span', {}, icon('calendar'), formatDate(w.updated_at))
+            el('span', {}, icon('calendar'), formatDate(w.updated_at)),
+            el('span', {}, icon('eye'), formatNumber(w.views || 0) + ' পাঠ')
           )
         );
         const actions = el('div', { class: 'flex gap-1', style: { flexShrink: 0 } },
@@ -3291,4 +3299,3 @@ const SUPABASE_KEY = 'YOUR_ANON_KEY';`
   </script>
 </body>
 </html>
-  
