@@ -738,7 +738,7 @@ function renderCards(rows){
         '</div>'+
         '<h2 class="card-title'+(isEn?'':' bn')+'">'+esc(p.title||'(শিরোনামহীন)')+'</h2>'+
         (excerpt?'<p class="card-excerpt'+(isEn?'':' bn')+'">'+esc(excerpt)+'</p>':'')+
-        '<div class="card-meta">'+(dateStr?'<span>'+esc(dateStr)+'</span>':'')+'</div>'+
+        '<div class="card-meta">'+(dateStr?'<span>'+esc(dateStr)+'</span>':'')+((window.VIEWS&&window.VIEWS[p.slug]!=null)?' <b style="font-weight:500;margin-left:10px">👁 '+window.VIEWS[p.slug].toLocaleString(language==='en'?'en-US':'bn-BD')+(language==='en'?' reads':' পাঠ')+'</b>':'')+'</div>'+
       '</div>'+
     '</a>';
   }).join('');
@@ -834,6 +834,7 @@ async function loadPosts(){
   }
   try{
     const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    try{const vc=await sb.rpc('get_all_post_view_counts');window.VIEWS=window.VIEWS||{};(vc.data||[]).forEach(r=>{window.VIEWS[r.slug]=Number(r.views)||0;});}catch(e){console.warn('view counts unavailable',e);}
     // Optimization: Removed 'body' from select query to reduce payload size massively!
     const {data,error}=await sb.from('posts')
       .select('id,group_id,language,slug,title,excerpt,cover_image,category,parent_category,subcategory,category_id,subcategory_id,tags,published_at')
