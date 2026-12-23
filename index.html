@@ -746,6 +746,11 @@
           var cover=p.cover_image?'<img class="post-cover" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'" loading="lazy">':'<div class="post-cover" role="img" aria-label="'+esc(lang==='en'?'Cover unavailable':'প্রচ্ছদ নেই')+'"></div>';
           return '<article class="post-card"><a class="post-body" href="'+esc(href)+'">'+cover+'<div><span class="post-cat">'+esc(category(p.category))+'</span><h3>'+esc(p.title||'')+'</h3>'+(p.excerpt?'<p>'+esc(p.excerpt)+'</p>':'')+'</div><div class="post-foot">'+esc(date(p.published_at))+'</div></a></article>';
         }).join('');
+        client.rpc('get_all_post_view_counts').then(function(r){
+          var m={};(r.data||[]).forEach(function(x){m[x.slug]=Number(x.views)||0;});
+          var foots=grid.querySelectorAll('.post-foot');
+          rows.forEach(function(p,i){ if(foots[i]&&m[p.slug]!=null) foots[i].textContent+=' · '+m[p.slug].toLocaleString(lang==='en'?'en-US':'bn-BD')+(lang==='en'?' reads':' পাঠ'); });
+        });
       }).catch(function(err){
         console.error('Recent posts could not be loaded:',err);
         grid.innerHTML='<p class="recent-posts-loading">'+(lang==='en'?'Recent publications could not be loaded.':'সাম্প্রতিক লেখা লোড করা যায়নি।')+'</p>';
