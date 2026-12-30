@@ -2268,7 +2268,7 @@ const SUPABASE_KEY = 'YOUR_ANON_KEY';`
       const app = $('#app');
       app.innerHTML = '';
 
-      if (!state.session) { renderLogin(); return; }
+      if (!state.session) { renderLogin(); hideBootFallback(); return; }
 
       // Breadcrumb text based on current view
       const crumbText = state.view === 'new'
