@@ -21,10 +21,11 @@ body::before{
   pointer-events:none;
   background-color:var(--alpana-maroon);
   background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='160' viewBox='0 0 96 160'%3E%3Cg fill='none' stroke='%23e8d5a2' stroke-width='1.25' opacity='.9'%3E%3Cpath d='M48 8C26 22 26 42 48 55C70 42 70 22 48 8Z M48 55C26 68 26 88 48 101C70 88 70 68 48 55Z M48 101C26 114 26 134 48 147C70 134 70 114 48 101Z'/%3E%3Cpath d='M48 8V147 M48 31C35 23 28 27 25 37C35 43 43 40 48 31Z M48 31C61 23 68 27 71 37C61 43 53 40 48 31Z M48 78C35 70 28 74 25 84C35 90 43 87 48 78Z M48 78C61 70 68 74 71 84C61 90 53 87 48 78Z M48 124C35 116 28 120 25 130C35 136 43 133 48 124Z M48 124C61 116 68 120 71 130C61 136 53 133 48 124Z'/%3E%3Ccircle cx='48' cy='8' r='3'/%3E%3Ccircle cx='48' cy='55' r='3'/%3E%3Ccircle cx='48' cy='101' r='3'/%3E%3Ccircle cx='48' cy='147' r='3'/%3E%3C/g%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='160' viewBox='0 0 96 160'%3E%3Cg fill='none' stroke='%23e8d5a2' stroke-width='1.25' opacity='.9'%3E%3Cpath d='M48 8C26 22 26 42 48 55C70 42 70 22 48 8Z M48 55C26 68 26 88 48 101C70 88 70 68 48 55Z M48 101C26 114 26 134 48 147C70 134 70 114 48 101Z'/%3E%3Cpath d='M48 8V147 M48 31C35 23 28 27 25 37C35 43 43 40 48 31Z M48 31C61 23 68 27 71 37C61 43 53 40 48 31Z M48 78C35 70 28 74 25 84C35 90 43 87 48 78Z M48 78C61 70 68 74 71 84C61 90 53 87 48 78Z M48 124C35 116 28 120 25 130C35 136 43 133 48 124Z M48 124C61 116 68 120 71 130C61 136 53 133 48 124Z'/%3E%3Ccircle cx='48' cy='8' r='3'/%3E%3Ccircle cx='48' cy='55' r='3'/%3E%3Ccircle cx='48' cy='101' r='3'/%3E%3Ccircle cx='48' cy='147' r='3'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat:repeat-y;
+  background-repeat:repeat-y,repeat-y;
   background-position:left top,right top;
-  background-size:var(--alpana-rail) 160px;
+  background-size:var(--alpana-rail) 160px,var(--alpana-rail) 160px;
 }
 body::after{
   content:"";
@@ -43,7 +44,7 @@ p,.post-content p,.article-content p,.entry-content p,.prose p{
 }
 @media(max-width:700px){
   :root{--alpana-rail:24px}
-  body::before{background-size:24px 120px}
+  body::before{background-size:24px 120px,24px 120px}
   body::after{background:rgba(255,252,242,.94)}
 }
 @media print{
