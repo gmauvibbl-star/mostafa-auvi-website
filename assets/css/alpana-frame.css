@@ -1,0 +1,52 @@
+/* Mostafa Auvi — Alpana page frame
+   Decorative side borders; existing site components retain their own styling. */
+:root{
+  --alpana-rail:1in;
+  --alpana-maroon:#541b2a;
+  --alpana-cream:#f7efd9;
+  --alpana-gold:#d7b86b;
+}
+html{min-height:100%;background:var(--alpana-maroon)}
+body{
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  background:transparent;
+}
+body::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background-color:var(--alpana-maroon);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='160' viewBox='0 0 96 160'%3E%3Cg fill='none' stroke='%23e8d5a2' stroke-width='1.25' opacity='.9'%3E%3Cpath d='M48 8C26 22 26 42 48 55C70 42 70 22 48 8Z M48 55C26 68 26 88 48 101C70 88 70 68 48 55Z M48 101C26 114 26 134 48 147C70 134 70 114 48 101Z'/%3E%3Cpath d='M48 8V147 M48 31C35 23 28 27 25 37C35 43 43 40 48 31Z M48 31C61 23 68 27 71 37C61 43 53 40 48 31Z M48 78C35 70 28 74 25 84C35 90 43 87 48 78Z M48 78C61 70 68 74 71 84C61 90 53 87 48 78Z M48 124C35 116 28 120 25 130C35 136 43 133 48 124Z M48 124C61 116 68 120 71 130C61 136 53 133 48 124Z'/%3E%3Ccircle cx='48' cy='8' r='3'/%3E%3Ccircle cx='48' cy='55' r='3'/%3E%3Ccircle cx='48' cy='101' r='3'/%3E%3Ccircle cx='48' cy='147' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-y;
+  background-position:left top,right top;
+  background-size:var(--alpana-rail) 160px;
+}
+body::after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  top:0;bottom:0;left:var(--alpana-rail);right:var(--alpana-rail);
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(247,239,217,.96),rgba(255,252,242,.98) 8%,rgba(255,252,242,.98) 92%,rgba(247,239,217,.96));
+  border-left:1px solid rgba(215,184,107,.75);
+  border-right:1px solid rgba(215,184,107,.75);
+  box-shadow:0 0 24px rgba(20,8,10,.16);
+}
+p,.post-content p,.article-content p,.entry-content p,.prose p{
+  text-align:justify;
+  text-justify:inter-word;
+}
+@media(max-width:700px){
+  :root{--alpana-rail:24px}
+  body::before{background-size:24px 120px}
+  body::after{background:rgba(255,252,242,.94)}
+}
+@media print{
+  html,body{background:#fff!important}
+  body::before,body::after{display:none!important}
+}
