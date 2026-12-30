@@ -204,4 +204,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-akhyan-en.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-akhyan.html" />
   </url>
+  <url>
+    <loc>https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-akhyan-en.html</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-akhyan.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-akhyan-en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gmauvibbl-star.github.io/mostafa-auvi-website/posts/chandradwip-akhyan.html" />
+  </url>
 </urlset>
